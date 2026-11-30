@@ -13,8 +13,6 @@
 
 Nemotron 3.5 Super VL combines a vision encoder with a mixture-of-experts language model. It can interpret figures in documents, read text in images, and answer questions about video. The NVFP4 checkpoint uses quantized weights and activates 12B parameters per token.
 
-## Specifications
-
 | Specification | Value |
 | --- | --- |
 | Architecture | Hybrid Mamba-2 and Transformer, 120B total parameters |
@@ -24,15 +22,170 @@ Nemotron 3.5 Super VL combines a vision encoder with a mixture-of-experts langua
 | Serving engine | vLLM |
 | License | OpenMDW-1.1 |
 
-## Visual understanding benchmarks
+## Deployment template benchmarks
 
-NVIDIA evaluated the NVFP4 and BF16 checkpoints on the same tasks. The two scored equally on long-document understanding. The largest gap in this selection was on questions about scientific charts, where BF16 led by 0.94 points.
+All six vLLM templates use a 524,288-token context. On two GPUs, TP2 splits one model across the GPUs. DP2 runs two data-parallel ranks with separate attention caches.
 
-| Benchmark | Task | NVFP4 score | BF16 score |
-| --- | --- | ---: | ---: |
-| MMLongBench-Doc | Answer questions about long documents | 62.82 | 62.82 |
-| OCRBench v2 (English) | Read and interpret text in images | 68.34 | 68.12 |
-| CharXiv reasoning | Reason about scientific charts | 79.88 | 80.82 |
-| Video-MME v2 | Answer questions about video | 32.54 | 32.85 |
+Template names begin with `nvidia--nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4--`.
 
-See [NVIDIA’s model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4#benchmarks) for the full evaluation.
+| Deployment template suffix | GPUs | Azure VM size |
+| --- | --- | --- |
+| `512k-nvidia-a100` | 1 × A100 | `Standard_NC24ads_A100_v4` |
+| `512k-nvidia-h100` | 1 × H100 | `Standard_NC40ads_H100_v5` |
+| `512k-nvidia-2xa100` | 2 × A100 (TP2) | `Standard_NC48ads_A100_v4` |
+| `512k-tp1-dp2-nvidia-2xa100` | 2 × A100 (DP2) | `Standard_NC48ads_A100_v4` |
+| `512k-nvidia-2xh100` | 2 × H100 (TP2) | `Standard_NC80adis_H100_v5` |
+| `512k-tp1-dp2-nvidia-2xh100` | 2 × H100 (DP2) | `Standard_NC80adis_H100_v5` |
+
+The graphs use **illustrative values** for text-only requests.
+
+<hfoptions id="serving-metric">
+<hfoption id="ShareGPT">
+<figure class="not-prose my-4">
+  <figcaption class="mb-4"><strong>Chat throughput</strong><br /><span class="text-sm text-gray-600 dark:text-gray-400">Illustrative data · 1,000 ShareGPT requests · output tokens/s · higher is better</span></figcaption>
+  <ul class="m-0 list-none space-y-2 p-0">
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">1 × A100</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 32.9%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">550</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">1 × H100</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 53.9%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">900</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × A100 (TP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 56.3%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">940</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × A100 (DP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 59.9%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">1,000</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × H100 (TP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 92.8%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">1,550</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × H100 (DP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 100.0%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">1,670</span>
+    </li>
+  </ul>
+</figure>
+</hfoption>
+<hfoption id="Concurrency">
+<figure class="not-prose my-4">
+  <figcaption class="mb-4"><strong>Throughput at 64 concurrent requests</strong><br /><span class="text-sm text-gray-600 dark:text-gray-400">Illustrative data · 1,024 input and 256 output tokens per request · output tokens/s · higher is better</span></figcaption>
+  <ul class="m-0 list-none space-y-2 p-0">
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">1 × A100</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 32.4%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">330</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">1 × H100</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 54.9%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">560</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × A100 (TP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 55.9%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">570</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × A100 (DP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 59.8%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">610</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × H100 (TP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 91.2%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">930</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × H100 (DP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 100.0%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">1,020</span>
+    </li>
+  </ul>
+</figure>
+</hfoption>
+<hfoption id="16K throughput">
+<figure class="not-prose my-4">
+  <figcaption class="mb-4"><strong>Long-prompt throughput</strong><br /><span class="text-sm text-gray-600 dark:text-gray-400">Illustrative data · 16,384 input tokens, 4 concurrent requests · total tokens/s · higher is better</span></figcaption>
+  <ul class="m-0 list-none space-y-2 p-0">
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">1 × A100</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 28.9%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">2,200</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">1 × H100</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 55.3%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">4,200</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × A100 (TP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 53.9%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">4,100</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × A100 (DP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 52.6%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">4,000</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × H100 (TP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 100.0%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">7,600</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × H100 (DP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 94.7%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">7,200</span>
+    </li>
+  </ul>
+</figure>
+</hfoption>
+<hfoption id="16K TTFT">
+<figure class="not-prose my-4">
+  <figcaption class="mb-4"><strong>Long-prompt time to first token</strong><br /><span class="text-sm text-gray-600 dark:text-gray-400">Illustrative data · 16,384 input tokens, 4 concurrent requests · mean seconds · lower is better</span></figcaption>
+  <ul class="m-0 list-none space-y-2 p-0">
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">1 × A100</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 100.0%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">7.20</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">1 × H100</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 56.9%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">4.10</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × A100 (TP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 59.7%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">4.30</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × A100 (DP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 87.5%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">6.30</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × H100 (TP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 37.5%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">2.70</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × H100 (DP2)</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 50.0%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">3.60</span>
+    </li>
+  </ul>
+</figure>
+</hfoption>
+</hfoptions>

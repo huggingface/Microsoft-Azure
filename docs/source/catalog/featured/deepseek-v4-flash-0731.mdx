@@ -13,8 +13,6 @@
 
 DeepSeek-V4-Flash-0731 is a text model for coding, reasoning, and tasks that require repeated tool calls. It activates 13B of its 284B parameters per token. The Foundry templates use half the upstream context window so the model and its FP8 key-value cache fit on one node.
 
-## Specifications
-
 | Specification | Value |
 | --- | --- |
 | Architecture | Mixture of experts, 284B total parameters, 13B active per token |
@@ -23,15 +21,128 @@ DeepSeek-V4-Flash-0731 is a text model for coding, reasoning, and tasks that req
 | Serving engine | vLLM with DSpark speculative decoding |
 | License | MIT |
 
-## Foundry serving benchmarks
+## Deployment template benchmarks
 
-Both tests measure aggregate output tokens per second with the same 524,288-token context configuration. ShareGPT uses 1,000 chat requests. The fixed-length test runs 64 concurrent requests, each with 1,024 input tokens and 256 output tokens.
+The four templates in the [DeepSeek deployment example](../../examples/llms/deepseek-v4-flash-0731) use a 524,288-token context window and DSpark speculative decoding. The two MI300X templates use the same VM size with different numbers of active GPUs.
 
-| GPUs | ShareGPT output (tokens/s) | Fixed-length output at 64 concurrent requests (tokens/s) |
-| --- | ---: | ---: |
-| 4 × MI300X | 2,511 | 1,036 |
-| 8 × MI300X | 2,789 | 1,195 |
-| 8 × H100 | 4,273 | 1,566 |
-| 2 × H200 | 3,260 | 1,748 |
+Template names begin with `deepseek-ai--deepseek-v4-flash-0731--`.
 
-Eight H100s delivered the highest throughput on ShareGPT. Two H200s led on the fixed-length workload. See the [DeepSeek deployment example](../../examples/llms/deepseek-v4-flash-0731) for long-prompt throughput, latency, and deployment templates.
+| Deployment template suffix | GPUs | Azure VM size |
+| --- | --- | --- |
+| `512k-amd-4xmi300x` | 4 × MI300X | `Standard_ND96isr_MI300X_v5` |
+| `512k-amd-8xmi300x` | 8 × MI300X | `Standard_ND96isr_MI300X_v5` |
+| `512k-nvidia-8xh100` | 8 × H100 | `Standard_ND96isr_H100_v5` |
+| `512k-nvidia-2xh200` | 2 × H200 | `Standard_ND96isr_H200_v5` |
+
+The graphs show the serving measurements reported in the deployment example.
+
+<hfoptions id="serving-metric">
+<hfoption id="ShareGPT">
+<figure class="not-prose my-4">
+  <figcaption class="mb-4"><strong>Chat throughput</strong><br /><span class="text-sm text-gray-600 dark:text-gray-400">1,000 ShareGPT requests · output tokens/s · higher is better</span></figcaption>
+  <ul class="m-0 list-none space-y-2 p-0">
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">4 × MI300X</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 58.8%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">2,511</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">8 × MI300X</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 65.3%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">2,789</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">8 × H100</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 100.0%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">4,273</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × H200</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 76.3%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">3,260</span>
+    </li>
+  </ul>
+</figure>
+</hfoption>
+<hfoption id="Concurrency">
+<figure class="not-prose my-4">
+  <figcaption class="mb-4"><strong>Throughput at 64 concurrent requests</strong><br /><span class="text-sm text-gray-600 dark:text-gray-400">1,024 input and 256 output tokens per request · output tokens/s · higher is better</span></figcaption>
+  <ul class="m-0 list-none space-y-2 p-0">
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">4 × MI300X</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 59.3%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">1,036</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">8 × MI300X</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 68.4%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">1,195</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">8 × H100</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 89.6%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">1,566</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × H200</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 100.0%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">1,748</span>
+    </li>
+  </ul>
+</figure>
+</hfoption>
+<hfoption id="16K throughput">
+<figure class="not-prose my-4">
+  <figcaption class="mb-4"><strong>Long-prompt throughput</strong><br /><span class="text-sm text-gray-600 dark:text-gray-400">16,384 input tokens, 4 concurrent requests · total tokens/s · higher is better</span></figcaption>
+  <ul class="m-0 list-none space-y-2 p-0">
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">4 × MI300X</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 35.7%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">8,826</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">8 × MI300X</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 40.0%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">9,875</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">8 × H100</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 100.0%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">24,694</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × H200</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 80.6%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">19,900</span>
+    </li>
+  </ul>
+</figure>
+</hfoption>
+<hfoption id="16K TTFT">
+<figure class="not-prose my-4">
+  <figcaption class="mb-4"><strong>Long-prompt time to first token</strong><br /><span class="text-sm text-gray-600 dark:text-gray-400">16,384 input tokens, 4 concurrent requests · mean seconds · lower is better</span></figcaption>
+  <ul class="m-0 list-none space-y-2 p-0">
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">4 × MI300X</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 100.0%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">1.65</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">8 × MI300X</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 90.3%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">1.49</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">8 × H100</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 47.3%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">0.78</span>
+    </li>
+    <li class="flex items-center gap-2 text-sm">
+      <span class="w-28 shrink-0">2 × H200</span>
+      <span aria-hidden="true" class="flex h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800"><span class="rounded bg-blue-600 dark:bg-blue-400" style="width: 64.8%"></span></span>
+      <span class="w-14 shrink-0 text-right tabular-nums">1.07</span>
+    </li>
+  </ul>
+</figure>
+</hfoption>
+</hfoptions>
