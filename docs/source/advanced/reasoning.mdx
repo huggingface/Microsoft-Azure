@@ -21,11 +21,23 @@ Reasoning can improve planning, coding, and other multi-step tasks, but it also 
   </div>
 </div>
 
+<Tip warning=true>
+
+Some models might not allow for disabling the reasoning but only to modify the reasoning levels, so despite the API allowing `thinking: false` or `reasoning: false` it might still produce thinking traces.
+
+</Tip>
+
 ## Chat Completions API
 
-Send Chat Completions requests to `/openai/v1/chat/completions`. Reasoning switches are extensions understood by the serving engine and the model's chat template; they are not standard Chat Completions fields.
+The Chat Completions API at `/openai/v1/chat/completions` allows reasoning controls, but those are not native to the API spec, but rather included either by the underlying engine or defined in the chat template.
 
 With cURL, place `chat_template_kwargs` directly in the JSON body. With the Python SDK, pass it through `extra_body` so the SDK forwards it as a top-level request field.
+
+Some model chat templates also accept `preserve_thinking`. For supported models, pass `"preserve_thinking": true` in the same `chat_template_kwargs` object to retain reasoning from earlier assistant turns when rendering later requests, provided that reasoning is included in the messages you send. This is independent of whether reasoning is enabled or returned separately.
+
+Defaults vary by model, for example, <a href="https://huggingface.co/Qwen/Qwen3.8-27B" target="_blank" rel="noopener">Qwen3.8</a> enables preserved thinking by default, while <a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B" target="_blank" rel="noopener">Qwen3.6</a> requires you to enable it explicitly.
+
+Use it when a multi-turn agent or tool workflow benefits from the model retaining its reasoning context.
 
 ### vLLM
 
@@ -151,6 +163,8 @@ SGLang returns the separated trace in `message.reasoning_content` and the final 
 
 For deployments that expose the Responses API, send requests to `/openai/v1/responses` and use `reasoning.effort`. Supported effort levels vary by model and runtime; `high` enables more reasoning, while `none` requests a direct answer where that level is supported.
 
+Also note that some models, and hence their chat templates, don't expose all the reasoning levels e.g., some do only ship with `low` as the lowest, disallowing `none` i.e,. disabling the thinking; and then for the higher reasoning efforts some call it `max` some `xhigh`, and some include all of the standard names which are, sorted from less to more, `none`, `low`, `medium`, `high`, `xhigh`, and `max`.
+
 <hfoptions id="responses-client">
 <hfoption id="cURL">
 
@@ -190,7 +204,3 @@ print(response.output_text)
 
 </hfoption>
 </hfoptions>
-
-## Models without a switch
-
-Reasoning-only models ignore requests to disable reasoning, while non-reasoning models ignore reasoning controls. Use the model page as the source of truth for supported modes and parameter names.
