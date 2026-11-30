@@ -1,3 +1,92 @@
 # Pi
 
-Coming soon!
+<a href="https://pi.dev" target="_blank" rel="noopener">Pi</a> is a coding agent for the terminal. It can connect directly to a model deployed on Microsoft Foundry through the OpenAI Chat Completions API.
+
+<!-- TODO: Add a Pi terminal screenshot. -->
+
+## Install Pi
+
+Install Pi with npm:
+
+```bash
+npm install -g @mariozechner/pi-coding-agent
+```
+
+## Connect a model
+
+> [!TIP]
+> This guide starts from an existing deployment. Follow the [quickstart](../../get-started/quickstart) first if you do not have one.
+
+Create `~/.pi/agent/models.json` and add the deployment as a custom provider:
+
+```json
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "microsoft-foundry": {
+      "name": "Hugging Face on Microsoft Foundry",
+      "baseUrl": "https://<FOUNDRY-RESOURCE-NAME>.services.ai.azure.com/openai/v1",
+      "api": "openai-completions",
+      "apiKey": "$MICROSOFT_FOUNDRY_API_KEY",
+      "compat": {
+        "maxTokensField": "max_completion_tokens"
+      },
+      "models": [
+        {
+          "id": "<DEPLOYMENT-NAME>",
+          "name": "<DEPLOYMENT-NAME>",
+          "input": ["text"],
+          "contextWindow": 262144,
+          "maxTokens": 4096
+        }
+      ]
+    }
+  }
+}
+```
+
+This example matches a Qwen3.8 27B deployment using a 256k template. Replace `contextWindow` with the `max_model_len` of your deployment template, then set `input` and `maxTokens` to the deployed model's capabilities. The `4096` output limit is a conservative client-side default because this deployment template does not publish a separate maximum output length.
+
+Pi does not discover these capabilities from a custom OpenAI-compatible endpoint, so declaring them prevents it from relying on generic defaults. The Qwen deployment uses its own reasoning behavior but does not accept adjustable `reasoning_effort` values. For a deployment that does, add `"reasoning": true` and a `thinkingLevelMap` containing only the levels accepted by that endpoint.
+
+Set the API key in the shell where you start Pi:
+
+```bash
+export MICROSOFT_FOUNDRY_API_KEY="<API-KEY>"
+```
+
+On PowerShell, use:
+
+```powershell
+$env:MICROSOFT_FOUNDRY_API_KEY="<API-KEY>"
+```
+
+You can copy the key from Microsoft Foundry or retrieve it with the Azure CLI:
+
+```bash
+az cognitiveservices account keys list \
+  --subscription <SUBSCRIPTION-ID> \
+  --resource-group <RESOURCE-GROUP> \
+  --name <FOUNDRY-RESOURCE-NAME> \
+  --query key1 \
+  --output tsv
+```
+
+## Test it
+
+Start Pi with the provider and deployment you configured:
+
+```bash
+pi --model microsoft-foundry/<DEPLOYMENT-NAME>
+```
+
+For a non-interactive smoke test, run:
+
+```bash
+pi --model microsoft-foundry/<DEPLOYMENT-NAME> \
+  --no-session \
+  --print \
+  "Reply with exactly: Connected to Microsoft Foundry"
+```
+
+<!-- TODO: Add a short Pi connection video. -->

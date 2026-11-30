@@ -37,11 +37,11 @@
     - local: harness/integrations/hermes-agent
       title: Hermes Agent
     - local: harness/integrations/claude-code
-      title: Claude Code (Coming soon)
+      title: Claude Code
     - local: harness/integrations/opencode
-      title: OpenCode (Coming soon)
+      title: OpenCode
     - local: harness/integrations/pi
-      title: Pi (Coming soon)
+      title: Pi
     title: Integrations
   title: Harness
 
