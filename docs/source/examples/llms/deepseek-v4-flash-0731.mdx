@@ -2,58 +2,86 @@
 
 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731" target="_blank" rel="noopener"><code>deepseek-ai/DeepSeek-V4-Flash-0731</code></a> is a 284B mixture-of-experts model with 13B parameters activated per token. It is designed for coding, tool use, reasoning, and long-running agent tasks, with a 1,048,576-token upstream context window and an MIT license.
 
-<div class="not-prose my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-  <div class="rounded-lg border border-gray-200 p-3 dark:border-gray-700"><div class="text-xs text-gray-500 dark:text-gray-400">Parameters</div><div class="mt-1 font-semibold text-gray-900 dark:text-gray-100">284B, 13B active</div></div>
-  <div class="rounded-lg border border-gray-200 p-3 dark:border-gray-700"><div class="text-xs text-gray-500 dark:text-gray-400">Foundry context</div><div class="mt-1 font-semibold text-gray-900 dark:text-gray-100">524K tokens</div></div>
-  <div class="rounded-lg border border-gray-200 p-3 dark:border-gray-700"><div class="text-xs text-gray-500 dark:text-gray-400">Serving engine</div><div class="mt-1 font-semibold text-gray-900 dark:text-gray-100">vLLM with DSpark</div></div>
-  <div class="rounded-lg border border-gray-200 p-3 dark:border-gray-700"><div class="text-xs text-gray-500 dark:text-gray-400">License</div><div class="mt-1 font-semibold text-gray-900 dark:text-gray-100">MIT</div></div>
-</div>
+| Specification | Value |
+| --- | --- |
+| Parameters | 284B total, 13B active |
+| Foundry context | 524,288 tokens |
+| Serving engine | vLLM with DSpark speculative decoding |
+| License | MIT |
 
 The Microsoft Foundry templates use a 524,288-token context so the model and its FP8 KV cache fit within one managed-compute node. Tensor and expert parallelism distribute the mixture-of-experts layers across the selected accelerators. Three-token DSpark speculative decoding reduces decode work without changing the OpenAI-compatible interface.
 
 The available templates cover AMD MI300X and NVIDIA H100 or H200 hardware. Eight H100s produced the highest ShareGPT and long-prefill throughput in these runs. Two H200s used the fewest NVIDIA accelerators and produced the highest fixed-concurrency output rate. The MI300X templates provide equivalent context length on AMD hardware.
 
-<div class="not-prose my-8 grid gap-4 lg:grid-cols-3">
-  <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900">
-    <div class="font-semibold text-gray-900 dark:text-gray-100">ShareGPT throughput</div>
-    <div class="mb-4 text-xs text-gray-500 dark:text-gray-400">1,000 prompts, output tokens per second</div>
-    <div class="space-y-3 text-xs">
-      <div><div class="mb-1 flex justify-between gap-2"><span>4 × MI300X</span><span class="font-medium">2,511</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-yellow-400 dark:bg-yellow-500" style="width: 58.8%"></div></div></div>
-      <div><div class="mb-1 flex justify-between gap-2"><span>8 × MI300X</span><span class="font-medium">2,789</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-yellow-400 dark:bg-yellow-500" style="width: 65.3%"></div></div></div>
-      <div><div class="mb-1 flex justify-between gap-2"><span>8 × H100</span><span class="font-medium">4,273</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-yellow-400 dark:bg-yellow-500" style="width: 100%"></div></div></div>
-      <div><div class="mb-1 flex justify-between gap-2"><span>2 × H200</span><span class="font-medium">3,260</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-yellow-400 dark:bg-yellow-500" style="width: 76.3%"></div></div></div>
-    </div>
-  </div>
-  <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900">
-    <div class="font-semibold text-gray-900 dark:text-gray-100">64 concurrent requests</div>
-    <div class="mb-4 text-xs text-gray-500 dark:text-gray-400">1,024 input, 256 output, output tokens per second</div>
-    <div class="space-y-3 text-xs">
-      <div><div class="mb-1 flex justify-between gap-2"><span>4 × MI300X</span><span class="font-medium">1,036</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-orange-400 dark:bg-orange-500" style="width: 59.3%"></div></div></div>
-      <div><div class="mb-1 flex justify-between gap-2"><span>8 × MI300X</span><span class="font-medium">1,195</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-orange-400 dark:bg-orange-500" style="width: 68.4%"></div></div></div>
-      <div><div class="mb-1 flex justify-between gap-2"><span>8 × H100</span><span class="font-medium">1,566</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-orange-400 dark:bg-orange-500" style="width: 89.6%"></div></div></div>
-      <div><div class="mb-1 flex justify-between gap-2"><span>2 × H200</span><span class="font-medium">1,748</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-orange-400 dark:bg-orange-500" style="width: 100%"></div></div></div>
-    </div>
-  </div>
-  <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900">
-    <div class="font-semibold text-gray-900 dark:text-gray-100">16K prefill</div>
-    <div class="mb-4 text-xs text-gray-500 dark:text-gray-400">Concurrency 4, total tokens per second</div>
-    <div class="space-y-3 text-xs">
-      <div><div class="mb-1 flex justify-between gap-2"><span>4 × MI300X</span><span class="font-medium">8,826</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-amber-400 dark:bg-amber-500" style="width: 35.7%"></div></div></div>
-      <div><div class="mb-1 flex justify-between gap-2"><span>8 × MI300X</span><span class="font-medium">9,875</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-amber-400 dark:bg-amber-500" style="width: 40%"></div></div></div>
-      <div><div class="mb-1 flex justify-between gap-2"><span>8 × H100</span><span class="font-medium">24,694</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-amber-400 dark:bg-amber-500" style="width: 100%"></div></div></div>
-      <div><div class="mb-1 flex justify-between gap-2"><span>2 × H200</span><span class="font-medium">19,900</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-amber-400 dark:bg-amber-500" style="width: 80.6%"></div></div></div>
-    </div>
-  </div>
+<div class="not-prose my-8 overflow-x-auto">
+  <svg viewBox="0 0 880 430" role="img" aria-labelledby="deepseek-plot-title deepseek-plot-description" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+    <title id="deepseek-plot-title">Relative serving throughput by instance</title>
+    <desc id="deepseek-plot-description">Three interleaved lines compare ShareGPT output throughput, output throughput at 64 concurrent requests, and total throughput for 16K prefill. Hover a point for its raw measurement.</desc>
+    <text x="440" y="28" text-anchor="middle" fill="currentColor" font-size="18" font-weight="600">Relative serving throughput by instance</text>
+    <text x="24" y="185" text-anchor="middle" fill="currentColor" font-size="12" transform="rotate(-90 24 185)">Relative throughput</text>
+    <g stroke="currentColor" opacity="0.16">
+      <line x1="100" y1="60" x2="800" y2="60" />
+      <line x1="100" y1="123" x2="800" y2="123" />
+      <line x1="100" y1="185" x2="800" y2="185" />
+      <line x1="100" y1="248" x2="800" y2="248" />
+      <line x1="100" y1="310" x2="800" y2="310" />
+    </g>
+    <g fill="currentColor" font-size="11" text-anchor="end">
+      <text x="90" y="64">100%</text>
+      <text x="90" y="127">75%</text>
+      <text x="90" y="189">50%</text>
+      <text x="90" y="252">25%</text>
+      <text x="90" y="314">0%</text>
+    </g>
+    <g stroke="currentColor" opacity="0.45">
+      <line x1="100" y1="60" x2="100" y2="310" />
+      <line x1="100" y1="310" x2="800" y2="310" />
+    </g>
+    <polyline points="140,163 350,147 560,60 770,119" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" />
+    <polyline points="140,162 350,139 560,86 770,60" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linejoin="round" />
+    <polyline points="140,221 350,210 560,60 770,109" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linejoin="round" />
+    <g fill="#f59e0b" stroke="currentColor" stroke-width="2">
+      <circle cx="140" cy="163" r="6" tabindex="0" style="cursor: help"><title>4 x AMD MI300X: 2,511 output tokens per second, 58.8% of the best result</title></circle>
+      <circle cx="350" cy="147" r="6" tabindex="0" style="cursor: help"><title>8 x AMD MI300X: 2,789 output tokens per second, 65.3% of the best result</title></circle>
+      <circle cx="560" cy="60" r="6" tabindex="0" style="cursor: help"><title>8 x NVIDIA H100: 4,273 output tokens per second, the best ShareGPT result</title></circle>
+      <circle cx="770" cy="119" r="6" tabindex="0" style="cursor: help"><title>2 x NVIDIA H200: 3,260 output tokens per second, 76.3% of the best result</title></circle>
+    </g>
+    <g fill="#8b5cf6" stroke="currentColor" stroke-width="2">
+      <circle cx="140" cy="162" r="6" tabindex="0" style="cursor: help"><title>4 x AMD MI300X: 1,036 output tokens per second at 64 concurrent requests</title></circle>
+      <circle cx="350" cy="139" r="6" tabindex="0" style="cursor: help"><title>8 x AMD MI300X: 1,195 output tokens per second at 64 concurrent requests</title></circle>
+      <circle cx="560" cy="86" r="6" tabindex="0" style="cursor: help"><title>8 x NVIDIA H100: 1,566 output tokens per second at 64 concurrent requests</title></circle>
+      <circle cx="770" cy="60" r="6" tabindex="0" style="cursor: help"><title>2 x NVIDIA H200: 1,748 output tokens per second, the best 64-concurrency result</title></circle>
+    </g>
+    <g fill="#0ea5e9" stroke="currentColor" stroke-width="2">
+      <circle cx="140" cy="221" r="6" tabindex="0" style="cursor: help"><title>4 x AMD MI300X: 8,826 total tokens per second and 1.65 seconds TTFT</title></circle>
+      <circle cx="350" cy="210" r="6" tabindex="0" style="cursor: help"><title>8 x AMD MI300X: 9,875 total tokens per second and 1.49 seconds TTFT</title></circle>
+      <circle cx="560" cy="60" r="6" tabindex="0" style="cursor: help"><title>8 x NVIDIA H100: 24,694 total tokens per second and 0.78 seconds TTFT, the best 16K prefill result</title></circle>
+      <circle cx="770" cy="109" r="6" tabindex="0" style="cursor: help"><title>2 x NVIDIA H200: 19,900 total tokens per second and 1.07 seconds TTFT</title></circle>
+    </g>
+    <g fill="currentColor" font-size="12" text-anchor="middle">
+      <text x="140" y="334"><tspan x="140">4 x AMD</tspan><tspan x="140" dy="15">MI300X</tspan></text>
+      <text x="350" y="334"><tspan x="350">8 x AMD</tspan><tspan x="350" dy="15">MI300X</tspan></text>
+      <text x="560" y="334"><tspan x="560">8 x NVIDIA</tspan><tspan x="560" dy="15">H100</tspan></text>
+      <text x="770" y="334"><tspan x="770">2 x NVIDIA</tspan><tspan x="770" dy="15">H200</tspan></text>
+    </g>
+    <g font-size="12" fill="currentColor">
+      <line x1="120" y1="390" x2="150" y2="390" stroke="#f59e0b" stroke-width="3" /><circle cx="135" cy="390" r="5" fill="#f59e0b" /><text x="160" y="394">ShareGPT output tok/s</text>
+      <line x1="355" y1="390" x2="385" y2="390" stroke="#8b5cf6" stroke-width="3" /><circle cx="370" cy="390" r="5" fill="#8b5cf6" /><text x="395" y="394">64 concurrent output tok/s</text>
+      <line x1="625" y1="390" x2="655" y2="390" stroke="#0ea5e9" stroke-width="3" /><circle cx="640" cy="390" r="5" fill="#0ea5e9" /><text x="665" y="394">16K prefill total tok/s</text>
+    </g>
+  </svg>
 </div>
 
-<p class="text-xs text-gray-500 dark:text-gray-400">Source: validated serving runs using vLLM 0.33 on the listed Microsoft Foundry deployment templates. Results describe these workloads and are not a production performance guarantee.</p>
+<p align="center"><sub>Hover or focus a point for its raw measurement. Each series is normalized to its best measured configuration. Source: validated serving runs using vLLM 0.33 on the listed Microsoft Foundry deployment templates. Results are not a production performance guarantee.</sub></p>
 
-| Instance and topology | Short note | Deployment template asset |
-| --- | --- | --- |
-| `Standard_ND96isr_MI300X_v5`, 4 × MI300X 192 GB, TP4 | Compact AMD topology | `deepseek-ai--deepseek-v4-flash-0731--512k-amd-4xmi300x` |
-| `Standard_ND96isr_MI300X_v5`, 8 × MI300X 192 GB, TP8 | More AMD throughput headroom | `deepseek-ai--deepseek-v4-flash-0731--512k-amd-8xmi300x` |
-| `Standard_ND96isr_H100_v5`, 8 × H100 80 GB, TP8 | Highest measured general throughput | `deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-8xh100` |
-| `Standard_ND96isr_H200_v5`, 2 × H200 141 GB, TP2 | Compact NVIDIA topology with strong concurrency | `deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-2xh200` |
+| Instance | SKU | Notes | Deployment template asset |
+| --- | --- | --- | --- |
+| 4 x AMD MI300X 192 GB | `Standard_ND96isr_MI300X_v5` | Uses half of the node's accelerators. Lower expected compute cost than the 8-GPU option, with lower measured throughput. | `deepseek-ai--deepseek-v4-flash-0731--512k-amd-4xmi300x` |
+| 8 x AMD MI300X 192 GB | `Standard_ND96isr_MI300X_v5` | Uses the full node for more throughput and KV-cache headroom, with higher accelerator cost than the 4-GPU option. | `deepseek-ai--deepseek-v4-flash-0731--512k-amd-8xmi300x` |
+| 8 x NVIDIA H100 80 GB | `Standard_ND96isr_H100_v5` | Highest measured ShareGPT and long-prefill throughput. Uses the largest NVIDIA accelerator allocation in this set. | `deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-8xh100` |
+| 2 x NVIDIA H200 141 GB | `Standard_ND96isr_H200_v5` | Fewest NVIDIA accelerators and the best measured 64-request concurrency. H200 capacity can carry a premium depending on region. | `deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-2xh200` |
+
+<p align="center"><sub>Pricing and capacity vary by Azure region. More accelerators generally increase hourly compute cost, while higher throughput can reduce cost per completed request.</sub></p>
 
 <div align="center">
 
@@ -67,7 +95,7 @@ The available templates cover AMD MI300X and NVIDIA H100 or H200 hardware. Eight
 
 </div>
 
-<p class="text-xs text-gray-500 dark:text-gray-400">Source: <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731" target="_blank" rel="noopener">DeepSeek V4 Flash 0731 model card</a>.</p>
+<p align="center"><sub>Source: <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731" target="_blank" rel="noopener">DeepSeek V4 Flash 0731 model card</a>.</sub></p>
 
 ## Deploy the model
 
