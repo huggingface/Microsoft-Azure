@@ -13,20 +13,21 @@ The Microsoft Foundry templates use a 524,288-token context so the model and its
 
 The four recipes keep the same 524,288-token context while changing the accelerator allocation. Each plot fixes the workload and compares the measured throughput or prefill latency across those recipes.
 
-<div class="not-prose my-8 space-y-6">
-  <figure class="overflow-x-auto border-t border-gray-200 pt-4 dark:border-gray-700">
+<hfoptions id="serving-metric">
+<hfoption id="ShareGPT">
+  <figure class="not-prose overflow-x-auto">
       <svg viewBox="0 0 880 365" role="img" aria-labelledby="deepseek-sharegpt-title" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
         <title id="deepseek-sharegpt-title">DeepSeek V4 Flash ShareGPT output throughput by recipe</title>
       <g>
         <text x="440" y="28" text-anchor="middle" fill="currentColor" font-size="18" font-weight="600">ShareGPT output throughput</text>
         <text x="440" y="48" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="12">1,000 requests, output tokens per second</text>
-        <g class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4">
+        <g class="hidden stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4">
           <line x1="230" y1="70" x2="230" y2="305" /><line x1="340" y1="70" x2="340" y2="305" /><line x1="450" y1="70" x2="450" y2="305" /><line x1="560" y1="70" x2="560" y2="305" /><line x1="670" y1="70" x2="670" y2="305" /><line x1="780" y1="70" x2="780" y2="305" />
         </g>
         <g fill="currentColor" font-size="13" text-anchor="end"><text x="215" y="99">4 x AMD MI300X</text><text x="215" y="159">8 x AMD MI300X</text><text x="215" y="219" font-weight="600">8 x NVIDIA H100</text><text x="215" y="279">2 x NVIDIA H200</text></g>
-        <g class="stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="95" x2="506" y2="95" /><line x1="230" y1="155" x2="537" y2="155" /><line x1="230" y1="275" x2="589" y2="275" /></g>
-        <line x1="230" y1="215" x2="700" y2="215" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
-        <g class="fill-white stroke-gray-500 dark:fill-gray-900 dark:stroke-gray-300" stroke-width="3"><circle cx="506" cy="95" r="7" tabindex="0"><title>4 x AMD MI300X: 2,511 output tokens per second</title></circle><circle cx="537" cy="155" r="7" tabindex="0"><title>8 x AMD MI300X: 2,789 output tokens per second</title></circle><circle cx="589" cy="275" r="7" tabindex="0"><title>2 x NVIDIA H200: 3,260 output tokens per second</title></circle></g>
+        <g class="hidden stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="95" x2="506" y2="95" /><line x1="230" y1="155" x2="537" y2="155" /><line x1="230" y1="275" x2="589" y2="275" /></g>
+        <line class="hidden" x1="230" y1="215" x2="700" y2="215" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+        <g fill="#9ca3af"><circle cx="506" cy="95" r="8" tabindex="0"><title>4 x AMD MI300X: 2,511 output tokens per second</title></circle><circle cx="537" cy="155" r="8" tabindex="0"><title>8 x AMD MI300X: 2,789 output tokens per second</title></circle><circle cx="589" cy="275" r="8" tabindex="0"><title>2 x NVIDIA H200: 3,260 output tokens per second</title></circle></g>
         <circle cx="700" cy="215" r="8" fill="#f59e0b" stroke="#92400e" stroke-width="2" tabindex="0"><title>Best measured: 8 x NVIDIA H100 at 4,273 output tokens per second</title></circle>
         <g fill="currentColor" font-size="13"><text x="519" y="100">2,511</text><text x="550" y="160">2,789</text><text x="713" y="220" font-weight="700">4,273</text><text x="602" y="280">3,260</text></g>
         <line x1="230" y1="305" x2="780" y2="305" class="stroke-gray-500 dark:stroke-gray-400" />
@@ -34,17 +35,19 @@ The four recipes keep the same 524,288-token context while changing the accelera
       </g>
       </svg>
   </figure>
-  <figure class="overflow-x-auto border-t border-gray-200 pt-4 dark:border-gray-700">
+</hfoption>
+<hfoption id="Concurrency">
+  <figure class="not-prose overflow-x-auto">
       <svg viewBox="0 0 880 365" role="img" aria-labelledby="deepseek-concurrency-title" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
         <title id="deepseek-concurrency-title">DeepSeek V4 Flash output throughput at 64 concurrent requests by recipe</title>
       <g>
         <text x="440" y="28" text-anchor="middle" fill="currentColor" font-size="18" font-weight="600">Fixed-concurrency output throughput</text>
         <text x="440" y="48" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="12">1,024 input tokens, 256 output tokens, 64 concurrent requests</text>
-        <g class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="70" x2="230" y2="305" /><line x1="367.5" y1="70" x2="367.5" y2="305" /><line x1="505" y1="70" x2="505" y2="305" /><line x1="642.5" y1="70" x2="642.5" y2="305" /><line x1="780" y1="70" x2="780" y2="305" /></g>
+        <g class="hidden stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="70" x2="230" y2="305" /><line x1="367.5" y1="70" x2="367.5" y2="305" /><line x1="505" y1="70" x2="505" y2="305" /><line x1="642.5" y1="70" x2="642.5" y2="305" /><line x1="780" y1="70" x2="780" y2="305" /></g>
         <g fill="currentColor" font-size="13" text-anchor="end"><text x="215" y="99">4 x AMD MI300X</text><text x="215" y="159">8 x AMD MI300X</text><text x="215" y="219">8 x NVIDIA H100</text><text x="215" y="279" font-weight="600">2 x NVIDIA H200</text></g>
-        <g class="stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="95" x2="515" y2="95" /><line x1="230" y1="155" x2="559" y2="155" /><line x1="230" y1="215" x2="661" y2="215" /></g>
-        <line x1="230" y1="275" x2="711" y2="275" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
-        <g class="fill-white stroke-gray-500 dark:fill-gray-900 dark:stroke-gray-300" stroke-width="3"><circle cx="515" cy="95" r="7" tabindex="0"><title>4 x AMD MI300X: 1,036 output tokens per second</title></circle><circle cx="559" cy="155" r="7" tabindex="0"><title>8 x AMD MI300X: 1,195 output tokens per second</title></circle><circle cx="661" cy="215" r="7" tabindex="0"><title>8 x NVIDIA H100: 1,566 output tokens per second</title></circle></g>
+        <g class="hidden stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="95" x2="515" y2="95" /><line x1="230" y1="155" x2="559" y2="155" /><line x1="230" y1="215" x2="661" y2="215" /></g>
+        <line class="hidden" x1="230" y1="275" x2="711" y2="275" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+        <g fill="#9ca3af"><circle cx="515" cy="95" r="8" tabindex="0"><title>4 x AMD MI300X: 1,036 output tokens per second</title></circle><circle cx="559" cy="155" r="8" tabindex="0"><title>8 x AMD MI300X: 1,195 output tokens per second</title></circle><circle cx="661" cy="215" r="8" tabindex="0"><title>8 x NVIDIA H100: 1,566 output tokens per second</title></circle></g>
         <circle cx="711" cy="275" r="8" fill="#f59e0b" stroke="#92400e" stroke-width="2" tabindex="0"><title>Best measured: 2 x NVIDIA H200 at 1,748 output tokens per second</title></circle>
         <g fill="currentColor" font-size="13"><text x="528" y="100">1,036</text><text x="572" y="160">1,195</text><text x="674" y="220">1,566</text><text x="724" y="280" font-weight="700">1,748</text></g>
         <line x1="230" y1="305" x2="780" y2="305" class="stroke-gray-500 dark:stroke-gray-400" />
@@ -52,17 +55,19 @@ The four recipes keep the same 524,288-token context while changing the accelera
       </g>
       </svg>
   </figure>
-  <figure class="overflow-x-auto border-t border-gray-200 pt-4 dark:border-gray-700">
+</hfoption>
+<hfoption id="16K throughput">
+  <figure class="not-prose overflow-x-auto">
       <svg viewBox="0 0 880 365" role="img" aria-labelledby="deepseek-prefill-title" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
         <title id="deepseek-prefill-title">DeepSeek V4 Flash 16K prefill throughput by recipe</title>
       <g>
         <text x="440" y="28" text-anchor="middle" fill="currentColor" font-size="18" font-weight="600">Long-prefill throughput</text>
         <text x="440" y="48" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="12">16,384 input tokens, concurrency 4, total tokens per second</text>
-        <g class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="70" x2="230" y2="305" /><line x1="340" y1="70" x2="340" y2="305" /><line x1="450" y1="70" x2="450" y2="305" /><line x1="560" y1="70" x2="560" y2="305" /><line x1="670" y1="70" x2="670" y2="305" /><line x1="780" y1="70" x2="780" y2="305" /></g>
+        <g class="hidden stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="70" x2="230" y2="305" /><line x1="340" y1="70" x2="340" y2="305" /><line x1="450" y1="70" x2="450" y2="305" /><line x1="560" y1="70" x2="560" y2="305" /><line x1="670" y1="70" x2="670" y2="305" /><line x1="780" y1="70" x2="780" y2="305" /></g>
         <g fill="currentColor" font-size="13" text-anchor="end"><text x="215" y="99">4 x AMD MI300X</text><text x="215" y="159">8 x AMD MI300X</text><text x="215" y="219" font-weight="600">8 x NVIDIA H100</text><text x="215" y="279">2 x NVIDIA H200</text></g>
-        <g class="stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="95" x2="424" y2="95" /><line x1="230" y1="155" x2="447" y2="155" /><line x1="230" y1="275" x2="668" y2="275" /></g>
-        <line x1="230" y1="215" x2="773" y2="215" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
-        <g class="fill-white stroke-gray-500 dark:fill-gray-900 dark:stroke-gray-300" stroke-width="3"><circle cx="424" cy="95" r="7" tabindex="0"><title>4 x AMD MI300X: 8,826 total tokens per second</title></circle><circle cx="447" cy="155" r="7" tabindex="0"><title>8 x AMD MI300X: 9,875 total tokens per second</title></circle><circle cx="668" cy="275" r="7" tabindex="0"><title>2 x NVIDIA H200: 19,900 total tokens per second</title></circle></g>
+        <g class="hidden stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="95" x2="424" y2="95" /><line x1="230" y1="155" x2="447" y2="155" /><line x1="230" y1="275" x2="668" y2="275" /></g>
+        <line class="hidden" x1="230" y1="215" x2="773" y2="215" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+        <g fill="#9ca3af"><circle cx="424" cy="95" r="8" tabindex="0"><title>4 x AMD MI300X: 8,826 total tokens per second</title></circle><circle cx="447" cy="155" r="8" tabindex="0"><title>8 x AMD MI300X: 9,875 total tokens per second</title></circle><circle cx="668" cy="275" r="8" tabindex="0"><title>2 x NVIDIA H200: 19,900 total tokens per second</title></circle></g>
         <circle cx="773" cy="215" r="8" fill="#f59e0b" stroke="#92400e" stroke-width="2" tabindex="0"><title>Best measured: 8 x NVIDIA H100 at 24,694 total tokens per second</title></circle>
         <g fill="currentColor" font-size="13"><text x="437" y="100">8,826</text><text x="460" y="160">9,875</text><text x="760" y="201" text-anchor="end" font-weight="700">24,694</text><text x="681" y="280">19,900</text></g>
         <line x1="230" y1="305" x2="780" y2="305" class="stroke-gray-500 dark:stroke-gray-400" />
@@ -70,17 +75,19 @@ The four recipes keep the same 524,288-token context while changing the accelera
       </g>
       </svg>
   </figure>
-  <figure class="overflow-x-auto border-t border-gray-200 pt-4 dark:border-gray-700">
+</hfoption>
+<hfoption id="16K TTFT">
+  <figure class="not-prose overflow-x-auto">
       <svg viewBox="0 0 880 365" role="img" aria-labelledby="deepseek-ttft-title" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
         <title id="deepseek-ttft-title">DeepSeek V4 Flash 16K prefill time to first token by recipe</title>
       <g>
         <text x="440" y="28" text-anchor="middle" fill="currentColor" font-size="18" font-weight="600">Long-prefill latency</text>
         <text x="440" y="48" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="12">16,384 input tokens, concurrency 4, mean time to first token, lower is better</text>
-        <g class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="70" x2="230" y2="305" /><line x1="367.5" y1="70" x2="367.5" y2="305" /><line x1="505" y1="70" x2="505" y2="305" /><line x1="642.5" y1="70" x2="642.5" y2="305" /><line x1="780" y1="70" x2="780" y2="305" /></g>
+        <g class="hidden stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="70" x2="230" y2="305" /><line x1="367.5" y1="70" x2="367.5" y2="305" /><line x1="505" y1="70" x2="505" y2="305" /><line x1="642.5" y1="70" x2="642.5" y2="305" /><line x1="780" y1="70" x2="780" y2="305" /></g>
         <g fill="currentColor" font-size="13" text-anchor="end"><text x="215" y="99">4 x AMD MI300X</text><text x="215" y="159">8 x AMD MI300X</text><text x="215" y="219" font-weight="600">8 x NVIDIA H100</text><text x="215" y="279">2 x NVIDIA H200</text></g>
-        <g class="stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="95" x2="684" y2="95" /><line x1="230" y1="155" x2="640" y2="155" /><line x1="230" y1="275" x2="524" y2="275" /></g>
-        <line x1="230" y1="215" x2="445" y2="215" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
-        <g class="fill-white stroke-gray-500 dark:fill-gray-900 dark:stroke-gray-300" stroke-width="3"><circle cx="684" cy="95" r="7" tabindex="0"><title>4 x AMD MI300X: 1.65 seconds mean time to first token</title></circle><circle cx="640" cy="155" r="7" tabindex="0"><title>8 x AMD MI300X: 1.49 seconds mean time to first token</title></circle><circle cx="524" cy="275" r="7" tabindex="0"><title>2 x NVIDIA H200: 1.07 seconds mean time to first token</title></circle></g>
+        <g class="hidden stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="95" x2="684" y2="95" /><line x1="230" y1="155" x2="640" y2="155" /><line x1="230" y1="275" x2="524" y2="275" /></g>
+        <line class="hidden" x1="230" y1="215" x2="445" y2="215" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+        <g fill="#9ca3af"><circle cx="684" cy="95" r="8" tabindex="0"><title>4 x AMD MI300X: 1.65 seconds mean time to first token</title></circle><circle cx="640" cy="155" r="8" tabindex="0"><title>8 x AMD MI300X: 1.49 seconds mean time to first token</title></circle><circle cx="524" cy="275" r="8" tabindex="0"><title>2 x NVIDIA H200: 1.07 seconds mean time to first token</title></circle></g>
         <circle cx="445" cy="215" r="8" fill="#f59e0b" stroke="#92400e" stroke-width="2" tabindex="0"><title>Best measured: 8 x NVIDIA H100 at 0.78 seconds mean time to first token</title></circle>
         <g fill="currentColor" font-size="13"><text x="697" y="100">1.65 s</text><text x="653" y="160">1.49 s</text><text x="458" y="220" font-weight="700">0.78 s</text><text x="537" y="280">1.07 s</text></g>
         <line x1="230" y1="305" x2="780" y2="305" class="stroke-gray-500 dark:stroke-gray-400" />
@@ -88,9 +95,10 @@ The four recipes keep the same 524,288-token context while changing the accelera
       </g>
       </svg>
   </figure>
-</div>
+</hfoption>
+</hfoptions>
 
-<div class="not-prose -mt-4 mb-6 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Source: validated serving runs using vLLM 0.33 on the listed Microsoft Foundry deployment templates. Results describe these workloads and are not a production performance guarantee.</div>
+<div class="not-prose mb-5 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Source: validated vLLM 0.33 serving runs on the listed templates.</div>
 
 | Instance | SKU | Notes | Deployment template asset |
 | --- | --- | --- | --- |
@@ -99,7 +107,7 @@ The four recipes keep the same 524,288-token context while changing the accelera
 | 8 x NVIDIA H100 80 GB | `Standard_ND96isr_H100_v5` | Highest measured ShareGPT and long-prefill throughput. Uses the largest NVIDIA accelerator allocation in this set. | `deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-8xh100` |
 | 2 x NVIDIA H200 141 GB | `Standard_ND96isr_H200_v5` | Fewest NVIDIA accelerators and the best measured 64-request concurrency. H200 capacity can carry a premium depending on region. | `deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-2xh200` |
 
-<div class="not-prose my-3 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Pricing and capacity vary by Azure region. More accelerators generally increase hourly compute cost, while higher throughput can reduce cost per completed request.</div>
+<div class="not-prose my-3 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Pricing and capacity vary by Azure region. Higher throughput can offset a higher hourly accelerator cost.</div>
 
 <div align="center">
 

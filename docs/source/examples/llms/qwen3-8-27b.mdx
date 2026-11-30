@@ -13,18 +13,19 @@ Microsoft Foundry provides deployment templates for A100, H100, and H200 acceler
 
 The measurements use vLLM 0.33, the Qwen tool and reasoning parsers, and the full 262,144-token context. Each plot fixes the workload and compares the available recipes in the metric that matters for that workload.
 
-<div class="not-prose my-8 space-y-6">
-  <figure class="overflow-x-auto border-t border-gray-200 pt-4 dark:border-gray-700">
+<hfoptions id="serving-metric">
+<hfoption id="ShareGPT">
+  <figure class="not-prose overflow-x-auto">
       <svg viewBox="0 0 880 375" role="img" aria-labelledby="qwen-sharegpt-title" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
         <title id="qwen-sharegpt-title">Qwen3.8 27B ShareGPT output throughput by recipe</title>
       <g>
         <text x="440" y="25" text-anchor="middle" fill="currentColor" font-size="18" font-weight="600">ShareGPT output throughput</text>
         <text x="440" y="45" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="12">1,000 requests, output tokens per second</text>
-        <g class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="65" x2="230" y2="315" /><line x1="340" y1="65" x2="340" y2="315" /><line x1="450" y1="65" x2="450" y2="315" /><line x1="560" y1="65" x2="560" y2="315" /><line x1="670" y1="65" x2="670" y2="315" /><line x1="780" y1="65" x2="780" y2="315" /></g>
+        <g class="hidden stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="65" x2="230" y2="315" /><line x1="340" y1="65" x2="340" y2="315" /><line x1="450" y1="65" x2="450" y2="315" /><line x1="560" y1="65" x2="560" y2="315" /><line x1="670" y1="65" x2="670" y2="315" /><line x1="780" y1="65" x2="780" y2="315" /></g>
         <g fill="currentColor" font-size="13" text-anchor="end"><text x="215" y="89">1 x NVIDIA A100</text><text x="215" y="139">2 x NVIDIA A100</text><text x="215" y="189">1 x NVIDIA H100</text><text x="215" y="239" font-weight="600">2 x NVIDIA H100</text><text x="215" y="289">1 x NVIDIA H200</text></g>
-        <g class="stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="85" x2="329" y2="85" /><line x1="230" y1="135" x2="429" y2="135" /><line x1="230" y1="185" x2="431" y2="185" /><line x1="230" y1="285" x2="540" y2="285" /></g>
-        <line x1="230" y1="235" x2="679" y2="235" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
-        <g class="fill-white stroke-gray-500 dark:fill-gray-900 dark:stroke-gray-300" stroke-width="3"><circle cx="329" cy="85" r="7" tabindex="0"><title>1 x NVIDIA A100: 901 output tokens per second</title></circle><circle cx="429" cy="135" r="7" tabindex="0"><title>2 x NVIDIA A100: 1,813 output tokens per second</title></circle><circle cx="431" cy="185" r="7" tabindex="0"><title>1 x NVIDIA H100: 1,828 output tokens per second</title></circle><circle cx="540" cy="285" r="7" tabindex="0"><title>1 x NVIDIA H200: 2,818 output tokens per second</title></circle></g>
+        <g class="hidden stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="85" x2="329" y2="85" /><line x1="230" y1="135" x2="429" y2="135" /><line x1="230" y1="185" x2="431" y2="185" /><line x1="230" y1="285" x2="540" y2="285" /></g>
+        <line class="hidden" x1="230" y1="235" x2="679" y2="235" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+        <g fill="#9ca3af"><circle cx="329" cy="85" r="8" tabindex="0"><title>1 x NVIDIA A100: 901 output tokens per second</title></circle><circle cx="429" cy="135" r="8" tabindex="0"><title>2 x NVIDIA A100: 1,813 output tokens per second</title></circle><circle cx="431" cy="185" r="8" tabindex="0"><title>1 x NVIDIA H100: 1,828 output tokens per second</title></circle><circle cx="540" cy="285" r="8" tabindex="0"><title>1 x NVIDIA H200: 2,818 output tokens per second</title></circle></g>
         <circle cx="679" cy="235" r="8" fill="#f59e0b" stroke="#92400e" stroke-width="2" tabindex="0"><title>Best measured: 2 x NVIDIA H100 at 4,081 output tokens per second</title></circle>
         <g fill="currentColor" font-size="13"><text x="342" y="90">901</text><text x="442" y="140">1,813</text><text x="444" y="190">1,828</text><text x="692" y="240" font-weight="700">4,081</text><text x="553" y="290">2,818</text></g>
         <line x1="230" y1="315" x2="780" y2="315" class="stroke-gray-500 dark:stroke-gray-400" />
@@ -32,17 +33,19 @@ The measurements use vLLM 0.33, the Qwen tool and reasoning parsers, and the ful
       </g>
       </svg>
   </figure>
-  <figure class="overflow-x-auto border-t border-gray-200 pt-4 dark:border-gray-700">
+</hfoption>
+<hfoption id="Concurrency">
+  <figure class="not-prose overflow-x-auto">
       <svg viewBox="0 0 880 375" role="img" aria-labelledby="qwen-concurrency-title" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
         <title id="qwen-concurrency-title">Qwen3.8 27B output throughput at 64 concurrent requests by recipe</title>
       <g>
         <text x="440" y="25" text-anchor="middle" fill="currentColor" font-size="18" font-weight="600">Fixed-concurrency output throughput</text>
         <text x="440" y="45" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="12">1,024 input tokens, 256 output tokens, 64 concurrent requests</text>
-        <g class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="65" x2="230" y2="315" /><line x1="367.5" y1="65" x2="367.5" y2="315" /><line x1="505" y1="65" x2="505" y2="315" /><line x1="642.5" y1="65" x2="642.5" y2="315" /><line x1="780" y1="65" x2="780" y2="315" /></g>
+        <g class="hidden stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="65" x2="230" y2="315" /><line x1="367.5" y1="65" x2="367.5" y2="315" /><line x1="505" y1="65" x2="505" y2="315" /><line x1="642.5" y1="65" x2="642.5" y2="315" /><line x1="780" y1="65" x2="780" y2="315" /></g>
         <g fill="currentColor" font-size="13" text-anchor="end"><text x="215" y="89">1 x NVIDIA A100</text><text x="215" y="139">2 x NVIDIA A100</text><text x="215" y="189">1 x NVIDIA H100</text><text x="215" y="239" font-weight="600">2 x NVIDIA H100</text><text x="215" y="289">1 x NVIDIA H200</text></g>
-        <g class="stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="85" x2="373" y2="85" /><line x1="230" y1="135" x2="478" y2="135" /><line x1="230" y1="185" x2="556" y2="185" /><line x1="230" y1="285" x2="662" y2="285" /></g>
-        <line x1="230" y1="235" x2="748" y2="235" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
-        <g class="fill-white stroke-gray-500 dark:fill-gray-900 dark:stroke-gray-300" stroke-width="3"><circle cx="373" cy="85" r="7" tabindex="0"><title>1 x NVIDIA A100: 521 output tokens per second</title></circle><circle cx="478" cy="135" r="7" tabindex="0"><title>2 x NVIDIA A100: 901 output tokens per second</title></circle><circle cx="556" cy="185" r="7" tabindex="0"><title>1 x NVIDIA H100: 1,187 output tokens per second</title></circle><circle cx="662" cy="285" r="7" tabindex="0"><title>1 x NVIDIA H200: 1,572 output tokens per second</title></circle></g>
+        <g class="hidden stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="85" x2="373" y2="85" /><line x1="230" y1="135" x2="478" y2="135" /><line x1="230" y1="185" x2="556" y2="185" /><line x1="230" y1="285" x2="662" y2="285" /></g>
+        <line class="hidden" x1="230" y1="235" x2="748" y2="235" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+        <g fill="#9ca3af"><circle cx="373" cy="85" r="8" tabindex="0"><title>1 x NVIDIA A100: 521 output tokens per second</title></circle><circle cx="478" cy="135" r="8" tabindex="0"><title>2 x NVIDIA A100: 901 output tokens per second</title></circle><circle cx="556" cy="185" r="8" tabindex="0"><title>1 x NVIDIA H100: 1,187 output tokens per second</title></circle><circle cx="662" cy="285" r="8" tabindex="0"><title>1 x NVIDIA H200: 1,572 output tokens per second</title></circle></g>
         <circle cx="748" cy="235" r="8" fill="#f59e0b" stroke="#92400e" stroke-width="2" tabindex="0"><title>Best measured: 2 x NVIDIA H100 at 1,885 output tokens per second</title></circle>
         <g fill="currentColor" font-size="13"><text x="386" y="90">521</text><text x="491" y="140">901</text><text x="569" y="190">1,187</text><text x="735" y="221" text-anchor="end" font-weight="700">1,885</text><text x="675" y="290">1,572</text></g>
         <line x1="230" y1="315" x2="780" y2="315" class="stroke-gray-500 dark:stroke-gray-400" />
@@ -50,17 +53,19 @@ The measurements use vLLM 0.33, the Qwen tool and reasoning parsers, and the ful
       </g>
       </svg>
   </figure>
-  <figure class="overflow-x-auto border-t border-gray-200 pt-4 dark:border-gray-700">
+</hfoption>
+<hfoption id="16K throughput">
+  <figure class="not-prose overflow-x-auto">
       <svg viewBox="0 0 880 375" role="img" aria-labelledby="qwen-prefill-title" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
         <title id="qwen-prefill-title">Qwen3.8 27B 16K prefill throughput by recipe</title>
       <g>
         <text x="440" y="25" text-anchor="middle" fill="currentColor" font-size="18" font-weight="600">Long-prefill throughput</text>
         <text x="440" y="45" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="12">16,384 input tokens, concurrency 4, total tokens per second</text>
-        <g class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="65" x2="230" y2="315" /><line x1="340" y1="65" x2="340" y2="315" /><line x1="450" y1="65" x2="450" y2="315" /><line x1="560" y1="65" x2="560" y2="315" /><line x1="670" y1="65" x2="670" y2="315" /><line x1="780" y1="65" x2="780" y2="315" /></g>
+        <g class="hidden stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="65" x2="230" y2="315" /><line x1="340" y1="65" x2="340" y2="315" /><line x1="450" y1="65" x2="450" y2="315" /><line x1="560" y1="65" x2="560" y2="315" /><line x1="670" y1="65" x2="670" y2="315" /><line x1="780" y1="65" x2="780" y2="315" /></g>
         <g fill="currentColor" font-size="13" text-anchor="end"><text x="215" y="89">1 x NVIDIA A100</text><text x="215" y="139">2 x NVIDIA A100</text><text x="215" y="189">1 x NVIDIA H100</text><text x="215" y="239" font-weight="600">2 x NVIDIA H100</text><text x="215" y="289">1 x NVIDIA H200</text></g>
-        <g class="stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="85" x2="345" y2="85" /><line x1="230" y1="135" x2="427" y2="135" /><line x1="230" y1="185" x2="518" y2="185" /><line x1="230" y1="285" x2="570" y2="285" /></g>
-        <line x1="230" y1="235" x2="724" y2="235" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
-        <g class="fill-white stroke-gray-500 dark:fill-gray-900 dark:stroke-gray-300" stroke-width="3"><circle cx="345" cy="85" r="7" tabindex="0"><title>1 x NVIDIA A100: 3,129 total tokens per second</title></circle><circle cx="427" cy="135" r="7" tabindex="0"><title>2 x NVIDIA A100: 5,382 total tokens per second</title></circle><circle cx="518" cy="185" r="7" tabindex="0"><title>1 x NVIDIA H100: 7,849 total tokens per second</title></circle><circle cx="570" cy="285" r="7" tabindex="0"><title>1 x NVIDIA H200: 9,264 total tokens per second</title></circle></g>
+        <g class="hidden stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="85" x2="345" y2="85" /><line x1="230" y1="135" x2="427" y2="135" /><line x1="230" y1="185" x2="518" y2="185" /><line x1="230" y1="285" x2="570" y2="285" /></g>
+        <line class="hidden" x1="230" y1="235" x2="724" y2="235" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+        <g fill="#9ca3af"><circle cx="345" cy="85" r="8" tabindex="0"><title>1 x NVIDIA A100: 3,129 total tokens per second</title></circle><circle cx="427" cy="135" r="8" tabindex="0"><title>2 x NVIDIA A100: 5,382 total tokens per second</title></circle><circle cx="518" cy="185" r="8" tabindex="0"><title>1 x NVIDIA H100: 7,849 total tokens per second</title></circle><circle cx="570" cy="285" r="8" tabindex="0"><title>1 x NVIDIA H200: 9,264 total tokens per second</title></circle></g>
         <circle cx="724" cy="235" r="8" fill="#f59e0b" stroke="#92400e" stroke-width="2" tabindex="0"><title>Best measured: 2 x NVIDIA H100 at 13,473 total tokens per second</title></circle>
         <g fill="currentColor" font-size="13"><text x="358" y="90">3,129</text><text x="440" y="140">5,382</text><text x="531" y="190">7,849</text><text x="737" y="240" font-weight="700">13,473</text><text x="583" y="290">9,264</text></g>
         <line x1="230" y1="315" x2="780" y2="315" class="stroke-gray-500 dark:stroke-gray-400" />
@@ -68,17 +73,19 @@ The measurements use vLLM 0.33, the Qwen tool and reasoning parsers, and the ful
       </g>
       </svg>
   </figure>
-  <figure class="overflow-x-auto border-t border-gray-200 pt-4 dark:border-gray-700">
+</hfoption>
+<hfoption id="16K TTFT">
+  <figure class="not-prose overflow-x-auto">
       <svg viewBox="0 0 880 375" role="img" aria-labelledby="qwen-ttft-title" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
         <title id="qwen-ttft-title">Qwen3.8 27B 16K prefill time to first token by recipe</title>
       <g>
         <text x="440" y="25" text-anchor="middle" fill="currentColor" font-size="18" font-weight="600">Long-prefill latency</text>
         <text x="440" y="45" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="12">16,384 input tokens, concurrency 4, mean time to first token, lower is better</text>
-        <g class="stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="65" x2="230" y2="315" /><line x1="321.7" y1="65" x2="321.7" y2="315" /><line x1="413.3" y1="65" x2="413.3" y2="315" /><line x1="505" y1="65" x2="505" y2="315" /><line x1="596.7" y1="65" x2="596.7" y2="315" /><line x1="688.3" y1="65" x2="688.3" y2="315" /><line x1="780" y1="65" x2="780" y2="315" /></g>
+        <g class="hidden stroke-gray-200 dark:stroke-gray-700" stroke-dasharray="3 4"><line x1="230" y1="65" x2="230" y2="315" /><line x1="321.7" y1="65" x2="321.7" y2="315" /><line x1="413.3" y1="65" x2="413.3" y2="315" /><line x1="505" y1="65" x2="505" y2="315" /><line x1="596.7" y1="65" x2="596.7" y2="315" /><line x1="688.3" y1="65" x2="688.3" y2="315" /><line x1="780" y1="65" x2="780" y2="315" /></g>
         <g fill="currentColor" font-size="13" text-anchor="end"><text x="215" y="89">1 x NVIDIA A100</text><text x="215" y="139">2 x NVIDIA A100</text><text x="215" y="189">1 x NVIDIA H100</text><text x="215" y="239" font-weight="600">2 x NVIDIA H100</text><text x="215" y="289">1 x NVIDIA H200</text></g>
-        <g class="stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="85" x2="762" y2="85" /><line x1="230" y1="135" x2="566" y2="135" /><line x1="230" y1="185" x2="588" y2="185" /><line x1="230" y1="285" x2="459" y2="285" /></g>
-        <line x1="230" y1="235" x2="444" y2="235" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
-        <g class="fill-white stroke-gray-500 dark:fill-gray-900 dark:stroke-gray-300" stroke-width="3"><circle cx="762" cy="85" r="7" tabindex="0"><title>1 x NVIDIA A100: 5.80 seconds mean time to first token</title></circle><circle cx="566" cy="135" r="7" tabindex="0"><title>2 x NVIDIA A100: 3.67 seconds mean time to first token</title></circle><circle cx="588" cy="185" r="7" tabindex="0"><title>1 x NVIDIA H100: 3.91 seconds mean time to first token</title></circle><circle cx="459" cy="285" r="7" tabindex="0"><title>1 x NVIDIA H200: 2.50 seconds mean time to first token</title></circle></g>
+        <g class="hidden stroke-gray-400 dark:stroke-gray-500" stroke-width="3" stroke-linecap="round"><line x1="230" y1="85" x2="762" y2="85" /><line x1="230" y1="135" x2="566" y2="135" /><line x1="230" y1="185" x2="588" y2="185" /><line x1="230" y1="285" x2="459" y2="285" /></g>
+        <line class="hidden" x1="230" y1="235" x2="444" y2="235" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+        <g fill="#9ca3af"><circle cx="762" cy="85" r="8" tabindex="0"><title>1 x NVIDIA A100: 5.80 seconds mean time to first token</title></circle><circle cx="566" cy="135" r="8" tabindex="0"><title>2 x NVIDIA A100: 3.67 seconds mean time to first token</title></circle><circle cx="588" cy="185" r="8" tabindex="0"><title>1 x NVIDIA H100: 3.91 seconds mean time to first token</title></circle><circle cx="459" cy="285" r="8" tabindex="0"><title>1 x NVIDIA H200: 2.50 seconds mean time to first token</title></circle></g>
         <circle cx="444" cy="235" r="8" fill="#f59e0b" stroke="#92400e" stroke-width="2" tabindex="0"><title>Best measured: 2 x NVIDIA H100 at 2.33 seconds mean time to first token</title></circle>
         <g fill="currentColor" font-size="13"><text x="749" y="71" text-anchor="end">5.80 s</text><text x="579" y="140">3.67 s</text><text x="601" y="190">3.91 s</text><text x="457" y="240" font-weight="700">2.33 s</text><text x="472" y="290">2.50 s</text></g>
         <line x1="230" y1="315" x2="780" y2="315" class="stroke-gray-500 dark:stroke-gray-400" />
@@ -86,9 +93,10 @@ The measurements use vLLM 0.33, the Qwen tool and reasoning parsers, and the ful
       </g>
       </svg>
   </figure>
-</div>
+</hfoption>
+</hfoptions>
 
-<div class="not-prose -mt-4 mb-6 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Source: validated serving runs on the listed Microsoft Foundry deployment templates. Results describe these workloads and are not a production performance guarantee.</div>
+<div class="not-prose mb-5 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Source: validated serving runs on the listed templates.</div>
 
 | Instance | SKU | Notes | Deployment template asset |
 | --- | --- | --- | --- |
@@ -98,7 +106,7 @@ The measurements use vLLM 0.33, the Qwen tool and reasoning parsers, and the ful
 | 2 x NVIDIA H100 80 GB | `Standard_NC80adis_H100_v5` | Highest measured throughput in every workload, with a higher expected hourly cost than the single-GPU templates. | `qwen--qwen3-8-27b--256k-nvidia-2xh100` |
 | 1 x NVIDIA H200 141 GB | `Standard_ND96isr_H200_v5` | More memory headroom, strong measured concurrency, and speculative MTP. H200 capacity can carry a premium depending on region. | `qwen--qwen3-8-27b--256k-nvidia-h200` |
 
-<div class="not-prose my-3 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Pricing and capacity vary by Azure region. More accelerators generally increase hourly compute cost, while higher throughput can reduce cost per completed request.</div>
+<div class="not-prose my-3 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Pricing and capacity vary by Azure region. Higher throughput can offset a higher hourly accelerator cost.</div>
 
 ## Deploy the model
 
