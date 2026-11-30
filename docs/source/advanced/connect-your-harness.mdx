@@ -9,15 +9,11 @@ An agent harness is the application that drives a model: it holds the conversati
 
 Choose a harness to see its setup instructions below.
 
-<div class="harness-picker">
-  <span id="codex" class="harness-choice" aria-hidden="true"></span>
-  <span id="hermes-agent" class="harness-choice" aria-hidden="true"></span>
-  <span id="claude-code" class="harness-choice" aria-hidden="true"></span>
-  <span id="opencode" class="harness-choice" aria-hidden="true"></span>
-  <span id="pi" class="harness-choice" aria-hidden="true"></span>
+<div data-sveltekit-noscroll data-sveltekit-keepfocus>
   <nav aria-label="Harness integrations" class="grid grid-cols-1 gap-4 sm:grid-cols-2 not-prose">
   <a
-    href="#codex"
+    href="?harness=codex"
+    aria-current="true"
     aria-controls="codex-instructions"
     class="!no-underline flex items-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2.5 shadow-sm hover:shadow-md hover:border-gray-300 dark:hover:border-gray-500 transition"
   >
@@ -32,7 +28,7 @@ Choose a harness to see its setup instructions below.
     </span>
   </a>
   <a
-    href="#hermes-agent"
+    href="?harness=hermes-agent"
     aria-controls="hermes-agent-instructions"
     class="!no-underline flex items-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2.5 shadow-sm hover:shadow-md hover:border-gray-300 dark:hover:border-gray-500 transition"
   >
@@ -47,7 +43,7 @@ Choose a harness to see its setup instructions below.
     </span>
   </a>
   <a
-    href="#claude-code"
+    href="?harness=claude-code"
     aria-controls="claude-code-instructions"
     class="!no-underline flex items-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2.5 shadow-sm hover:shadow-md hover:border-gray-300 dark:hover:border-gray-500 transition"
   >
@@ -62,7 +58,7 @@ Choose a harness to see its setup instructions below.
     </span>
   </a>
   <a
-    href="#opencode"
+    href="?harness=opencode"
     aria-controls="opencode-instructions"
     class="!no-underline flex items-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2.5 shadow-sm hover:shadow-md hover:border-gray-300 dark:hover:border-gray-500 transition"
   >
@@ -77,7 +73,7 @@ Choose a harness to see its setup instructions below.
     </span>
   </a>
   <a
-    href="#pi"
+    href="?harness=pi"
     aria-controls="pi-instructions"
     class="!no-underline flex items-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2.5 shadow-sm hover:shadow-md hover:border-gray-300 dark:hover:border-gray-500 transition"
   >
@@ -97,7 +93,7 @@ Choose a harness to see its setup instructions below.
   </a>
 </nav>
 
-<section id="codex-instructions" class="harness-guide" aria-labelledby="codex-name">
+<section id="codex-instructions" aria-labelledby="codex-name">
 
 <h2 id="codex-name">Codex</h2>
 
@@ -214,7 +210,7 @@ Open a new thread and confirm that the deployment name appears as the selected m
 
 </section>
 
-<section id="hermes-agent-instructions" class="harness-guide" aria-labelledby="hermes-agent-name">
+<section hidden id="hermes-agent-instructions" aria-labelledby="hermes-agent-name">
 
 <h2 id="hermes-agent-name">Hermes Agent</h2>
 
@@ -307,7 +303,7 @@ hermes \
 
 </section>
 
-<section id="claude-code-instructions" class="harness-guide" aria-labelledby="claude-code-name">
+<section hidden id="claude-code-instructions" aria-labelledby="claude-code-name">
 
 <h2 id="claude-code-name">Claude Code</h2>
 
@@ -319,14 +315,14 @@ Claude Code is built around Anthropic's Messages API and Claude-specific behavio
 
 For that reason, a Hugging Face open-model deployment cannot currently be connected to Claude Code or the Code tab in the Claude desktop application as a supported direct integration. Setting `ANTHROPIC_BASE_URL` does not make an OpenAI-compatible endpoint implement the Anthropic Messages API.
 
-Use [Codex](#codex), [OpenCode](#opencode), [Pi](#pi), or [Hermes Agent](#hermes-agent) for these deployments. If you are serving a Claude model through an Anthropic-compatible gateway instead, follow Anthropic's <a href="https://code.claude.com/docs/en/llm-gateway" target="_blank" rel="noopener">LLM gateway guide</a> and the gateway provider's compatibility documentation.
+Use [Codex](?harness=codex), [OpenCode](?harness=opencode), [Pi](?harness=pi), or [Hermes Agent](?harness=hermes-agent) for these deployments. If you are serving a Claude model through an Anthropic-compatible gateway instead, follow Anthropic's <a href="https://code.claude.com/docs/en/llm-gateway" target="_blank" rel="noopener">LLM gateway guide</a> and the gateway provider's compatibility documentation.
 
 > [!NOTE]
 > The Claude Code CLI, IDE integrations, and desktop Code tab are different surfaces, but this protocol limitation applies to all of them. A translation proxy may appear to work for simple prompts while still failing on tools, streaming, reasoning blocks, or session behavior; it is not treated as a supported configuration in this guide.
 
 </section>
 
-<section id="opencode-instructions" class="harness-guide" aria-labelledby="opencode-name">
+<section hidden id="opencode-instructions" aria-labelledby="opencode-name">
 
 <h2 id="opencode-name">OpenCode</h2>
 
@@ -416,7 +412,7 @@ For the desktop application, open the same project directory. It loads the proje
 
 </section>
 
-<section id="pi-instructions" class="harness-guide" aria-labelledby="pi-name">
+<section hidden id="pi-instructions" aria-labelledby="pi-name">
 
 <h2 id="pi-name">Pi</h2>
 
