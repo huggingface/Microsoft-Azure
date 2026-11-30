@@ -28,25 +28,6 @@
 
 - isExpanded: true
   sections:
-  - local: harness/index
-    title: Overview
-  - isExpanded: true
-    sections:
-    - local: harness/integrations/codex
-      title: Codex
-    - local: harness/integrations/hermes-agent
-      title: Hermes Agent
-    - local: harness/integrations/claude-code
-      title: Claude Code
-    - local: harness/integrations/opencode
-      title: OpenCode
-    - local: harness/integrations/pi
-      title: Pi
-    title: Integrations
-  title: Harness
-
-- isExpanded: true
-  sections:
   - local: examples/index
     title: Overview
   - isExpanded: true
@@ -63,5 +44,7 @@
 - sections:
   - local: advanced/reasoning
     title: Enable and disable reasoning
+  - local: advanced/connect-your-harness
+    title: Connect your harness
   title: Advanced
   isExpanded: false

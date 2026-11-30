@@ -46,3 +46,11 @@ catalog/featured/qwen: catalog/featured/qwen3-8-27b
 catalog/featured/deepseek-ai: catalog/featured/deepseek-v4-flash-0731
 catalog/featured/nvidia: catalog/featured/nemotron-3-5-super-vl-nvfp4
 catalog/featured/microsoft: catalog/featured/fara1-5-27b
+
+# Former harness overview and integration guides
+harness/index: advanced/connect-your-harness
+harness/integrations/codex: advanced/connect-your-harness#codex
+harness/integrations/hermes-agent: advanced/connect-your-harness#hermes-agent
+harness/integrations/claude-code: advanced/connect-your-harness#claude-code
+harness/integrations/opencode: advanced/connect-your-harness#opencode
+harness/integrations/pi: advanced/connect-your-harness#pi
