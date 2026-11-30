@@ -11,12 +11,10 @@
 
 Microsoft Foundry provides deployment templates for A100, H100, and H200 accelerators. The single-GPU templates keep deployment compact, while the two-GPU templates use tensor parallelism to increase aggregate throughput. The H200 template adds memory headroom and enables one speculative MTP token.
 
-The following measurements use vLLM 0.33, the Qwen tool and reasoning parsers, and the full 262,144-token context. All requests in the measured runs completed successfully.
+The measurements use vLLM 0.33, the Qwen tool and reasoning parsers, and the full 262,144-token context. Each plot fixes the workload and compares the available recipes in the metric that matters for that workload.
 
-<div class="not-prose my-8">
-  <details name="qwen-performance" open class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
-    <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-gray-800 dark:text-gray-200">ShareGPT output throughput <span class="ml-2 font-normal text-gray-500 dark:text-gray-400">Best: 2 x NVIDIA H100, 4,081 out/s</span></summary>
-    <div class="overflow-x-auto border-t border-gray-200 p-3 dark:border-gray-700">
+<div class="not-prose my-8 space-y-6">
+  <figure class="overflow-x-auto border-t border-gray-200 pt-4 dark:border-gray-700">
       <svg viewBox="0 0 880 375" role="img" aria-labelledby="qwen-sharegpt-title" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
         <title id="qwen-sharegpt-title">Qwen3.8 27B ShareGPT output throughput by recipe</title>
       <g>
@@ -33,11 +31,8 @@ The following measurements use vLLM 0.33, the Qwen tool and reasoning parsers, a
         <g class="fill-gray-500 dark:fill-gray-400" font-size="11" text-anchor="middle"><text x="230" y="334">0</text><text x="340" y="334">1,000</text><text x="450" y="334">2,000</text><text x="560" y="334">3,000</text><text x="670" y="334">4,000</text><text x="780" y="334">5,000</text><text x="505" y="360" font-size="12">Output tokens per second</text></g>
       </g>
       </svg>
-    </div>
-  </details>
-  <details name="qwen-performance" class="mt-2 overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
-    <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-gray-800 dark:text-gray-200">64 concurrent requests <span class="ml-2 font-normal text-gray-500 dark:text-gray-400">Best: 2 x NVIDIA H100, 1,885 out/s</span></summary>
-    <div class="overflow-x-auto border-t border-gray-200 p-3 dark:border-gray-700">
+  </figure>
+  <figure class="overflow-x-auto border-t border-gray-200 pt-4 dark:border-gray-700">
       <svg viewBox="0 0 880 375" role="img" aria-labelledby="qwen-concurrency-title" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
         <title id="qwen-concurrency-title">Qwen3.8 27B output throughput at 64 concurrent requests by recipe</title>
       <g>
@@ -54,11 +49,8 @@ The following measurements use vLLM 0.33, the Qwen tool and reasoning parsers, a
         <g class="fill-gray-500 dark:fill-gray-400" font-size="11" text-anchor="middle"><text x="230" y="334">0</text><text x="367.5" y="334">500</text><text x="505" y="334">1,000</text><text x="642.5" y="334">1,500</text><text x="780" y="334">2,000</text><text x="505" y="360" font-size="12">Output tokens per second</text></g>
       </g>
       </svg>
-    </div>
-  </details>
-  <details name="qwen-performance" class="mt-2 overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
-    <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-gray-800 dark:text-gray-200">16K prefill throughput <span class="ml-2 font-normal text-gray-500 dark:text-gray-400">Best: 2 x NVIDIA H100, 13,473 total tok/s</span></summary>
-    <div class="overflow-x-auto border-t border-gray-200 p-3 dark:border-gray-700">
+  </figure>
+  <figure class="overflow-x-auto border-t border-gray-200 pt-4 dark:border-gray-700">
       <svg viewBox="0 0 880 375" role="img" aria-labelledby="qwen-prefill-title" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
         <title id="qwen-prefill-title">Qwen3.8 27B 16K prefill throughput by recipe</title>
       <g>
@@ -75,11 +67,8 @@ The following measurements use vLLM 0.33, the Qwen tool and reasoning parsers, a
         <g class="fill-gray-500 dark:fill-gray-400" font-size="11" text-anchor="middle"><text x="230" y="334">0</text><text x="340" y="334">3K</text><text x="450" y="334">6K</text><text x="560" y="334">9K</text><text x="670" y="334">12K</text><text x="780" y="334">15K</text><text x="505" y="360" font-size="12">Total tokens per second</text></g>
       </g>
       </svg>
-    </div>
-  </details>
-  <details name="qwen-performance" class="mt-2 overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
-    <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-gray-800 dark:text-gray-200">16K prefill latency <span class="ml-2 font-normal text-gray-500 dark:text-gray-400">Best: 2 x NVIDIA H100, 2.33 s TTFT</span></summary>
-    <div class="overflow-x-auto border-t border-gray-200 p-3 dark:border-gray-700">
+  </figure>
+  <figure class="overflow-x-auto border-t border-gray-200 pt-4 dark:border-gray-700">
       <svg viewBox="0 0 880 375" role="img" aria-labelledby="qwen-ttft-title" class="min-w-[700px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
         <title id="qwen-ttft-title">Qwen3.8 27B 16K prefill time to first token by recipe</title>
       <g>
@@ -96,11 +85,10 @@ The following measurements use vLLM 0.33, the Qwen tool and reasoning parsers, a
         <g class="fill-gray-500 dark:fill-gray-400" font-size="11" text-anchor="middle"><text x="230" y="334">0</text><text x="321.7" y="334">1</text><text x="413.3" y="334">2</text><text x="505" y="334">3</text><text x="596.7" y="334">4</text><text x="688.3" y="334">5</text><text x="780" y="334">6</text><text x="505" y="360" font-size="12">Mean time to first token in seconds</text></g>
       </g>
       </svg>
-    </div>
-  </details>
+  </figure>
 </div>
 
-<p align="center"><sub>Open a metric to compare recipes in its native unit. Hover or focus a point for the exact measurement. Source: validated serving runs on the listed Microsoft Foundry deployment templates. Results are not a production performance guarantee.</sub></p>
+<div class="not-prose -mt-4 mb-6 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Source: validated serving runs on the listed Microsoft Foundry deployment templates. Results describe these workloads and are not a production performance guarantee.</div>
 
 | Instance | SKU | Notes | Deployment template asset |
 | --- | --- | --- | --- |
@@ -110,7 +98,7 @@ The following measurements use vLLM 0.33, the Qwen tool and reasoning parsers, a
 | 2 x NVIDIA H100 80 GB | `Standard_NC80adis_H100_v5` | Highest measured throughput in every workload, with a higher expected hourly cost than the single-GPU templates. | `qwen--qwen3-8-27b--256k-nvidia-2xh100` |
 | 1 x NVIDIA H200 141 GB | `Standard_ND96isr_H200_v5` | More memory headroom, strong measured concurrency, and speculative MTP. H200 capacity can carry a premium depending on region. | `qwen--qwen3-8-27b--256k-nvidia-h200` |
 
-<p align="center"><sub>Pricing and capacity vary by Azure region. More accelerators generally increase hourly compute cost, while higher throughput can reduce cost per completed request.</sub></p>
+<div class="not-prose my-3 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Pricing and capacity vary by Azure region. More accelerators generally increase hourly compute cost, while higher throughput can reduce cost per completed request.</div>
 
 ## Deploy the model
 
