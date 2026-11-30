@@ -1,96 +1,63 @@
 # Multimodal understanding with Qwen3.8 27B
 
-<a href="https://huggingface.co/Qwen/Qwen3.8-27B" target="_blank" rel="noopener"><code>Qwen/Qwen3.8-27B</code></a> is a dense 27B vision-language model for coding, agents, reasoning, and long-context document, image, and video understanding. Its compact size makes the full 262,144-token context practical on a single 80 GB accelerator, while larger topologies trade additional hardware for throughput.
+<a href="https://huggingface.co/Qwen/Qwen3.8-27B" target="_blank" rel="noopener"><code>Qwen/Qwen3.8-27B</code></a> is a dense 27B vision-language model for coding, agents, reasoning, and long-context document, image, and video understanding. It supports a 262,144-token context window and fits that full context on a single 80 GB accelerator.
 
 <div class="not-prose my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
   <div class="rounded-lg border border-gray-200 p-3 dark:border-gray-700"><div class="text-xs text-gray-500 dark:text-gray-400">Parameters</div><div class="mt-1 font-semibold text-gray-900 dark:text-gray-100">27B dense</div></div>
-  <div class="rounded-lg border border-gray-200 p-3 dark:border-gray-700"><div class="text-xs text-gray-500 dark:text-gray-400">Native context</div><div class="mt-1 font-semibold text-gray-900 dark:text-gray-100">262K tokens</div></div>
+  <div class="rounded-lg border border-gray-200 p-3 dark:border-gray-700"><div class="text-xs text-gray-500 dark:text-gray-400">Context</div><div class="mt-1 font-semibold text-gray-900 dark:text-gray-100">262K tokens</div></div>
   <div class="rounded-lg border border-gray-200 p-3 dark:border-gray-700"><div class="text-xs text-gray-500 dark:text-gray-400">Inputs</div><div class="mt-1 font-semibold text-gray-900 dark:text-gray-100">Text, image, video</div></div>
   <div class="rounded-lg border border-gray-200 p-3 dark:border-gray-700"><div class="text-xs text-gray-500 dark:text-gray-400">License</div><div class="mt-1 font-semibold text-gray-900 dark:text-gray-100">Apache 2.0</div></div>
 </div>
 
-## Choose a topology
+Microsoft Foundry provides deployment templates for A100, H100, and H200 accelerators. The single-GPU templates keep deployment compact, while the two-GPU templates use tensor parallelism to increase aggregate throughput. The H200 template adds memory headroom and enables one speculative MTP token.
 
-The 256K Foundry template is a useful default: one H100 serves the full native context without tensor parallelism. Two H100s improve aggregate throughput, while one H200 combines a larger memory margin with strong concurrency performance. A100 shapes remain practical when peak throughput is less important.
+The following measurements use vLLM 0.33, the Qwen tool and reasoning parsers, and the full 262,144-token context. All requests in the measured runs completed successfully.
 
-<style>
-  .benchmark-explorer { margin: 1.75rem 0; overflow: hidden; border: 1px solid #e5e7eb; border-radius: 0.9rem; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
-  .dark .benchmark-explorer { border-color: #374151; background: #111827; }
-  .benchmark-explorer > input { position: absolute; opacity: 0; pointer-events: none; }
-  .benchmark-tabs { display: flex; flex-wrap: wrap; gap: .4rem; padding: .75rem; border-bottom: 1px solid #e5e7eb; background: #f9fafb; }
-  .dark .benchmark-tabs { border-color: #374151; background: #1f2937; }
-  .benchmark-tabs label { cursor: pointer; border: 1px solid #d1d5db; border-radius: .55rem; padding: .4rem .7rem; color: #4b5563; background: #fff; font-size: .78rem; font-weight: 650; transition: all .15s ease; }
-  .dark .benchmark-tabs label { border-color: #4b5563; color: #d1d5db; background: #111827; }
-  .benchmark-panels { padding: 1rem; }
-  .benchmark-panel { display: none; }
-  .benchmark-panel-copy { margin: 0 0 1rem; color: #6b7280; font-size: .8rem; line-height: 1.45; }
-  .dark .benchmark-panel-copy { color: #9ca3af; }
-  .benchmark-row + .benchmark-row { margin-top: .9rem; }
-  .benchmark-row-head { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .35rem; color: #374151; font-size: .78rem; }
-  .dark .benchmark-row-head { color: #e5e7eb; }
-  .benchmark-row-value { flex-shrink: 0; font-variant-numeric: tabular-nums; font-weight: 650; }
-  .benchmark-track { height: .62rem; overflow: hidden; border-radius: 999px; background: #f3f4f6; }
-  .dark .benchmark-track { background: #374151; }
-  .benchmark-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff9d00, #ffcc4d); }
-  .benchmark-footnote { padding: 0 1rem 1rem; color: #6b7280; font-size: .72rem; line-height: 1.45; }
-  .dark .benchmark-footnote { color: #9ca3af; }
-  #qwen38-share:checked ~ .benchmark-tabs label[for="qwen38-share"],
-  #qwen38-concurrency:checked ~ .benchmark-tabs label[for="qwen38-concurrency"],
-  #qwen38-prefill:checked ~ .benchmark-tabs label[for="qwen38-prefill"] { border-color: #f59e0b; color: #92400e; background: #fffbeb; }
-  .dark #qwen38-share:checked ~ .benchmark-tabs label[for="qwen38-share"],
-  .dark #qwen38-concurrency:checked ~ .benchmark-tabs label[for="qwen38-concurrency"],
-  .dark #qwen38-prefill:checked ~ .benchmark-tabs label[for="qwen38-prefill"] { border-color: #f59e0b; color: #fcd34d; background: #292524; }
-  #qwen38-share:checked ~ .benchmark-panels .share-panel,
-  #qwen38-concurrency:checked ~ .benchmark-panels .concurrency-panel,
-  #qwen38-prefill:checked ~ .benchmark-panels .prefill-panel { display: block; }
-</style>
-<div class="benchmark-explorer not-prose">
-  <input type="radio" name="qwen38-metric" id="qwen38-share" checked />
-  <input type="radio" name="qwen38-metric" id="qwen38-concurrency" />
-  <input type="radio" name="qwen38-metric" id="qwen38-prefill" />
-  <div class="benchmark-tabs" role="tablist" aria-label="Benchmark workload">
-    <label for="qwen38-share">Throughput</label>
-    <label for="qwen38-concurrency">64 concurrent</label>
-    <label for="qwen38-prefill">16K prefill</label>
-  </div>
-  <div class="benchmark-panels">
-    <div class="benchmark-panel share-panel">
-      <p class="benchmark-panel-copy">ShareGPT, 1,000 prompts. Bars show aggregate output tokens per second; higher is better.</p>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>1 × NVIDIA A100 80 GB</span><span class="benchmark-row-value">901 output tok/s</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 22.1%"></div></div></div>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>2 × NVIDIA A100 80 GB</span><span class="benchmark-row-value">1,813 output tok/s</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 44.4%"></div></div></div>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>1 × NVIDIA H100 80 GB</span><span class="benchmark-row-value">1,828 output tok/s</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 44.8%"></div></div></div>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>2 × NVIDIA H100 80 GB</span><span class="benchmark-row-value">4,081 output tok/s</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 100.0%"></div></div></div>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>1 × NVIDIA H200 141 GB</span><span class="benchmark-row-value">2,818 output tok/s</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 69.1%"></div></div></div>
-    </div>
-    <div class="benchmark-panel concurrency-panel">
-      <p class="benchmark-panel-copy">512 random requests with about 1,024 input and 256 output tokens at a maximum concurrency of 64. Higher is better.</p>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>1 × NVIDIA A100 80 GB</span><span class="benchmark-row-value">521 output tok/s</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 27.7%"></div></div></div>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>2 × NVIDIA A100 80 GB</span><span class="benchmark-row-value">901 output tok/s</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 47.8%"></div></div></div>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>1 × NVIDIA H100 80 GB</span><span class="benchmark-row-value">1,187 output tok/s</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 63.0%"></div></div></div>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>2 × NVIDIA H100 80 GB</span><span class="benchmark-row-value">1,885 output tok/s</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 100.0%"></div></div></div>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>1 × NVIDIA H200 141 GB</span><span class="benchmark-row-value">1,572 output tok/s</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 83.4%"></div></div></div>
-    </div>
-    <div class="benchmark-panel prefill-panel">
-      <p class="benchmark-panel-copy">64 requests with about 16,384 input and 128 output tokens at concurrency 4. Bars show total token throughput; higher is better.</p>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>1 × NVIDIA A100 80 GB</span><span class="benchmark-row-value">3,129 total tok/s · 5.80 s TTFT</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 23.2%"></div></div></div>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>2 × NVIDIA A100 80 GB</span><span class="benchmark-row-value">5,382 total tok/s · 3.67 s TTFT</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 39.9%"></div></div></div>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>1 × NVIDIA H100 80 GB</span><span class="benchmark-row-value">7,849 total tok/s · 3.91 s TTFT</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 58.3%"></div></div></div>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>2 × NVIDIA H100 80 GB</span><span class="benchmark-row-value">13,473 total tok/s · 2.33 s TTFT</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 100.0%"></div></div></div>
-      <div class="benchmark-row"><div class="benchmark-row-head"><span>1 × NVIDIA H200 141 GB</span><span class="benchmark-row-value">9,264 total tok/s · 2.50 s TTFT</span></div><div class="benchmark-track"><div class="benchmark-fill" style="width: 68.8%"></div></div></div>
+<div class="not-prose my-8 grid gap-4 lg:grid-cols-3">
+  <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900">
+    <div class="font-semibold text-gray-900 dark:text-gray-100">ShareGPT throughput</div>
+    <div class="mb-4 text-xs text-gray-500 dark:text-gray-400">1,000 prompts, output tokens per second</div>
+    <div class="space-y-3 text-xs">
+      <div><div class="mb-1 flex justify-between gap-2"><span>1 × A100</span><span class="font-medium">901</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-yellow-400 dark:bg-yellow-500" style="width: 22.1%"></div></div></div>
+      <div><div class="mb-1 flex justify-between gap-2"><span>2 × A100</span><span class="font-medium">1,813</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-yellow-400 dark:bg-yellow-500" style="width: 44.4%"></div></div></div>
+      <div><div class="mb-1 flex justify-between gap-2"><span>1 × H100</span><span class="font-medium">1,828</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-yellow-400 dark:bg-yellow-500" style="width: 44.8%"></div></div></div>
+      <div><div class="mb-1 flex justify-between gap-2"><span>2 × H100</span><span class="font-medium">4,081</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-yellow-400 dark:bg-yellow-500" style="width: 100%"></div></div></div>
+      <div><div class="mb-1 flex justify-between gap-2"><span>1 × H200</span><span class="font-medium">2,818</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-yellow-400 dark:bg-yellow-500" style="width: 69.1%"></div></div></div>
     </div>
   </div>
-  <div class="benchmark-footnote">Observed measurements from validated vLLM configurations. Results describe these workloads and are not a production performance guarantee.</div>
+  <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900">
+    <div class="font-semibold text-gray-900 dark:text-gray-100">64 concurrent requests</div>
+    <div class="mb-4 text-xs text-gray-500 dark:text-gray-400">1,024 input, 256 output, output tokens per second</div>
+    <div class="space-y-3 text-xs">
+      <div><div class="mb-1 flex justify-between gap-2"><span>1 × A100</span><span class="font-medium">521</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-orange-400 dark:bg-orange-500" style="width: 27.7%"></div></div></div>
+      <div><div class="mb-1 flex justify-between gap-2"><span>2 × A100</span><span class="font-medium">901</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-orange-400 dark:bg-orange-500" style="width: 47.8%"></div></div></div>
+      <div><div class="mb-1 flex justify-between gap-2"><span>1 × H100</span><span class="font-medium">1,187</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-orange-400 dark:bg-orange-500" style="width: 63%"></div></div></div>
+      <div><div class="mb-1 flex justify-between gap-2"><span>2 × H100</span><span class="font-medium">1,885</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-orange-400 dark:bg-orange-500" style="width: 100%"></div></div></div>
+      <div><div class="mb-1 flex justify-between gap-2"><span>1 × H200</span><span class="font-medium">1,572</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-orange-400 dark:bg-orange-500" style="width: 83.4%"></div></div></div>
+    </div>
+  </div>
+  <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900">
+    <div class="font-semibold text-gray-900 dark:text-gray-100">16K prefill</div>
+    <div class="mb-4 text-xs text-gray-500 dark:text-gray-400">Concurrency 4, total tokens per second</div>
+    <div class="space-y-3 text-xs">
+      <div><div class="mb-1 flex justify-between gap-2"><span>1 × A100</span><span class="font-medium">3,129</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-amber-400 dark:bg-amber-500" style="width: 23.2%"></div></div></div>
+      <div><div class="mb-1 flex justify-between gap-2"><span>2 × A100</span><span class="font-medium">5,382</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-amber-400 dark:bg-amber-500" style="width: 39.9%"></div></div></div>
+      <div><div class="mb-1 flex justify-between gap-2"><span>1 × H100</span><span class="font-medium">7,849</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-amber-400 dark:bg-amber-500" style="width: 58.3%"></div></div></div>
+      <div><div class="mb-1 flex justify-between gap-2"><span>2 × H100</span><span class="font-medium">13,473</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-amber-400 dark:bg-amber-500" style="width: 100%"></div></div></div>
+      <div><div class="mb-1 flex justify-between gap-2"><span>1 × H200</span><span class="font-medium">9,264</span></div><div class="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700"><div class="h-full rounded-full bg-amber-400 dark:bg-amber-500" style="width: 68.8%"></div></div></div>
+    </div>
+  </div>
 </div>
 
-The measured configurations use vLLM 0.33, the Qwen tool and reasoning parsers, and a 262,144-token context. The two-accelerator recipes use tensor parallelism; the H200 measurement also enables one speculative MTP token. Every request in the plotted runs completed successfully.
+<p class="text-xs text-gray-500 dark:text-gray-400">Source: validated serving runs on the listed Microsoft Foundry deployment templates. Results describe these workloads and are not a production performance guarantee.</p>
 
-| Topology | Parallelism | Good fit |
+| Instance and topology | Short note | Deployment template asset |
 | --- | --- | --- |
-| 1 × A100 80 GB | Single GPU | Cost-aware long-context serving |
-| 2 × A100 80 GB | Tensor parallel 2 | More throughput on widely available hardware |
-| 1 × H100 80 GB | Single GPU | Balanced default for the 256K template |
-| 2 × H100 80 GB | Tensor parallel 2 | Highest measured aggregate throughput |
-| 1 × H200 141 GB | Single GPU + MTP | Memory headroom and strong concurrent serving |
+| `Standard_NC24ads_A100_v4`, 1 × A100 80 GB, TP1 | Cost-aware single-GPU serving | `qwen--qwen3-8-27b--256k-nvidia-a100` |
+| `Standard_NC48ads_A100_v4`, 2 × A100 80 GB, TP2 | Higher throughput on A100 | `qwen--qwen3-8-27b--256k-nvidia-2xa100` |
+| `Standard_NC40ads_H100_v5`, 1 × H100 80 GB, TP1 | Balanced single-GPU default | `qwen--qwen3-8-27b--256k-nvidia-h100` |
+| `Standard_NC80adis_H100_v5`, 2 × H100 80 GB, TP2 | Highest measured aggregate throughput | `qwen--qwen3-8-27b--256k-nvidia-2xh100` |
+| `Standard_ND96isr_H200_v5`, 1 × H200 141 GB, TP1 | Memory headroom and speculative MTP | `qwen--qwen3-8-27b--256k-nvidia-h200` |
 
 ## Deploy the model
 
@@ -101,7 +68,7 @@ pip install azure-identity "azure-mgmt-cognitiveservices>=15.0.0b2" openai
 az login
 ```
 
-Deploy the current model asset with the 256K H100 template:
+Deploy the current model asset with the single-H100 template:
 
 ```python
 from azure.identity import DefaultAzureCredential
@@ -136,9 +103,9 @@ print(deployment.properties.provisioning_state)
 ```
 
 > [!TIP]
-> Provisioning usually takes 15–20 minutes, but capacity pressure can make it take up to an hour.
+> Provisioning usually takes 15 to 20 minutes, but capacity pressure can make it take up to an hour.
 
-## Send a multimodal request
+## Send requests
 
 The endpoint is OpenAI compatible. This example asks the model to reason over an image and keeps prior reasoning available to the chat template for a later agent turn:
 
@@ -192,4 +159,20 @@ print(getattr(message, "reasoning", None))
 print(message.content)
 ```
 
-Use [reasoning controls](../../advanced/reasoning) to tune thinking per request, then connect the deployment to [Codex](../../harness/integrations/codex), [Hermes Agent](../../harness/integrations/hermes-agent), or another compatible harness.
+See [reasoning controls](../../advanced/reasoning) for request-level thinking options.
+
+## Connect to harness
+
+The deployment works with clients that support custom OpenAI-compatible endpoints. Follow the [harness overview](../../harness/index), then choose a guide for [Codex](../../harness/integrations/codex), [Hermes Agent](../../harness/integrations/hermes-agent), [OpenCode](../../harness/integrations/opencode), or [Pi](../../harness/integrations/pi).
+
+## Stop the deployment
+
+Delete the deployment when you are finished to release its accelerators and stop billing:
+
+```python
+client.managed_compute_deployments.begin_delete(
+    resource_group_name=RESOURCE_GROUP,
+    account_name=ACCOUNT_NAME,
+    deployment_name=DEPLOYMENT_NAME,
+).result()
+```
