@@ -35,7 +35,7 @@ deployment = client.managed_compute_deployments.begin_create_or_update(
     resource={
         "sku": {"name": "GlobalManagedCompute", "capacity": 1},
         "properties": {
-            "model": "azureml://registries/azure-huggingface/models/qwen--qwen3.8-27b/versions/2",
+            "model": "azureml://registries/azure-huggingface/models/qwen--qwen3.8-27b/versions/7",
             "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/qwen--qwen3-8-27b--256k-nvidia-h100/labels/latest",
             "acceleratorType": "H100_80GB",
             "versionUpgradeOption": "OnceNewDefaultVersionAvailable",

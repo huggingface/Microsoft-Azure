@@ -39,9 +39,6 @@ Add the following to `~/.config/opencode/opencode.json` for every project, or to
           "name": "<DEPLOYMENT-NAME>",
           "capabilities": {
             "tools": true,
-            "reasoning": {
-              "supported": true
-            },
             "input": ["text"],
             "output": ["text"]
           },
@@ -59,9 +56,7 @@ Add the following to `~/.config/opencode/opencode.json` for every project, or to
 }
 ```
 
-This example matches a Qwen3.8 27B deployment using a 256k template. Replace `limit.context` with the `max_model_len` of your deployment template and adjust the remaining capabilities to match the deployed model. The `4096` output limit is a conservative client-side default because this deployment template does not publish a separate maximum output length.
-
-OpenCode cannot infer the tool, reasoning, modality, or token limits of a custom model reliably. Supplying them here also gives its context compaction logic the correct limit. This Qwen deployment returns reasoning but does not accept adjustable `reasoning_effort` values, so `capabilities.reasoning` does not advertise effort variants. For a deployment that accepts them, add its supported `effort` values to that object.
+Replace `limit.context` with the `max_model_len` of your deployment template. Adjust the output limit and capabilities to match the deployed endpoint.
 
 Set the API key in the shell where you start OpenCode:
 

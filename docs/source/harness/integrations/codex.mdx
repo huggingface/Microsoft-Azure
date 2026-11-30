@@ -25,7 +25,7 @@ Run `codex app` to install or open the desktop application.
 > [!TIP]
 > This guide starts from an existing deployment. Follow the [quickstart](../../get-started/quickstart) first if you do not have one.
 
-The following example matches a Qwen3.8 27B deployment using a 256k template:
+Add the deployment and its context window to your Codex configuration:
 
 ```toml
 model = "<DEPLOYMENT-NAME>"
@@ -49,7 +49,7 @@ Create the catalog file referenced by `model_catalog_json` so Codex knows the co
   "models": [
     {
       "slug": "<DEPLOYMENT-NAME>",
-      "display_name": "Qwen3.8 27B on Microsoft Foundry",
+      "display_name": "<DEPLOYMENT-NAME> on Microsoft Foundry",
       "base_instructions": "Help the user with coding tasks and use tools when needed.",
       "context_window": 262144,
       "max_context_window": 262144,
@@ -71,7 +71,7 @@ Create the catalog file referenced by `model_catalog_json` so Codex knows the co
 }
 ```
 
-This Qwen deployment reasons internally but rejects adjustable `reasoning_effort` values, so `supported_reasoning_levels` is empty. For a deployment that accepts effort controls, list only its supported levels and set `model_reasoning_effort` in the TOML configuration. Use an absolute path for `model_catalog_json`.
+Use an absolute path for `model_catalog_json`. If the endpoint accepts reasoning-effort controls, list its supported levels in `supported_reasoning_levels` and set `model_reasoning_effort` in the TOML configuration.
 
 Set the API key in the shell where you will start Codex:
 

@@ -48,7 +48,7 @@ model:
   supports_vision: false
 ```
 
-This example matches a Qwen3.8 27B deployment using a 256k template. Replace `context_length` with the `max_model_len` of your deployment template. Set `supports_vision` only after validating image input through the deployed endpoint. Hermes can query `/models`, but Foundry does not expose the deployment template's complete capabilities there, so the explicit values remain the source of truth. The Qwen deployment reasons internally but rejects adjustable `reasoning_effort` values, so the configuration leaves the Hermes reasoning-effort setting unset.
+Replace `context_length` with the `max_model_len` of your deployment template. Set `supports_vision` to match the inputs accepted by the deployed endpoint.
 
 Set the API key in the shell where you start Hermes Agent:
 
