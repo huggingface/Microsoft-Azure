@@ -46,5 +46,6 @@
     title: Enable and disable reasoning
   - local: advanced/connect-your-harness
     title: Connect your harness
+    new: true
   title: Advanced
-  isExpanded: false
+  isExpanded: true
