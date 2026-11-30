@@ -1,8 +1,10 @@
-- local: index
+- isExpanded: true
+  sections:
+  - local: index
+    title: Hugging Face on Microsoft Foundry
+  - local: quickstart
+    title: Quickstart
   title: Overview
-
-- local: quickstart
-  title: Quickstart
 
 - isExpanded: true
   new: true
