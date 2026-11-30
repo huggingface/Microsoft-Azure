@@ -1,0 +1,38 @@
+# Nemotron 3.5 Super VL NVFP4
+
+<div class="not-prose my-4 max-w-xl">
+<a href="https://ai.azure.com/nextgen/goto/discover/models/nvidia--nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4/version/1/registry/azure-huggingface" aria-label="Open NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 in Microsoft Foundry" target="_blank" rel="noopener" class="!no-underline flex items-start gap-3 rounded-lg border border-gray-200 dark:border-gray-700 p-3 shadow-sm hover:shadow-md hover:border-gray-300 dark:hover:border-gray-500 transition">
+  <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt="NVIDIA logo" class="h-8 w-8 shrink-0 rounded-md bg-white object-contain p-0.5 ring-1 ring-gray-200" />
+  <span class="flex flex-1 flex-col gap-1 min-w-0">
+    <span class="flex items-center justify-between gap-2"><span class="flex items-center gap-2 min-w-0"><span class="break-words min-w-0 font-semibold text-gray-900 dark:text-gray-100">NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4</span><span class="rounded bg-green-50 px-1.5 py-0.5 text-xs font-semibold uppercase text-green-700 ring-1 ring-green-100 dark:bg-gray-800 dark:text-green-400 dark:ring-gray-700">New</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 shrink-0 text-gray-400 dark:text-gray-500"><path d="M8.5 15.5 20 4"/><path d="M14 4h6v6"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
+    <span class="text-sm text-gray-500 dark:text-gray-400">NVFP4 vision-language reasoning model for document understanding, coding, and tool use.</span>
+    <span class="flex items-center justify-between gap-2 pt-0.5"><span class="flex items-center gap-1"><span title="Text" class="inline-flex h-5 w-5 items-center justify-center rounded ring-1 dark:bg-gray-800 dark:ring-gray-700 bg-blue-50 text-blue-600 ring-blue-100"><span class="text-xs font-serif font-semibold leading-none">T</span></span><span title="Image" class="inline-flex h-5 w-5 items-center justify-center rounded ring-1 dark:bg-gray-800 dark:ring-gray-700 bg-green-50 text-green-600 ring-green-100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5-5 3.5 3.5L16 13l4 4"/></svg></span><span title="Video" class="inline-flex h-5 w-5 items-center justify-center rounded ring-1 dark:bg-gray-800 dark:ring-gray-700 bg-red-50 text-red-500 ring-red-100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10.5 6-3.5v10l-6-3.5"/></svg></span><span class="px-1 text-gray-400">&#8594;</span><span title="Text" class="inline-flex h-5 w-5 items-center justify-center rounded ring-1 dark:bg-gray-800 dark:ring-gray-700 bg-blue-50 text-blue-600 ring-blue-100"><span class="text-xs font-serif font-semibold leading-none">T</span></span></span><span class="shrink-0 text-xs text-gray-400 dark:text-gray-500">Oct 2026</span></span>
+  </span>
+</a>
+</div>
+
+Nemotron 3.5 Super VL combines a vision encoder with a mixture-of-experts language model. It can interpret figures in documents, read text in images, and answer questions about video. The NVFP4 checkpoint uses quantized weights and activates 12B parameters per token.
+
+## Specifications
+
+| Specification | Value |
+| --- | --- |
+| Architecture | Hybrid Mamba-2 and Transformer, 120B total parameters |
+| Weight precision | NVFP4 |
+| Inputs | Text, images, and video |
+| Foundry context window | 524,288 tokens |
+| Serving engine | vLLM |
+| License | OpenMDW-1.1 |
+
+## Visual understanding benchmarks
+
+NVIDIA evaluated the NVFP4 and BF16 checkpoints on the same tasks. The two scored equally on long-document understanding. The largest gap in this selection was on questions about scientific charts, where BF16 led by 0.94 points.
+
+| Benchmark | Task | NVFP4 score | BF16 score |
+| --- | --- | ---: | ---: |
+| MMLongBench-Doc | Answer questions about long documents | 62.82 | 62.82 |
+| OCRBench v2 (English) | Read and interpret text in images | 68.34 | 68.12 |
+| CharXiv reasoning | Reason about scientific charts | 79.88 | 80.82 |
+| Video-MME v2 | Answer questions about video | 32.54 | 32.85 |
+
+See [NVIDIA’s model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4#benchmarks) for the full evaluation.

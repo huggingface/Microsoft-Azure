@@ -13,15 +13,15 @@
     title: Overview
   - isExpanded: true
     sections:
-    - local: catalog/featured/qwen
-      title: Qwen
-    - local: catalog/featured/deepseek-ai
-      title: DeepSeek AI
-    - local: catalog/featured/nvidia
-      title: NVIDIA
-    - local: catalog/featured/microsoft
-      title: Microsoft
-    title: Featured
+    - local: catalog/featured/qwen3-8-27b
+      title: Qwen3.8-27B
+    - local: catalog/featured/deepseek-v4-flash-0731
+      title: DeepSeek-V4-Flash-0731
+    - local: catalog/featured/nemotron-3-5-super-vl-nvfp4
+      title: Nemotron 3.5 Super VL NVFP4
+    - local: catalog/featured/fara1-5-27b
+      title: Fara1.5-27B
+    title: Featured models
   - local: catalog/more
     title: And much more
   title: Catalog

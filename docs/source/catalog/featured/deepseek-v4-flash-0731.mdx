@@ -1,0 +1,37 @@
+# DeepSeek-V4-Flash-0731
+
+<div class="not-prose my-4 max-w-xl">
+<a href="https://ai.azure.com/nextgen/goto/discover/models/deepseek-ai--deepseek-v4-flash-0731/version/7/registry/azure-huggingface" aria-label="Open DeepSeek-V4-Flash-0731 in Microsoft Foundry" target="_blank" rel="noopener" class="!no-underline flex items-start gap-3 rounded-lg border border-gray-200 dark:border-gray-700 p-3 shadow-sm hover:shadow-md hover:border-gray-300 dark:hover:border-gray-500 transition">
+  <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6538815d1bdb3c40db94fbfa/xMBly9PUMphrFVMxLX4kq.png" alt="DeepSeek AI logo" class="h-8 w-8 shrink-0 rounded-md bg-white object-contain p-0.5 ring-1 ring-gray-200" />
+  <span class="flex flex-1 flex-col gap-1 min-w-0">
+    <span class="flex items-center justify-between gap-2"><span class="flex items-center gap-2 min-w-0"><span class="break-words min-w-0 font-semibold text-gray-900 dark:text-gray-100">DeepSeek-V4-Flash-0731</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 shrink-0 text-gray-400 dark:text-gray-500"><path d="M8.5 15.5 20 4"/><path d="M14 4h6v6"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
+    <span class="text-sm text-gray-500 dark:text-gray-400">DeepSeek V4 Flash 0731 MoE checkpoint for long-context reasoning and coding.</span>
+    <span class="flex items-center justify-between gap-2 pt-0.5"><span class="flex items-center gap-1"><span title="Text" class="inline-flex h-5 w-5 items-center justify-center rounded ring-1 dark:bg-gray-800 dark:ring-gray-700 bg-blue-50 text-blue-600 ring-blue-100"><span class="text-xs font-serif font-semibold leading-none">T</span></span><span class="px-1 text-gray-400">&#8594;</span><span title="Text" class="inline-flex h-5 w-5 items-center justify-center rounded ring-1 dark:bg-gray-800 dark:ring-gray-700 bg-blue-50 text-blue-600 ring-blue-100"><span class="text-xs font-serif font-semibold leading-none">T</span></span></span><span class="shrink-0 text-xs text-gray-400 dark:text-gray-500">Jul 2026</span></span>
+  </span>
+</a>
+</div>
+
+DeepSeek-V4-Flash-0731 is a text model for coding, reasoning, and tasks that require repeated tool calls. It activates 13B of its 284B parameters per token. The Foundry templates use half the upstream context window so the model and its FP8 key-value cache fit on one node.
+
+## Specifications
+
+| Specification | Value |
+| --- | --- |
+| Architecture | Mixture of experts, 284B total parameters, 13B active per token |
+| Upstream context window | 1,048,576 tokens |
+| Foundry context window | 524,288 tokens |
+| Serving engine | vLLM with DSpark speculative decoding |
+| License | MIT |
+
+## Foundry serving benchmarks
+
+Both tests measure aggregate output tokens per second with the same 524,288-token context configuration. ShareGPT uses 1,000 chat requests. The fixed-length test runs 64 concurrent requests, each with 1,024 input tokens and 256 output tokens.
+
+| GPUs | ShareGPT output (tokens/s) | Fixed-length output at 64 concurrent requests (tokens/s) |
+| --- | ---: | ---: |
+| 4 × MI300X | 2,511 | 1,036 |
+| 8 × MI300X | 2,789 | 1,195 |
+| 8 × H100 | 4,273 | 1,566 |
+| 2 × H200 | 3,260 | 1,748 |
+
+Eight H100s delivered the highest throughput on ShareGPT. Two H200s led on the fixed-length workload. See the [DeepSeek deployment example](../../examples/llms/deepseek-v4-flash-0731) for long-prompt throughput, latency, and deployment templates.

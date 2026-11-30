@@ -1,0 +1,38 @@
+# Qwen3.8-27B
+
+<div class="not-prose my-4 max-w-xl">
+<a href="https://ai.azure.com/nextgen/goto/discover/models/qwen--qwen3.8-27b/version/7/registry/azure-huggingface" aria-label="Open Qwen3.8-27B in Microsoft Foundry" target="_blank" rel="noopener" class="!no-underline flex items-start gap-3 rounded-lg border border-gray-200 dark:border-gray-700 p-3 shadow-sm hover:shadow-md hover:border-gray-300 dark:hover:border-gray-500 transition">
+  <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="Qwen logo" class="h-8 w-8 shrink-0 rounded-md bg-white object-contain p-0.5 ring-1 ring-gray-200" />
+  <span class="flex flex-1 flex-col gap-1 min-w-0">
+    <span class="flex items-center justify-between gap-2"><span class="flex items-center gap-2 min-w-0"><span class="break-words min-w-0 font-semibold text-gray-900 dark:text-gray-100">Qwen3.8-27B</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 shrink-0 text-gray-400 dark:text-gray-500"><path d="M8.5 15.5 20 4"/><path d="M14 4h6v6"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></span>
+    <span class="text-sm text-gray-500 dark:text-gray-400">Compact Qwen3.8 27B vision-language model for coding, agents, reasoning, images, and video.</span>
+    <span class="flex items-center justify-between gap-2 pt-0.5"><span class="flex items-center gap-1"><span title="Text" class="inline-flex h-5 w-5 items-center justify-center rounded ring-1 dark:bg-gray-800 dark:ring-gray-700 bg-blue-50 text-blue-600 ring-blue-100"><span class="text-xs font-serif font-semibold leading-none">T</span></span><span title="Image" class="inline-flex h-5 w-5 items-center justify-center rounded ring-1 dark:bg-gray-800 dark:ring-gray-700 bg-green-50 text-green-600 ring-green-100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5-5 3.5 3.5L16 13l4 4"/></svg></span><span title="Video" class="inline-flex h-5 w-5 items-center justify-center rounded ring-1 dark:bg-gray-800 dark:ring-gray-700 bg-red-50 text-red-500 ring-red-100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10.5 6-3.5v10l-6-3.5"/></svg></span><span class="px-1 text-gray-400">&#8594;</span><span title="Text" class="inline-flex h-5 w-5 items-center justify-center rounded ring-1 dark:bg-gray-800 dark:ring-gray-700 bg-blue-50 text-blue-600 ring-blue-100"><span class="text-xs font-serif font-semibold leading-none">T</span></span></span><span class="shrink-0 text-xs text-gray-400 dark:text-gray-500">Aug 2026</span></span>
+  </span>
+</a>
+</div>
+
+Qwen3.8-27B can answer questions that combine text, images, and video in one prompt. Its full context window fits on a single 80 GB accelerator. Foundry also offers two-GPU templates for workloads with many simultaneous requests.
+
+## Specifications
+
+| Specification | Value |
+| --- | --- |
+| Architecture | Dense, 27B parameters |
+| Inputs | Text, images, and video |
+| Foundry context window | 262,144 tokens |
+| Serving engine | vLLM |
+| License | Apache 2.0 |
+
+## Foundry serving benchmarks
+
+The ShareGPT test measures output tokens per second across 1,000 chat requests. The long-prompt test sends four concurrent requests with 16,384 input tokens each and measures the mean time until the first output token. Both tests use vLLM 0.33 with the full context window enabled.
+
+| GPUs | ShareGPT output (tokens/s) | Long-prompt time to first token (s) |
+| --- | ---: | ---: |
+| 1 × A100 | 901 | 5.80 |
+| 2 × A100 | 1,813 | 3.67 |
+| 1 × H100 | 1,828 | 3.91 |
+| 2 × H100 | 4,081 | 2.33 |
+| 1 × H200 | 2,818 | 2.50 |
+
+Two H100s delivered the highest chat throughput and the shortest time to first token. Among single-GPU configurations, the H200 led on both measures. See the [Qwen deployment example](../../examples/llms/qwen3-8-27b) for all four workloads and the deployment templates.

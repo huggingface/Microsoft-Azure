@@ -40,3 +40,9 @@ azure-ai/examples/deploy-smollm3: examples/index
 azure-ai/examples/deploy-vision-language-models: examples/index
 guides/one-click-deployment-azure-ai: quickstart
 guides/one-click-deployment-azure-ml: quickstart
+
+# Former featured publisher pages
+catalog/featured/qwen: catalog/featured/qwen3-8-27b
+catalog/featured/deepseek-ai: catalog/featured/deepseek-v4-flash-0731
+catalog/featured/nvidia: catalog/featured/nemotron-3-5-super-vl-nvfp4
+catalog/featured/microsoft: catalog/featured/fara1-5-27b
