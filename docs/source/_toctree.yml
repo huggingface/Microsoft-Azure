@@ -43,12 +43,6 @@
     title: Integrations
   title: Harness
 
-- sections:
-  - local: advanced/reasoning
-    title: Enable and disable reasoning
-  title: Advanced
-  isExpanded: false
-
 - isExpanded: true
   sections:
   - local: examples/index
@@ -63,3 +57,9 @@
       title: Multimodal understanding with Qwen3.8 27B
     title: LLMs
   title: Examples
+
+- sections:
+  - local: advanced/reasoning
+    title: Enable and disable reasoning
+  title: Advanced
+  isExpanded: false
