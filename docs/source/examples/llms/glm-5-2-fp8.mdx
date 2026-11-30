@@ -38,12 +38,12 @@ RESOURCE_GROUP = "<RESOURCE_GROUP>"
 ACCOUNT_NAME = "<ACCOUNT_NAME>"
 DEPLOYMENT_NAME = "zai-org--glm-5-2-fp8"
 
-client = CognitiveServicesManagementClient(
+az_client = CognitiveServicesManagementClient(
     credential=DefaultAzureCredential(),
     subscription_id=SUBSCRIPTION_ID,
 )
 
-deployment = client.managed_compute_deployments.begin_create_or_update(
+deployment = az_client.managed_compute_deployments.begin_create_or_update(
     resource_group_name=RESOURCE_GROUP,
     account_name=ACCOUNT_NAME,
     deployment_name=DEPLOYMENT_NAME,
@@ -102,3 +102,15 @@ print(response.output_text)
 [Connect the deployment to Codex](../../harness/integrations/codex), or your favourite harness, to use your model as an agent.
 
 ![](https://alvarobartt.com/assets/vid/posts/goal-glm-5.2-on-foundry/codex-glm-5.2-goal.mp4)
+
+## Stop the deployment
+
+Delete the deployment when you are finished to release its accelerators and stop billing.
+
+```python
+az_client.managed_compute_deployments.begin_delete(
+    resource_group_name=RESOURCE_GROUP,
+    account_name=ACCOUNT_NAME,
+    deployment_name=DEPLOYMENT_NAME,
+).result()
+```

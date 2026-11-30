@@ -143,12 +143,12 @@ RESOURCE_GROUP = "<RESOURCE_GROUP>"
 ACCOUNT_NAME = "<ACCOUNT_NAME>"
 DEPLOYMENT_NAME = "deepseek-ai--deepseek-v4-flash-0731"
 
-client = CognitiveServicesManagementClient(
+az_client = CognitiveServicesManagementClient(
     credential=DefaultAzureCredential(),
     subscription_id=SUBSCRIPTION_ID,
 )
 
-deployment = client.managed_compute_deployments.begin_create_or_update(
+deployment = az_client.managed_compute_deployments.begin_create_or_update(
     resource_group_name=RESOURCE_GROUP,
     account_name=ACCOUNT_NAME,
     deployment_name=DEPLOYMENT_NAME,
@@ -227,7 +227,7 @@ The deployment works with clients that support custom OpenAI-compatible endpoint
 Delete the deployment when you are finished to release its accelerators and stop billing:
 
 ```python
-client.managed_compute_deployments.begin_delete(
+az_client.managed_compute_deployments.begin_delete(
     resource_group_name=RESOURCE_GROUP,
     account_name=ACCOUNT_NAME,
     deployment_name=DEPLOYMENT_NAME,
