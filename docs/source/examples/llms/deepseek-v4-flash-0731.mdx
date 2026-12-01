@@ -11,8 +11,6 @@
 
 The Microsoft Foundry templates use a 524,288-token context so the model and its FP8 KV cache fit within one managed-compute node. Tensor and expert parallelism distribute the mixture-of-experts layers across the selected accelerators. The AMD MI300X and NVIDIA H200 templates also enable three-token DSpark speculative decoding, which reduces decode work without changing the OpenAI-compatible interface.
 
-The four templates keep the same 524,288-token context while changing the accelerator allocation. Each tab below shows every passing serving run we measured on that instance, so you can see how the template recipe compares with the other configurations we tried.
-
 <hfoptions id="kitchen-runs">
 <hfoption id="4 x AMD MI300X">
   <figure class="not-prose overflow-x-auto">
