@@ -11,9 +11,14 @@
 
 The Microsoft Foundry templates use a 524,288-token context so the model and its FP8 KV cache fit within one managed-compute node. Tensor and expert parallelism distribute the mixture-of-experts layers across the selected accelerators. Three-token DSpark speculative decoding reduces decode work without changing the OpenAI-compatible interface.
 
-<hfoptions id="benchmark-runs">
-<hfoption id="4 x AMD MI300X">
-  <div class="not-prose mb-2 mt-3 flex items-center gap-2"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65ff7616871b36bf84150cda/mBg2Z4Vcdt5bkjxbYJFej.png" alt="AMD logo" class="h-6 w-6 shrink-0 rounded-md bg-white object-contain p-0.5 ring-1 ring-gray-200 dark:ring-gray-700" /><span class="text-sm font-semibold text-gray-900 dark:text-gray-100">4 x AMD MI300X</span></div>
+<div class="not-prose group/runs">
+  <div class="my-1.5 flex flex-wrap items-center gap-2">
+    <label class="flex items-center gap-1.5 border rounded-lg px-1.5 py-1 leading-none select-none text-smd cursor-pointer text-gray-500 opacity-90 hover:text-gray-700 dark:hover:text-gray-200 hover:shadow-sm has-checked:border-gray-800 has-checked:bg-black dark:has-checked:bg-gray-700 has-checked:text-white has-checked:opacity-100 has-focus-visible:ring-2 has-focus-visible:ring-blue-500"><input type="radio" name="deepseek-v4-flash-0731-runs" id="deepseek-v4-flash-0731-run-0" class="sr-only" checked /><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65ff7616871b36bf84150cda/mBg2Z4Vcdt5bkjxbYJFej.png" alt="" aria-hidden="true" class="h-4 w-4 shrink-0 rounded object-contain" />4 x AMD MI300X</label>
+    <label class="flex items-center gap-1.5 border rounded-lg px-1.5 py-1 leading-none select-none text-smd cursor-pointer text-gray-500 opacity-90 hover:text-gray-700 dark:hover:text-gray-200 hover:shadow-sm has-checked:border-gray-800 has-checked:bg-black dark:has-checked:bg-gray-700 has-checked:text-white has-checked:opacity-100 has-focus-visible:ring-2 has-focus-visible:ring-blue-500"><input type="radio" name="deepseek-v4-flash-0731-runs" id="deepseek-v4-flash-0731-run-1" class="sr-only" /><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65ff7616871b36bf84150cda/mBg2Z4Vcdt5bkjxbYJFej.png" alt="" aria-hidden="true" class="h-4 w-4 shrink-0 rounded object-contain" />8 x AMD MI300X</label>
+    <label class="flex items-center gap-1.5 border rounded-lg px-1.5 py-1 leading-none select-none text-smd cursor-pointer text-gray-500 opacity-90 hover:text-gray-700 dark:hover:text-gray-200 hover:shadow-sm has-checked:border-gray-800 has-checked:bg-black dark:has-checked:bg-gray-700 has-checked:text-white has-checked:opacity-100 has-focus-visible:ring-2 has-focus-visible:ring-blue-500"><input type="radio" name="deepseek-v4-flash-0731-runs" id="deepseek-v4-flash-0731-run-2" class="sr-only" /><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt="" aria-hidden="true" class="h-4 w-4 shrink-0 rounded object-contain" />8 x NVIDIA H100</label>
+    <label class="flex items-center gap-1.5 border rounded-lg px-1.5 py-1 leading-none select-none text-smd cursor-pointer text-gray-500 opacity-90 hover:text-gray-700 dark:hover:text-gray-200 hover:shadow-sm has-checked:border-gray-800 has-checked:bg-black dark:has-checked:bg-gray-700 has-checked:text-white has-checked:opacity-100 has-focus-visible:ring-2 has-focus-visible:ring-blue-500"><input type="radio" name="deepseek-v4-flash-0731-runs" id="deepseek-v4-flash-0731-run-3" class="sr-only" /><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt="" aria-hidden="true" class="h-4 w-4 shrink-0 rounded object-contain" />2 x NVIDIA H200</label>
+  </div>
+  <div class="hidden group-has-[#deepseek-v4-flash-0731-run-0:checked]/runs:block">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 204" role="img" aria-labelledby="deepseek-v4-flash-0731-0-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
       <title id="deepseek-v4-flash-0731-0-title">4 x AMD MI300X: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
@@ -150,9 +155,8 @@ Differs from the template: no --speculative-config</title>
       </g>
     </svg>
   </figure>
-</hfoption>
-<hfoption id="8 x AMD MI300X">
-  <div class="not-prose mb-2 mt-3 flex items-center gap-2"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65ff7616871b36bf84150cda/mBg2Z4Vcdt5bkjxbYJFej.png" alt="AMD logo" class="h-6 w-6 shrink-0 rounded-md bg-white object-contain p-0.5 ring-1 ring-gray-200 dark:ring-gray-700" /><span class="text-sm font-semibold text-gray-900 dark:text-gray-100">8 x AMD MI300X</span></div>
+  </div>
+  <div class="hidden group-has-[#deepseek-v4-flash-0731-run-1:checked]/runs:block">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 204" role="img" aria-labelledby="deepseek-v4-flash-0731-1-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
       <title id="deepseek-v4-flash-0731-1-title">8 x AMD MI300X: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
@@ -289,9 +293,8 @@ Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;d
       </g>
     </svg>
   </figure>
-</hfoption>
-<hfoption id="8 x NVIDIA H100">
-  <div class="not-prose mb-2 mt-3 flex items-center gap-2"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt="NVIDIA logo" class="h-6 w-6 shrink-0 rounded-md bg-white object-contain p-0.5 ring-1 ring-gray-200 dark:ring-gray-700" /><span class="text-sm font-semibold text-gray-900 dark:text-gray-100">8 x NVIDIA H100</span></div>
+  </div>
+  <div class="hidden group-has-[#deepseek-v4-flash-0731-run-2:checked]/runs:block">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 556" role="img" aria-labelledby="deepseek-v4-flash-0731-2-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
       <title id="deepseek-v4-flash-0731-2-title">8 x NVIDIA H100: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
@@ -718,9 +721,8 @@ Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;d
       </g>
     </svg>
   </figure>
-</hfoption>
-<hfoption id="2 x NVIDIA H200">
-  <div class="not-prose mb-2 mt-3 flex items-center gap-2"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt="NVIDIA logo" class="h-6 w-6 shrink-0 rounded-md bg-white object-contain p-0.5 ring-1 ring-gray-200 dark:ring-gray-700" /><span class="text-sm font-semibold text-gray-900 dark:text-gray-100">2 x NVIDIA H200</span></div>
+  </div>
+  <div class="hidden group-has-[#deepseek-v4-flash-0731-run-3:checked]/runs:block">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 402" role="img" aria-labelledby="deepseek-v4-flash-0731-3-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
       <title id="deepseek-v4-flash-0731-3-title">2 x NVIDIA H200: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
@@ -1026,8 +1028,8 @@ Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;d
       </g>
     </svg>
   </figure>
-</hfoption>
-</hfoptions>
+  </div>
+</div>
 
 <div class="not-prose mb-5 mt-2 text-center text-xs leading-5 text-gray-500 dark:text-gray-400">&#127942; Deployment template on Microsoft Foundry.</div>
 
