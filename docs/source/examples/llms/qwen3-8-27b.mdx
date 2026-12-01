@@ -16,8 +16,8 @@ All templates use the Qwen tool and reasoning parsers and the full 262,144-token
 <hfoptions id="kitchen-runs">
 <hfoption id="1 x NVIDIA A100">
   <figure class="not-prose overflow-x-auto">
-    <svg viewBox="0 0 922 578" role="img" aria-labelledby="qwen-0-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
-      <title id="qwen-0-title">1 x NVIDIA A100: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
+    <svg viewBox="0 0 922 578" role="img" aria-labelledby="qwen3-8-27b-0-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+      <title id="qwen3-8-27b-0-title">1 x NVIDIA A100: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">23 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
@@ -51,7 +51,7 @@ Deployment template qwen--qwen3-8-27b--256k-nvidia-a100
       <g class="group">
         <title>CHUNKED PREFILL (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --enable-chunked-prefill; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="84" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="84" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="99" fill="currentColor" font-size="11.5">CHUNKED PREFILL</text>
         <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="90" width="53.9" height="10" rx="2" fill="#9ca3af" />
@@ -69,7 +69,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
       <g class="group">
         <title>CONTEXT 131K (vLLM 0.27.1)
 Differs from the template: --max-model-len 131072; --tensor-parallel-size 1; --max-num-seqs 256; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="106" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="106" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="121" fill="currentColor" font-size="11.5">CONTEXT 131K</text>
         <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="112" width="53.9" height="10" rx="2" fill="#9ca3af" />
@@ -87,7 +87,7 @@ Differs from the template: --max-model-len 131072; --tensor-parallel-size 1; --m
       <g class="group">
         <title>CONTEXT 262K (vLLM 0.27.1)
 Differs from the template: --tensor-parallel-size 1; --max-num-seqs 256; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="128" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="128" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="143" fill="currentColor" font-size="11.5">CONTEXT 262K</text>
         <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="134" width="53.7" height="10" rx="2" fill="#9ca3af" />
@@ -105,7 +105,7 @@ Differs from the template: --tensor-parallel-size 1; --max-num-seqs 256; no --en
       <g class="group">
         <title>BATCH TOKENS 8192 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --max-num-batched-tokens 8192; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="150" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="150" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="165" fill="currentColor" font-size="11.5">BATCH TOKENS 8192</text>
         <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="156" width="53.3" height="10" rx="2" fill="#9ca3af" />
@@ -123,7 +123,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
       <g class="group">
         <title>TEMPLATE (vLLM 0.30.0)
 Differs from the template: --max-num-seqs 256; --enable-prefix-caching; --enable-chunked-prefill; no --gpu-memory-utilization</title>
-        <rect x="0" y="172" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="172" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="187" fill="currentColor" font-size="11.5">TEMPLATE</text>
         <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.30.0</text>
         <rect x="308" y="178" width="53.2" height="10" rx="2" fill="#9ca3af" />
@@ -142,7 +142,7 @@ Differs from the template: --max-num-seqs 256; --enable-prefix-caching; --enable
       <g class="group">
         <title>BASELINE 65K (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="194" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="194" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="209" fill="currentColor" font-size="11.5">BASELINE 65K</text>
         <text x="294" y="209" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="200" width="53.0" height="10" rx="2" fill="#9ca3af" />
@@ -160,7 +160,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
       <g class="group">
         <title>MM ENCODER DATA (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --mm-encoder-tp-mode data; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="216" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="216" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="231" fill="currentColor" font-size="11.5">MM ENCODER DATA</text>
         <text x="294" y="231" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="222" width="53.0" height="10" rx="2" fill="#9ca3af" />
@@ -178,7 +178,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
       <g class="group">
         <title>PREFIX CACHE (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --enable-prefix-caching; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="238" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="238" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="253" fill="currentColor" font-size="11.5">PREFIX CACHE</text>
         <text x="294" y="253" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="244" width="53.0" height="10" rx="2" fill="#9ca3af" />
@@ -196,7 +196,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
       <g class="group">
         <title>BASELINE (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="260" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="260" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="275" fill="currentColor" font-size="11.5">BASELINE</text>
         <text x="294" y="275" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="266" width="52.9" height="10" rx="2" fill="#9ca3af" />
@@ -211,7 +211,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
       <g class="group">
         <title>PREFIX + CHUNKED (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --enable-prefix-caching; --enable-chunked-prefill; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="282" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="282" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="297" fill="currentColor" font-size="11.5">PREFIX + CHUNKED</text>
         <text x="294" y="297" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="288" width="52.6" height="10" rx="2" fill="#9ca3af" />
@@ -229,7 +229,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
       <g class="group">
         <title>MNBT16KG (vLLM 0.33.0)
 Differs from the template: --max-num-batched-tokens 16384</title>
-        <rect x="0" y="304" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="304" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="319" fill="currentColor" font-size="11.5">MNBT16KG</text>
         <text x="294" y="319" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="310" width="52.4" height="10" rx="2" fill="#9ca3af" />
@@ -248,7 +248,7 @@ Differs from the template: --max-num-batched-tokens 16384</title>
       <g class="group">
         <title>MNBT8KG (vLLM 0.33.0)
 Differs from the template: --max-num-batched-tokens 8192</title>
-        <rect x="0" y="326" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="326" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="341" fill="currentColor" font-size="11.5">MNBT8KG</text>
         <text x="294" y="341" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="332" width="52.3" height="10" rx="2" fill="#9ca3af" />
@@ -267,7 +267,7 @@ Differs from the template: --max-num-batched-tokens 8192</title>
       <g class="group">
         <title>BASELINE (vLLM 0.33.0)
 Differs from the template: no --gpu-memory-utilization</title>
-        <rect x="0" y="348" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="348" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="363" fill="currentColor" font-size="11.5">BASELINE</text>
         <text x="294" y="363" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="354" width="51.5" height="10" rx="2" fill="#9ca3af" />
@@ -286,7 +286,7 @@ Differs from the template: no --gpu-memory-utilization</title>
       <g class="group">
         <title>MNBT8K (vLLM 0.33.0)
 Differs from the template: --max-num-batched-tokens 8192; no --gpu-memory-utilization</title>
-        <rect x="0" y="370" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="370" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="385" fill="currentColor" font-size="11.5">MNBT8K</text>
         <text x="294" y="385" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="376" width="51.4" height="10" rx="2" fill="#9ca3af" />
@@ -305,7 +305,7 @@ Differs from the template: --max-num-batched-tokens 8192; no --gpu-memory-utiliz
       <g class="group">
         <title>PREFIX + CHUNKED + BATCH 16384 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --enable-prefix-caching; --enable-chunked-prefill; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="392" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="392" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="407" fill="currentColor" font-size="11.5">PREFIX + CHUNKED + BATCH 16384</text>
         <text x="294" y="407" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="398" width="51.1" height="10" rx="2" fill="#9ca3af" />
@@ -323,7 +323,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
       <g class="group">
         <title>BATCH TOKENS 16384 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="414" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="414" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="429" fill="currentColor" font-size="11.5">BATCH TOKENS 16384</text>
         <text x="294" y="429" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="420" width="50.5" height="10" rx="2" fill="#9ca3af" />
@@ -341,7 +341,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
       <g class="group">
         <title>MTP1G (vLLM 0.33.0)
 Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}</title>
-        <rect x="0" y="436" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="436" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="451" fill="currentColor" font-size="11.5">MTP1G</text>
         <text x="294" y="451" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="442" width="49.6" height="10" rx="2" fill="#9ca3af" />
@@ -360,7 +360,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
       <g class="group">
         <title>MTP1GR (vLLM 0.33.0)
 Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}</title>
-        <rect x="0" y="458" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="458" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="473" fill="currentColor" font-size="11.5">MTP1GR</text>
         <text x="294" y="473" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="464" width="48.8" height="10" rx="2" fill="#9ca3af" />
@@ -379,7 +379,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
       <g class="group">
         <title>MTP 1 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="480" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="480" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="495" fill="currentColor" font-size="11.5">MTP 1</text>
         <text x="294" y="495" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="486" width="46.7" height="10" rx="2" fill="#9ca3af" />
@@ -397,7 +397,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
       <g class="group">
         <title>MTP2G96 (vLLM 0.33.0)
 Differs from the template: --gpu-memory-utilization 0.96; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}</title>
-        <rect x="0" y="502" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="502" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="517" fill="currentColor" font-size="11.5">MTP2G96</text>
         <text x="294" y="517" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="508" width="44.2" height="10" rx="2" fill="#9ca3af" />
@@ -416,7 +416,7 @@ Differs from the template: --gpu-memory-utilization 0.96; --speculative-config {
       <g class="group">
         <title>MTP 3 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="524" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="524" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="539" fill="currentColor" font-size="11.5">MTP 3</text>
         <text x="294" y="539" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="530" width="36.6" height="10" rx="2" fill="#9ca3af" />
@@ -434,7 +434,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
       <g class="group">
         <title>MTP 5 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:5}; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
-        <rect x="0" y="546" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="546" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="561" fill="currentColor" font-size="11.5">MTP 5</text>
         <text x="294" y="561" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="552" width="28.3" height="10" rx="2" fill="#9ca3af" />
@@ -454,8 +454,8 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
 </hfoption>
 <hfoption id="2 x NVIDIA A100">
   <figure class="not-prose overflow-x-auto">
-    <svg viewBox="0 0 922 578" role="img" aria-labelledby="qwen-1-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
-      <title id="qwen-1-title">2 x NVIDIA A100: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
+    <svg viewBox="0 0 922 578" role="img" aria-labelledby="qwen3-8-27b-1-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+      <title id="qwen3-8-27b-1-title">2 x NVIDIA A100: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">23 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
@@ -489,7 +489,7 @@ Deployment template qwen--qwen3-8-27b--256k-nvidia-2xa100
       <g class="group">
         <title>PREFIX + CHUNKED + BATCH 16384 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="84" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="84" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="99" fill="currentColor" font-size="11.5">PREFIX + CHUNKED + BATCH 16384</text>
         <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
@@ -507,7 +507,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
       <g class="group">
         <title>PREFIX + CHUNKED (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="106" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="106" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="121" fill="currentColor" font-size="11.5">PREFIX + CHUNKED</text>
         <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="112" width="53.7" height="10" rx="2" fill="#9ca3af" />
@@ -525,7 +525,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
       <g class="group">
         <title>PREFIX CACHE (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --enable-prefix-caching; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="128" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="128" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="143" fill="currentColor" font-size="11.5">PREFIX CACHE</text>
         <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="134" width="53.7" height="10" rx="2" fill="#9ca3af" />
@@ -543,7 +543,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; no --
       <g class="group">
         <title>BATCH TOKENS 16384 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="150" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="150" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="165" fill="currentColor" font-size="11.5">BATCH TOKENS 16384</text>
         <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="156" width="51.0" height="10" rx="2" fill="#9ca3af" />
@@ -561,7 +561,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384
       <g class="group">
         <title>CHUNKED PREFILL (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --enable-chunked-prefill; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="172" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="172" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="187" fill="currentColor" font-size="11.5">CHUNKED PREFILL</text>
         <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="178" width="50.9" height="10" rx="2" fill="#9ca3af" />
@@ -579,7 +579,7 @@ Differs from the template: --max-model-len 65536; --enable-chunked-prefill; no -
       <g class="group">
         <title>MNBT16K (vLLM 0.33.0)
 Differs from the template: --max-num-batched-tokens 16384</title>
-        <rect x="0" y="194" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="194" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="209" fill="currentColor" font-size="11.5">MNBT16K</text>
         <text x="294" y="209" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="200" width="50.8" height="10" rx="2" fill="#9ca3af" />
@@ -598,7 +598,7 @@ Differs from the template: --max-num-batched-tokens 16384</title>
       <g class="group">
         <title>BATCH TOKENS 8192 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="216" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="216" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="231" fill="currentColor" font-size="11.5">BATCH TOKENS 8192</text>
         <text x="294" y="231" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="222" width="50.8" height="10" rx="2" fill="#9ca3af" />
@@ -616,7 +616,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192;
       <g class="group">
         <title>CONTEXT 131K (vLLM 0.27.1)
 Differs from the template: --max-model-len 131072; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="238" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="238" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="253" fill="currentColor" font-size="11.5">CONTEXT 131K</text>
         <text x="294" y="253" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="244" width="50.8" height="10" rx="2" fill="#9ca3af" />
@@ -634,7 +634,7 @@ Differs from the template: --max-model-len 131072; no --enable-prompt-tokens-det
       <g class="group">
         <title>CONTEXT 262K (vLLM 0.27.1)
 Differs from the template: no --enable-prompt-tokens-details</title>
-        <rect x="0" y="260" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="260" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="275" fill="currentColor" font-size="11.5">CONTEXT 262K</text>
         <text x="294" y="275" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="266" width="50.8" height="10" rx="2" fill="#9ca3af" />
@@ -652,7 +652,7 @@ Differs from the template: no --enable-prompt-tokens-details</title>
       <g class="group">
         <title>MAX SEQS 256 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --max-num-seqs 256; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="282" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="282" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="297" fill="currentColor" font-size="11.5">MAX SEQS 256</text>
         <text x="294" y="297" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="288" width="50.7" height="10" rx="2" fill="#9ca3af" />
@@ -670,7 +670,7 @@ Differs from the template: --max-model-len 65536; --max-num-seqs 256; no --enabl
       <g class="group">
         <title>TEMPLATE (vLLM 0.30.0)
 Differs from the template: --enable-prefix-caching; --enable-chunked-prefill</title>
-        <rect x="0" y="304" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="304" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="319" fill="currentColor" font-size="11.5">TEMPLATE</text>
         <text x="294" y="319" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.30.0</text>
         <rect x="308" y="310" width="50.7" height="10" rx="2" fill="#9ca3af" />
@@ -689,7 +689,7 @@ Differs from the template: --enable-prefix-caching; --enable-chunked-prefill</ti
       <g class="group">
         <title>BASELINE 65K (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="326" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="326" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="341" fill="currentColor" font-size="11.5">BASELINE 65K</text>
         <text x="294" y="341" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="332" width="50.6" height="10" rx="2" fill="#9ca3af" />
@@ -707,7 +707,7 @@ Differs from the template: --max-model-len 65536; no --enable-prompt-tokens-deta
       <g class="group">
         <title>MM ENCODER DATA (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="348" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="348" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="363" fill="currentColor" font-size="11.5">MM ENCODER DATA</text>
         <text x="294" y="363" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="354" width="50.6" height="10" rx="2" fill="#9ca3af" />
@@ -725,7 +725,7 @@ Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data; no 
       <g class="group">
         <title>MTP 1 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="370" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="370" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="385" fill="currentColor" font-size="11.5">MTP 1</text>
         <text x="294" y="385" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="376" width="49.2" height="10" rx="2" fill="#9ca3af" />
@@ -743,7 +743,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       <g class="group">
         <title>MTP2 (vLLM 0.33.0)
 Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}</title>
-        <rect x="0" y="392" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="392" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="407" fill="currentColor" font-size="11.5">MTP2</text>
         <text x="294" y="407" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="398" width="46.3" height="10" rx="2" fill="#9ca3af" />
@@ -762,7 +762,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
       <g class="group">
         <title>MTP2MNBT16K (vLLM 0.33.0)
 Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}; --max-num-batched-tokens 16384</title>
-        <rect x="0" y="414" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="414" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="429" fill="currentColor" font-size="11.5">MTP2MNBT16K</text>
         <text x="294" y="429" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="420" width="46.1" height="10" rx="2" fill="#9ca3af" />
@@ -781,7 +781,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
       <g class="group">
         <title>MTP2R (vLLM 0.33.0)
 Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}</title>
-        <rect x="0" y="436" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="436" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="451" fill="currentColor" font-size="11.5">MTP2R</text>
         <text x="294" y="451" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="442" width="45.9" height="10" rx="2" fill="#9ca3af" />
@@ -800,7 +800,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
       <g class="group">
         <title>DATA PARALLEL 2 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --data-parallel-size 2; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="458" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="458" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="473" fill="currentColor" font-size="11.5">DATA PARALLEL 2</text>
         <text x="294" y="473" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="464" width="45.4" height="10" rx="2" fill="#9ca3af" />
@@ -818,7 +818,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --da
       <g class="group">
         <title>DP2 (vLLM 0.33.0)
 Differs from the template: --data-parallel-size 2; no --tensor-parallel-size</title>
-        <rect x="0" y="480" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="480" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="495" fill="currentColor" font-size="11.5">DP2</text>
         <text x="294" y="495" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="486" width="44.4" height="10" rx="2" fill="#9ca3af" />
@@ -837,7 +837,7 @@ Differs from the template: --data-parallel-size 2; no --tensor-parallel-size</ti
       <g class="group">
         <title>MTP3 (vLLM 0.33.0)
 Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}</title>
-        <rect x="0" y="502" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="502" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="517" fill="currentColor" font-size="11.5">MTP3</text>
         <text x="294" y="517" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="508" width="42.0" height="10" rx="2" fill="#9ca3af" />
@@ -856,7 +856,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
       <g class="group">
         <title>MTP 3 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="524" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="524" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="539" fill="currentColor" font-size="11.5">MTP 3</text>
         <text x="294" y="539" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="530" width="41.2" height="10" rx="2" fill="#9ca3af" />
@@ -874,7 +874,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       <g class="group">
         <title>MTP 5 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:5}; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="546" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="546" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="561" fill="currentColor" font-size="11.5">MTP 5</text>
         <text x="294" y="561" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="552" width="33.2" height="10" rx="2" fill="#9ca3af" />
@@ -894,8 +894,8 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
 </hfoption>
 <hfoption id="1 x NVIDIA H100">
   <figure class="not-prose overflow-x-auto">
-    <svg viewBox="0 0 922 402" role="img" aria-labelledby="qwen-2-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
-      <title id="qwen-2-title">1 x NVIDIA H100: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
+    <svg viewBox="0 0 922 402" role="img" aria-labelledby="qwen3-8-27b-2-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+      <title id="qwen3-8-27b-2-title">1 x NVIDIA H100: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">15 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
@@ -929,7 +929,7 @@ Deployment template qwen--qwen3-8-27b--256k-nvidia-h100
       <g class="group">
         <title>CONTEXT 131K (vLLM 0.27.1)
 Differs from the template: --max-model-len 131072; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="84" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="84" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="99" fill="currentColor" font-size="11.5">CONTEXT 131K</text>
         <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
@@ -947,7 +947,7 @@ Differs from the template: --max-model-len 131072; no --enable-prompt-tokens-det
       <g class="group">
         <title>BASELINE 65K (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="106" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="106" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="121" fill="currentColor" font-size="11.5">BASELINE 65K</text>
         <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="112" width="53.7" height="10" rx="2" fill="#9ca3af" />
@@ -965,7 +965,7 @@ Differs from the template: --max-model-len 65536; no --enable-prompt-tokens-deta
       <g class="group">
         <title>CHUNKED PREFILL (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --enable-chunked-prefill; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="128" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="128" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="143" fill="currentColor" font-size="11.5">CHUNKED PREFILL</text>
         <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="134" width="53.5" height="10" rx="2" fill="#9ca3af" />
@@ -983,7 +983,7 @@ Differs from the template: --max-model-len 65536; --enable-chunked-prefill; no -
       <g class="group">
         <title>MM ENCODER DATA (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="150" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="150" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="165" fill="currentColor" font-size="11.5">MM ENCODER DATA</text>
         <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="156" width="53.3" height="10" rx="2" fill="#9ca3af" />
@@ -1001,7 +1001,7 @@ Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data; no 
       <g class="group">
         <title>PREFIX + CHUNKED (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="172" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="172" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="187" fill="currentColor" font-size="11.5">PREFIX + CHUNKED</text>
         <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="178" width="52.9" height="10" rx="2" fill="#9ca3af" />
@@ -1019,7 +1019,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
       <g class="group">
         <title>FP8 KV CACHE (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --kv-cache-dtype fp8; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="194" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="194" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="209" fill="currentColor" font-size="11.5">FP8 KV CACHE</text>
         <text x="294" y="209" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="200" width="52.9" height="10" rx="2" fill="#9ca3af" />
@@ -1037,7 +1037,7 @@ Differs from the template: --max-model-len 65536; --kv-cache-dtype fp8; no --ena
       <g class="group">
         <title>BATCH TOKENS 8192 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="216" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="216" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="231" fill="currentColor" font-size="11.5">BATCH TOKENS 8192</text>
         <text x="294" y="231" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="222" width="52.3" height="10" rx="2" fill="#9ca3af" />
@@ -1055,7 +1055,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192;
       <g class="group">
         <title>PREFIX CACHE (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --enable-prefix-caching; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="238" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="238" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="253" fill="currentColor" font-size="11.5">PREFIX CACHE</text>
         <text x="294" y="253" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="244" width="52.2" height="10" rx="2" fill="#9ca3af" />
@@ -1073,7 +1073,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; no --
       <g class="group">
         <title>CONTEXT 262K (vLLM 0.27.1)
 Differs from the template: no --enable-prompt-tokens-details</title>
-        <rect x="0" y="260" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="260" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="275" fill="currentColor" font-size="11.5">CONTEXT 262K</text>
         <text x="294" y="275" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="266" width="52.2" height="10" rx="2" fill="#9ca3af" />
@@ -1091,7 +1091,7 @@ Differs from the template: no --enable-prompt-tokens-details</title>
       <g class="group">
         <title>PREFIX + CHUNKED + BATCH 16384 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="282" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="282" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="297" fill="currentColor" font-size="11.5">PREFIX + CHUNKED + BATCH 16384</text>
         <text x="294" y="297" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="288" width="52.0" height="10" rx="2" fill="#9ca3af" />
@@ -1109,7 +1109,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
       <g class="group">
         <title>BATCH TOKENS 16384 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="304" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="304" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="319" fill="currentColor" font-size="11.5">BATCH TOKENS 16384</text>
         <text x="294" y="319" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="310" width="51.2" height="10" rx="2" fill="#9ca3af" />
@@ -1127,7 +1127,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384
       <g class="group">
         <title>MTP 1 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="326" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="326" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="341" fill="currentColor" font-size="11.5">MTP 1</text>
         <text x="294" y="341" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="332" width="45.8" height="10" rx="2" fill="#9ca3af" />
@@ -1145,7 +1145,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       <g class="group">
         <title>MTP 3 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="348" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="348" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="363" fill="currentColor" font-size="11.5">MTP 3</text>
         <text x="294" y="363" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="354" width="40.6" height="10" rx="2" fill="#9ca3af" />
@@ -1163,7 +1163,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       <g class="group">
         <title>MTP 5 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:5}; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="370" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="370" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="385" fill="currentColor" font-size="11.5">MTP 5</text>
         <text x="294" y="385" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="376" width="32.5" height="10" rx="2" fill="#9ca3af" />
@@ -1183,8 +1183,8 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
 </hfoption>
 <hfoption id="2 x NVIDIA H100">
   <figure class="not-prose overflow-x-auto">
-    <svg viewBox="0 0 922 468" role="img" aria-labelledby="qwen-3-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
-      <title id="qwen-3-title">2 x NVIDIA H100: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
+    <svg viewBox="0 0 922 468" role="img" aria-labelledby="qwen3-8-27b-3-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+      <title id="qwen3-8-27b-3-title">2 x NVIDIA H100: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">18 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
@@ -1218,7 +1218,7 @@ Deployment template qwen--qwen3-8-27b--256k-nvidia-2xh100
       <g class="group">
         <title>CHUNKED PREFILL (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --enable-chunked-prefill; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="84" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="84" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="99" fill="currentColor" font-size="11.5">CHUNKED PREFILL</text>
         <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
@@ -1236,7 +1236,7 @@ Differs from the template: --max-model-len 65536; --enable-chunked-prefill; no -
       <g class="group">
         <title>BATCH TOKENS 8192 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="106" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="106" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="121" fill="currentColor" font-size="11.5">BATCH TOKENS 8192</text>
         <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="112" width="54.0" height="10" rx="2" fill="#9ca3af" />
@@ -1254,7 +1254,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192;
       <g class="group">
         <title>BATCH TOKENS 16384 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="128" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="128" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="143" fill="currentColor" font-size="11.5">BATCH TOKENS 16384</text>
         <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="134" width="53.6" height="10" rx="2" fill="#9ca3af" />
@@ -1272,7 +1272,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384
       <g class="group">
         <title>PREFIX + CHUNKED (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="150" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="150" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="165" fill="currentColor" font-size="11.5">PREFIX + CHUNKED</text>
         <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="156" width="53.6" height="10" rx="2" fill="#9ca3af" />
@@ -1290,7 +1290,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
       <g class="group">
         <title>MM ENCODER DATA (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="172" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="172" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="187" fill="currentColor" font-size="11.5">MM ENCODER DATA</text>
         <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="178" width="53.6" height="10" rx="2" fill="#9ca3af" />
@@ -1308,7 +1308,7 @@ Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data; no 
       <g class="group">
         <title>BASELINE 65K (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="194" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="194" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="209" fill="currentColor" font-size="11.5">BASELINE 65K</text>
         <text x="294" y="209" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="200" width="53.6" height="10" rx="2" fill="#9ca3af" />
@@ -1326,7 +1326,7 @@ Differs from the template: --max-model-len 65536; no --enable-prompt-tokens-deta
       <g class="group">
         <title>PREFIX CACHE (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --enable-prefix-caching; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="216" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="216" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="231" fill="currentColor" font-size="11.5">PREFIX CACHE</text>
         <text x="294" y="231" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="222" width="53.5" height="10" rx="2" fill="#9ca3af" />
@@ -1344,7 +1344,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; no --
       <g class="group">
         <title>PREFIX + CHUNKED + BATCH 16384 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="238" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="238" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="253" fill="currentColor" font-size="11.5">PREFIX + CHUNKED + BATCH 16384</text>
         <text x="294" y="253" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="244" width="53.1" height="10" rx="2" fill="#9ca3af" />
@@ -1362,7 +1362,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
       <g class="group">
         <title>CONTEXT 131K (vLLM 0.27.1)
 Differs from the template: --max-model-len 131072; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="260" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="260" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="275" fill="currentColor" font-size="11.5">CONTEXT 131K</text>
         <text x="294" y="275" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="266" width="53.0" height="10" rx="2" fill="#9ca3af" />
@@ -1380,7 +1380,7 @@ Differs from the template: --max-model-len 131072; no --enable-prompt-tokens-det
       <g class="group">
         <title>FP8 KV CACHE (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --kv-cache-dtype fp8; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="282" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="282" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="297" fill="currentColor" font-size="11.5">FP8 KV CACHE</text>
         <text x="294" y="297" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="288" width="53.0" height="10" rx="2" fill="#9ca3af" />
@@ -1398,7 +1398,7 @@ Differs from the template: --max-model-len 65536; --kv-cache-dtype fp8; no --ena
       <g class="group">
         <title>CONTEXT 262K (vLLM 0.27.1)
 Differs from the template: no --enable-prompt-tokens-details</title>
-        <rect x="0" y="304" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="304" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="319" fill="currentColor" font-size="11.5">CONTEXT 262K</text>
         <text x="294" y="319" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="310" width="53.0" height="10" rx="2" fill="#9ca3af" />
@@ -1416,7 +1416,7 @@ Differs from the template: no --enable-prompt-tokens-details</title>
       <g class="group">
         <title>MTP1 (vLLM 0.33.0)
 Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}</title>
-        <rect x="0" y="326" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="326" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="341" fill="currentColor" font-size="11.5">MTP1</text>
         <text x="294" y="341" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="332" width="48.1" height="10" rx="2" fill="#9ca3af" />
@@ -1435,7 +1435,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
       <g class="group">
         <title>MTP 1 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="348" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="348" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="363" fill="currentColor" font-size="11.5">MTP 1</text>
         <text x="294" y="363" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="354" width="46.8" height="10" rx="2" fill="#9ca3af" />
@@ -1453,7 +1453,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       <g class="group">
         <title>MAX SEQS 256 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --max-num-seqs 256; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="370" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="370" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="385" fill="currentColor" font-size="11.5">MAX SEQS 256</text>
         <text x="294" y="385" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="376" width="42.8" height="10" rx="2" fill="#9ca3af" />
@@ -1471,7 +1471,7 @@ Differs from the template: --max-model-len 65536; --max-num-seqs 256; no --enabl
       <g class="group">
         <title>MTP 3 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="392" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="392" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="407" fill="currentColor" font-size="11.5">MTP 3</text>
         <text x="294" y="407" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="398" width="41.8" height="10" rx="2" fill="#9ca3af" />
@@ -1489,7 +1489,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       <g class="group">
         <title>BASELINE LORA 256K (vLLM 0.33.0)
 Differs from the template: --gpu-memory-utilization 0.9; --enable-lora; --max-loras 8; --max-lora-rank 64; --fully-sharded-loras</title>
-        <rect x="0" y="414" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="414" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="429" fill="currentColor" font-size="11.5">BASELINE LORA 256K</text>
         <text x="294" y="429" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="420" width="35.7" height="10" rx="2" fill="#9ca3af" />
@@ -1508,7 +1508,7 @@ Differs from the template: --gpu-memory-utilization 0.9; --enable-lora; --max-lo
       <g class="group">
         <title>MTP 5 (vLLM 0.27.1)
 Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:5}; no --enable-prompt-tokens-details</title>
-        <rect x="0" y="436" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="436" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="451" fill="currentColor" font-size="11.5">MTP 5</text>
         <text x="294" y="451" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="442" width="35.0" height="10" rx="2" fill="#9ca3af" />
@@ -1528,8 +1528,8 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
 </hfoption>
 <hfoption id="1 x NVIDIA H200">
   <figure class="not-prose overflow-x-auto">
-    <svg viewBox="0 0 922 204" role="img" aria-labelledby="qwen-4-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
-      <title id="qwen-4-title">1 x NVIDIA H200: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
+    <svg viewBox="0 0 922 204" role="img" aria-labelledby="qwen3-8-27b-4-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+      <title id="qwen3-8-27b-4-title">1 x NVIDIA H200: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">6 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
@@ -1563,7 +1563,7 @@ Deployment template qwen--qwen3-8-27b--256k-nvidia-h200
       <g class="group">
         <title>MNBT16K (vLLM 0.33.0)
 Differs from the template: --max-num-batched-tokens 16384; no --speculative-config</title>
-        <rect x="0" y="84" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="84" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="99" fill="currentColor" font-size="11.5">MNBT16K</text>
         <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
@@ -1582,7 +1582,7 @@ Differs from the template: --max-num-batched-tokens 16384; no --speculative-conf
       <g class="group">
         <title>BASELINE (vLLM 0.33.0)
 Differs from the template: no --speculative-config</title>
-        <rect x="0" y="106" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="106" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="121" fill="currentColor" font-size="11.5">BASELINE</text>
         <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="112" width="53.9" height="10" rx="2" fill="#9ca3af" />
@@ -1601,7 +1601,7 @@ Differs from the template: no --speculative-config</title>
       <g class="group">
         <title>MTP2 REPEAT (vLLM 0.33.0)
 Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}</title>
-        <rect x="0" y="128" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="128" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="143" fill="currentColor" font-size="11.5">MTP2 REPEAT</text>
         <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="134" width="50.4" height="10" rx="2" fill="#9ca3af" />
@@ -1620,7 +1620,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
       <g class="group">
         <title>MTP2 (vLLM 0.33.0)
 Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}</title>
-        <rect x="0" y="150" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="150" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="165" fill="currentColor" font-size="11.5">MTP2</text>
         <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="156" width="49.8" height="10" rx="2" fill="#9ca3af" />
@@ -1639,7 +1639,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
       <g class="group">
         <title>MTP3 (vLLM 0.33.0)
 Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}</title>
-        <rect x="0" y="172" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <rect x="0" y="172" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="187" fill="currentColor" font-size="11.5">MTP3</text>
         <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="178" width="44.8" height="10" rx="2" fill="#9ca3af" />
