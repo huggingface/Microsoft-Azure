@@ -2,48 +2,41 @@
   sections:
   - local: index
     title: Hugging Face on Microsoft Foundry
-  - local: quickstart
-    title: Quickstart
   title: Overview
+
+- isExpanded: true
+  sections:
+  - local: quickstart
+    title: Deploy and call a model
+  title: Quickstart
 
 - isExpanded: true
   new: true
   sections:
   - local: catalog/index
     title: Overview
-  - isExpanded: true
-    sections:
-    - local: catalog/featured/qwen
-      title: Qwen
-    - local: catalog/featured/deepseek-ai
-      title: DeepSeek AI
-    - local: catalog/featured/nvidia
-      title: NVIDIA
-    - local: catalog/featured/microsoft
-      title: Microsoft
+  - local: catalog/featured
     title: Featured
-  - local: catalog/more
-    title: And much more
+  - local: catalog/all
+    title: Catalog
   title: Catalog
 
 - isExpanded: true
   sections:
-  - local: harness/index
+  - local: agents/index
     title: Overview
   - isExpanded: true
     sections:
-    - local: harness/integrations/codex
+    - local: agents/harness/codex
       title: Codex
-    - local: harness/integrations/hermes-agent
+    - local: agents/harness/hermes-agent
       title: Hermes Agent
-    - local: harness/integrations/claude-code
-      title: Claude Code
-    - local: harness/integrations/opencode
+    - local: agents/harness/opencode
       title: OpenCode
-    - local: harness/integrations/pi
+    - local: agents/harness/pi
       title: Pi
-    title: Integrations
-  title: Harness
+    title: Harness
+  title: Agents
 
 - isExpanded: true
   sections:

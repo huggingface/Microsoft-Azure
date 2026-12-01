@@ -11,6 +11,118 @@ On Microsoft Foundry, it runs with vLLM on AMD ROCm using:
 - Up to 32 concurrent requests per batch
 - OpenAI compatible Responses API
 
+The chart shows every passing serving run we measured on 8 x AMD MI300X, so you can see how the template recipe compares with the other configurations we tried.
+
+  <figure class="not-prose overflow-x-auto">
+    <svg viewBox="0 0 922 182" role="img" aria-labelledby="glm-0-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+      <title id="glm-0-title">8 x AMD MI300X: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
+      <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
+        <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">5 passing runs</text>
+        <text x="308" y="24">ShareGPT</text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="410" y="24">64 concurrent</text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="512" y="24">Single request</text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
+        <text x="614" y="24">Long decode</text><text x="614" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
+        <text x="716" y="24">Long prefill</text><text x="716" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
+        <text x="818" y="24">Prefix cache</text><text x="818" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
+      </g>
+      <line x1="0" y1="54" x2="922" y2="54" class="stroke-gray-300 dark:stroke-gray-600" />
+      <g class="group">
+        <title>FOUNDRY-TP8 (vLLM 0.33.0)
+Deployment template zai-org--glm-52-fp8--512k-amd-8xmi300x
+--tensor-parallel-size 8 --kv-cache-dtype fp8_e4m3 --linear-backend aiter --moe-backend aiter --tool-call-parser glm47 --enable-auto-tool-choice --reasoning-parser glm45 --max-model-len 524288 --gpu-memory-utilization 0.8 --enable-prompt-tokens-details --max-num-seqs 32</title>
+        <rect x="0" y="62" width="922" height="22" rx="4" fill="#f59e0b" fill-opacity="0.14" />
+        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 FOUNDRY-TP8</text>
+        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="68" width="11.3" height="10" rx="2" fill="#f59e0b" />
+        <text x="366" y="77" font-size="11" fill="currentColor">498<title>ShareGPT: 498 output tok/s</title></text>
+        <rect x="410" y="68" width="30.2" height="10" rx="2" fill="#f59e0b" />
+        <text x="468" y="77" font-size="11" fill="currentColor">592<title>64 concurrent: 592 output tok/s</title></text>
+        <rect x="512" y="68" width="23.4" height="10" rx="2" fill="#f59e0b" />
+        <text x="570" y="77" font-size="11" fill="currentColor">62<title>Single request: 62 tok/s per request</title></text>
+        <rect x="614" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="672" y="77" font-size="11" fill="currentColor" font-weight="700">66<title>Long decode: 66 tok/s per request</title></text>
+        <rect x="716" y="68" width="19.9" height="10" rx="2" fill="#f59e0b" />
+        <text x="774" y="77" font-size="11" fill="currentColor">3.75 s<title>Long prefill: 3.75 s median TTFT, s</title></text>
+        <rect x="818" y="68" width="40.7" height="10" rx="2" fill="#f59e0b" />
+        <text x="876" y="77" font-size="11" fill="currentColor">0.66 s<title>Prefix cache: 0.66 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>SEQS256-MTP3 (vLLM 0.33.0)
+Differs from the template: --max-num-seqs 256; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}</title>
+        <rect x="0" y="84" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="99" fill="currentColor" font-size="11.5">SEQS256-MTP3</text>
+        <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">2,371<title>ShareGPT: 2,371 output tok/s</title></text>
+        <rect x="410" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="99" font-size="11" fill="currentColor" font-weight="700">1,059<title>64 concurrent: 1,059 output tok/s</title></text>
+        <rect x="512" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="99" font-size="11" fill="currentColor" font-weight="700">144<title>Single request: 144 tok/s per request</title></text>
+        <rect x="614" y="90" width="40.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="99" font-size="11" fill="currentColor">49<title>Long decode: 49 tok/s per request</title></text>
+        <rect x="716" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="99" font-size="11" fill="currentColor" font-weight="700">1.38 s<title>Long prefill: 1.38 s median TTFT, s</title></text>
+        <rect x="818" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="99" font-size="11" fill="currentColor" font-weight="700">0.50 s<title>Prefix cache: 0.50 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>SEQS256 (vLLM 0.33.0)
+Differs from the template: --max-num-seqs 256</title>
+        <rect x="0" y="106" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="121" fill="currentColor" font-size="11.5">SEQS256</text>
+        <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="112" width="29.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="121" font-size="11" fill="currentColor">1,300<title>ShareGPT: 1,300 output tok/s</title></text>
+        <rect x="410" y="112" width="41.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="121" font-size="11" fill="currentColor">809<title>64 concurrent: 809 output tok/s</title></text>
+        <rect x="512" y="112" width="23.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="121" font-size="11" fill="currentColor">62<title>Single request: 62 tok/s per request</title></text>
+        <rect x="614" y="112" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="121" font-size="11" fill="currentColor">66<title>Long decode: 66 tok/s per request</title></text>
+        <rect x="716" y="112" width="19.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="121" font-size="11" fill="currentColor">3.78 s<title>Long prefill: 3.78 s median TTFT, s</title></text>
+        <rect x="818" y="112" width="35.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="121" font-size="11" fill="currentColor">0.75 s<title>Prefix cache: 0.75 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>SEQS256-EP (vLLM 0.33.0)
+Differs from the template: --max-num-seqs 256; --enable-expert-parallel</title>
+        <rect x="0" y="128" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="143" fill="currentColor" font-size="11.5">SEQS256-EP</text>
+        <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="134" width="29.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="143" font-size="11" fill="currentColor">1,297<title>ShareGPT: 1,297 output tok/s</title></text>
+        <rect x="410" y="134" width="40.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="143" font-size="11" fill="currentColor">786<title>64 concurrent: 786 output tok/s</title></text>
+        <rect x="512" y="134" width="26.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="143" font-size="11" fill="currentColor">70<title>Single request: 70 tok/s per request</title></text>
+        <rect x="614" y="134" width="48.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="143" font-size="11" fill="currentColor">59<title>Long decode: 59 tok/s per request</title></text>
+        <rect x="716" y="134" width="18.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="143" font-size="11" fill="currentColor">4.12 s<title>Long prefill: 4.12 s median TTFT, s</title></text>
+        <rect x="818" y="134" width="40.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="143" font-size="11" fill="currentColor">0.66 s<title>Prefix cache: 0.66 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>Foundry endpoint (vLLM nightly)
+Differs from the template: no --enable-prompt-tokens-details
+Measured on a Microsoft Foundry endpoint</title>
+        <rect x="0" y="150" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="165" fill="currentColor" font-size="11.5">Foundry endpoint</text>
+        <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM nightly</text>
+        <rect x="308" y="156" width="12.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="165" font-size="11" fill="currentColor">548<title>ShareGPT: 548 output tok/s</title></text>
+        <text x="410" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <text x="512" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <text x="614" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <text x="716" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <text x="818" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+      </g>
+    </svg>
+  </figure>
+
+<div class="not-prose mb-5 mt-2 text-center text-xs leading-5 text-gray-500 dark:text-gray-400">&#127942; marks the run whose launch flags match the deployment template on Microsoft Foundry, bars are scaled so that the longest bar is the best run in each column, including the latency columns, and the best value is in bold. Hover a row to see how it differs from the template.<br />ShareGPT: 1,000 prompts sent at once with no concurrency cap. 64 concurrent: 512 prompts of 1,024 input and about 256 output tokens. Single request: 1,024 input and 2,048 output tokens, one at a time, not part of the older runs. Long decode: 1,024 input and 4,096 output tokens at 4 concurrent requests. Long prefill: 16,384 input and 128 output tokens at 4 concurrent requests. Prefix cache: 256 prompts sharing 8 prefixes of 4,096 tokens at 32 concurrent requests. Values are the median across repetitions, measured with <code>vllm bench serve</code>.</div>
+
 ## Pre-requisites
 
 - A Microsoft Azure subscription with access to Microsoft Foundry
@@ -99,7 +211,7 @@ print(response.output_text)
 
 ## Next steps
 
-[Connect the deployment to Codex](../../harness/integrations/codex), or your favourite harness, to use your model as an agent.
+[Connect the deployment to Codex](../../agents/harness/codex), or your favourite harness, to use your model as an agent.
 
 ![](https://alvarobartt.com/assets/vid/posts/goal-glm-5.2-on-foundry/codex-glm-5.2-goal.mp4)
 

@@ -6,7 +6,7 @@ security: index
 foundry/introduction: index
 foundry/hardware: examples/index
 foundry/models: catalog/index
-foundry/tasks: catalog/more
+foundry/tasks: catalog/all
 guides/access-gated-models: quickstart
 guides/configure-azure-ml-microsoft-foundry: quickstart
 guides/introduction: quickstart
@@ -32,7 +32,7 @@ azure-ai/set-up: quickstart
 azure-ai/hardware: examples/index
 azure-ai/introduction: index
 azure-ai/models: catalog/index
-azure-ai/tasks: catalog/more
+azure-ai/tasks: catalog/all
 azure-ai/examples/build-agents-with-smolagents: examples/index
 azure-ai/examples/deploy-large-language-models: examples/index
 azure-ai/examples/deploy-nvidia-parakeet-asr: examples/index
@@ -40,3 +40,16 @@ azure-ai/examples/deploy-smollm3: examples/index
 azure-ai/examples/deploy-vision-language-models: examples/index
 guides/one-click-deployment-azure-ai: quickstart
 guides/one-click-deployment-azure-ml: quickstart
+
+# Catalog and agents restructure
+catalog/more: catalog/all
+catalog/featured/qwen: catalog/featured
+catalog/featured/deepseek-ai: catalog/featured
+catalog/featured/nvidia: catalog/featured
+catalog/featured/microsoft: catalog/featured
+harness/index: agents/index
+harness/integrations/codex: agents/harness/codex
+harness/integrations/hermes-agent: agents/harness/hermes-agent
+harness/integrations/opencode: agents/harness/opencode
+harness/integrations/pi: agents/harness/pi
+harness/integrations/claude-code: agents/index
