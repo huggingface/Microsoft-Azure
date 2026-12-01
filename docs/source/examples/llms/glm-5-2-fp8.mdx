@@ -19,7 +19,7 @@ The chart shows every passing serving run we measured on 8 x AMD MI300X, so you 
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">4 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
-        <text x="410" y="24">64 concurrent<title>64 concurrent: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
         <text x="614" y="24">Long decode<title>Long decode: 1,024 input and 4,096 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="614" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
         <text x="716" y="24">Long prefill<title>Long prefill: 16,384 input and 128 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="716" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
@@ -36,7 +36,7 @@ Deployment template zai-org--glm-52-fp8--512k-amd-8xmi300x
         <rect x="308" y="68" width="11.3" height="10" rx="2" fill="#f59e0b" />
         <text x="366" y="77" font-size="11" fill="currentColor">498<title>ShareGPT: 498 output tok/s</title></text>
         <rect x="410" y="68" width="30.2" height="10" rx="2" fill="#f59e0b" />
-        <text x="468" y="77" font-size="11" fill="currentColor">592<title>64 concurrent: 592 output tok/s</title></text>
+        <text x="468" y="77" font-size="11" fill="currentColor">592<title>Concurrency: 592 output tok/s</title></text>
         <rect x="512" y="68" width="23.4" height="10" rx="2" fill="#f59e0b" />
         <text x="570" y="77" font-size="11" fill="currentColor">62<title>Single request: 62 tok/s per request</title></text>
         <rect x="614" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
@@ -55,7 +55,7 @@ Differs from the template: --max-num-seqs 256; --speculative-config {&quot;metho
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">2,371<title>ShareGPT: 2,371 output tok/s</title></text>
         <rect x="410" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="99" font-size="11" fill="currentColor" font-weight="700">1,059<title>64 concurrent: 1,059 output tok/s</title></text>
+        <text x="468" y="99" font-size="11" fill="currentColor" font-weight="700">1,059<title>Concurrency: 1,059 output tok/s</title></text>
         <rect x="512" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="99" font-size="11" fill="currentColor" font-weight="700">144<title>Single request: 144 tok/s per request</title></text>
         <rect x="614" y="90" width="40.1" height="10" rx="2" fill="#9ca3af" />
@@ -74,7 +74,7 @@ Differs from the template: --max-num-seqs 256</title>
         <rect x="308" y="112" width="29.6" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="121" font-size="11" fill="currentColor">1,300<title>ShareGPT: 1,300 output tok/s</title></text>
         <rect x="410" y="112" width="41.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="121" font-size="11" fill="currentColor">809<title>64 concurrent: 809 output tok/s</title></text>
+        <text x="468" y="121" font-size="11" fill="currentColor">809<title>Concurrency: 809 output tok/s</title></text>
         <rect x="512" y="112" width="23.3" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="121" font-size="11" fill="currentColor">62<title>Single request: 62 tok/s per request</title></text>
         <rect x="614" y="112" width="54.0" height="10" rx="2" fill="#9ca3af" />
@@ -93,7 +93,7 @@ Differs from the template: --max-num-seqs 256; --enable-expert-parallel</title>
         <rect x="308" y="134" width="29.5" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="143" font-size="11" fill="currentColor">1,297<title>ShareGPT: 1,297 output tok/s</title></text>
         <rect x="410" y="134" width="40.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="143" font-size="11" fill="currentColor">786<title>64 concurrent: 786 output tok/s</title></text>
+        <text x="468" y="143" font-size="11" fill="currentColor">786<title>Concurrency: 786 output tok/s</title></text>
         <rect x="512" y="134" width="26.2" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="143" font-size="11" fill="currentColor">70<title>Single request: 70 tok/s per request</title></text>
         <rect x="614" y="134" width="48.2" height="10" rx="2" fill="#9ca3af" />

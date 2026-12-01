@@ -21,7 +21,7 @@ All templates use the Qwen tool and reasoning parsers and the full 262,144-token
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">23 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
-        <text x="410" y="24">64 concurrent<title>64 concurrent: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
         <text x="614" y="24">Long decode<title>Long decode: 1,024 input and 4,096 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="614" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
         <text x="716" y="24">Long prefill<title>Long prefill: 16,384 input and 128 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="716" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
@@ -38,7 +38,7 @@ Deployment template qwen--qwen3-8-27b--256k-nvidia-a100
         <rect x="308" y="68" width="53.7" height="10" rx="2" fill="#f59e0b" />
         <text x="366" y="77" font-size="11" fill="currentColor">896<title>ShareGPT: 896 output tok/s</title></text>
         <rect x="410" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
-        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">524<title>64 concurrent: 524 output tok/s</title></text>
+        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">524<title>Concurrency: 524 output tok/s</title></text>
         <text x="512" y="77" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="68" width="25.1" height="10" rx="2" fill="#f59e0b" />
         <text x="672" y="77" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
@@ -56,7 +56,7 @@ Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilizat
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">901<title>ShareGPT: 901 output tok/s</title></text>
         <rect x="410" y="90" width="53.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="99" font-size="11" fill="currentColor">521<title>64 concurrent: 521 output tok/s</title></text>
+        <text x="468" y="99" font-size="11" fill="currentColor">521<title>Concurrency: 521 output tok/s</title></text>
         <rect x="512" y="90" width="26.5" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="99" font-size="11" fill="currentColor">29<title>Single request: 29 tok/s per request</title></text>
         <rect x="614" y="90" width="25.4" height="10" rx="2" fill="#9ca3af" />
@@ -75,7 +75,7 @@ Differs from the template: --max-model-len 65536; --enable-chunked-prefill</titl
         <rect x="308" y="112" width="53.9" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="121" font-size="11" fill="currentColor">899<title>ShareGPT: 899 output tok/s</title></text>
         <rect x="410" y="112" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="121" font-size="11" fill="currentColor">523<title>64 concurrent: 523 output tok/s</title></text>
+        <text x="468" y="121" font-size="11" fill="currentColor">523<title>Concurrency: 523 output tok/s</title></text>
         <text x="512" y="121" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="112" width="25.1" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="121" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
@@ -93,7 +93,7 @@ Differs from the template: --max-model-len 131072</title>
         <rect x="308" y="134" width="53.9" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="143" font-size="11" fill="currentColor">898<title>ShareGPT: 898 output tok/s</title></text>
         <rect x="410" y="134" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="143" font-size="11" fill="currentColor">523<title>64 concurrent: 523 output tok/s</title></text>
+        <text x="468" y="143" font-size="11" fill="currentColor">523<title>Concurrency: 523 output tok/s</title></text>
         <text x="512" y="143" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="134" width="25.2" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="143" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
@@ -111,7 +111,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192<
         <rect x="308" y="156" width="53.3" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="165" font-size="11" fill="currentColor">889<title>ShareGPT: 889 output tok/s</title></text>
         <rect x="410" y="156" width="53.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="165" font-size="11" fill="currentColor">523<title>64 concurrent: 523 output tok/s</title></text>
+        <text x="468" y="165" font-size="11" fill="currentColor">523<title>Concurrency: 523 output tok/s</title></text>
         <text x="512" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="156" width="25.2" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="165" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
@@ -129,7 +129,7 @@ Differs from the template: --enable-prefix-caching; --enable-chunked-prefill; --
         <rect x="308" y="178" width="53.2" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="187" font-size="11" fill="currentColor">887<title>ShareGPT: 887 output tok/s</title></text>
         <rect x="410" y="178" width="53.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="187" font-size="11" fill="currentColor">516<title>64 concurrent: 516 output tok/s</title></text>
+        <text x="468" y="187" font-size="11" fill="currentColor">516<title>Concurrency: 516 output tok/s</title></text>
         <rect x="512" y="178" width="26.4" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="187" font-size="11" fill="currentColor">29<title>Single request: 29 tok/s per request</title></text>
         <rect x="614" y="178" width="25.1" height="10" rx="2" fill="#9ca3af" />
@@ -148,7 +148,7 @@ Differs from the template: --max-model-len 65536</title>
         <rect x="308" y="200" width="53.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="209" font-size="11" fill="currentColor">884<title>ShareGPT: 884 output tok/s</title></text>
         <rect x="410" y="200" width="53.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="209" font-size="11" fill="currentColor">523<title>64 concurrent: 523 output tok/s</title></text>
+        <text x="468" y="209" font-size="11" fill="currentColor">523<title>Concurrency: 523 output tok/s</title></text>
         <text x="512" y="209" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="200" width="25.1" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="209" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
@@ -166,7 +166,7 @@ Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data</tit
         <rect x="308" y="222" width="53.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="231" font-size="11" fill="currentColor">884<title>ShareGPT: 884 output tok/s</title></text>
         <rect x="410" y="222" width="53.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="231" font-size="11" fill="currentColor">523<title>64 concurrent: 523 output tok/s</title></text>
+        <text x="468" y="231" font-size="11" fill="currentColor">523<title>Concurrency: 523 output tok/s</title></text>
         <text x="512" y="231" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="222" width="25.1" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="231" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
@@ -184,7 +184,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching</title
         <rect x="308" y="244" width="53.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="253" font-size="11" fill="currentColor">883<title>ShareGPT: 883 output tok/s</title></text>
         <rect x="410" y="244" width="52.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="253" font-size="11" fill="currentColor">508<title>64 concurrent: 508 output tok/s</title></text>
+        <text x="468" y="253" font-size="11" fill="currentColor">508<title>Concurrency: 508 output tok/s</title></text>
         <text x="512" y="253" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="244" width="25.1" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="253" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
@@ -217,7 +217,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
         <rect x="308" y="288" width="52.6" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="297" font-size="11" fill="currentColor">877<title>ShareGPT: 877 output tok/s</title></text>
         <rect x="410" y="288" width="52.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="297" font-size="11" fill="currentColor">508<title>64 concurrent: 508 output tok/s</title></text>
+        <text x="468" y="297" font-size="11" fill="currentColor">508<title>Concurrency: 508 output tok/s</title></text>
         <text x="512" y="297" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="288" width="25.1" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="297" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
@@ -235,7 +235,7 @@ Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilizat
         <rect x="308" y="310" width="52.4" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="319" font-size="11" fill="currentColor">873<title>ShareGPT: 873 output tok/s</title></text>
         <rect x="410" y="310" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="319" font-size="11" fill="currentColor">524<title>64 concurrent: 524 output tok/s</title></text>
+        <text x="468" y="319" font-size="11" fill="currentColor">524<title>Concurrency: 524 output tok/s</title></text>
         <rect x="512" y="310" width="26.5" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="319" font-size="11" fill="currentColor">29<title>Single request: 29 tok/s per request</title></text>
         <rect x="614" y="310" width="25.4" height="10" rx="2" fill="#9ca3af" />
@@ -254,7 +254,7 @@ Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilizat
         <rect x="308" y="332" width="52.3" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="341" font-size="11" fill="currentColor">872<title>ShareGPT: 872 output tok/s</title></text>
         <rect x="410" y="332" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="341" font-size="11" fill="currentColor">524<title>64 concurrent: 524 output tok/s</title></text>
+        <text x="468" y="341" font-size="11" fill="currentColor">524<title>Concurrency: 524 output tok/s</title></text>
         <rect x="512" y="332" width="26.5" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="341" font-size="11" fill="currentColor">29<title>Single request: 29 tok/s per request</title></text>
         <rect x="614" y="332" width="25.4" height="10" rx="2" fill="#9ca3af" />
@@ -273,7 +273,7 @@ Differs from the template: --enable-prompt-tokens-details; no --tensor-parallel-
         <rect x="308" y="354" width="51.5" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="363" font-size="11" fill="currentColor">860<title>ShareGPT: 860 output tok/s</title></text>
         <rect x="410" y="354" width="53.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="363" font-size="11" fill="currentColor">521<title>64 concurrent: 521 output tok/s</title></text>
+        <text x="468" y="363" font-size="11" fill="currentColor">521<title>Concurrency: 521 output tok/s</title></text>
         <rect x="512" y="354" width="26.5" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="363" font-size="11" fill="currentColor">29<title>Single request: 29 tok/s per request</title></text>
         <rect x="614" y="354" width="25.4" height="10" rx="2" fill="#9ca3af" />
@@ -292,7 +292,7 @@ Differs from the template: --enable-prompt-tokens-details; --max-num-batched-tok
         <rect x="308" y="376" width="51.4" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="385" font-size="11" fill="currentColor">856<title>ShareGPT: 856 output tok/s</title></text>
         <rect x="410" y="376" width="53.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="385" font-size="11" fill="currentColor">523<title>64 concurrent: 523 output tok/s</title></text>
+        <text x="468" y="385" font-size="11" fill="currentColor">523<title>Concurrency: 523 output tok/s</title></text>
         <rect x="512" y="376" width="26.5" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="385" font-size="11" fill="currentColor">29<title>Single request: 29 tok/s per request</title></text>
         <rect x="614" y="376" width="25.4" height="10" rx="2" fill="#9ca3af" />
@@ -311,7 +311,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
         <rect x="308" y="398" width="51.1" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="407" font-size="11" fill="currentColor">852<title>ShareGPT: 852 output tok/s</title></text>
         <rect x="410" y="398" width="52.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="407" font-size="11" fill="currentColor">511<title>64 concurrent: 511 output tok/s</title></text>
+        <text x="468" y="407" font-size="11" fill="currentColor">511<title>Concurrency: 511 output tok/s</title></text>
         <text x="512" y="407" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="398" width="25.1" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="407" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
@@ -329,7 +329,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384
         <rect x="308" y="420" width="50.5" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="429" font-size="11" fill="currentColor">842<title>ShareGPT: 842 output tok/s</title></text>
         <rect x="410" y="420" width="53.8" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="429" font-size="11" fill="currentColor">522<title>64 concurrent: 522 output tok/s</title></text>
+        <text x="468" y="429" font-size="11" fill="currentColor">522<title>Concurrency: 522 output tok/s</title></text>
         <text x="512" y="429" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="420" width="25.1" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="429" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
@@ -347,7 +347,7 @@ Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilizat
         <rect x="308" y="442" width="49.6" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="451" font-size="11" fill="currentColor">827<title>ShareGPT: 827 output tok/s</title></text>
         <rect x="410" y="442" width="52.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="451" font-size="11" fill="currentColor">507<title>64 concurrent: 507 output tok/s</title></text>
+        <text x="468" y="451" font-size="11" fill="currentColor">507<title>Concurrency: 507 output tok/s</title></text>
         <rect x="512" y="442" width="43.6" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="451" font-size="11" fill="currentColor">47<title>Single request: 47 tok/s per request</title></text>
         <rect x="614" y="442" width="40.8" height="10" rx="2" fill="#9ca3af" />
@@ -366,7 +366,7 @@ Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilizat
         <rect x="308" y="464" width="48.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="473" font-size="11" fill="currentColor">814<title>ShareGPT: 814 output tok/s</title></text>
         <rect x="410" y="464" width="52.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="473" font-size="11" fill="currentColor">508<title>64 concurrent: 508 output tok/s</title></text>
+        <text x="468" y="473" font-size="11" fill="currentColor">508<title>Concurrency: 508 output tok/s</title></text>
         <rect x="512" y="464" width="43.6" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="473" font-size="11" fill="currentColor">47<title>Single request: 47 tok/s per request</title></text>
         <rect x="614" y="464" width="40.4" height="10" rx="2" fill="#9ca3af" />
@@ -385,7 +385,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
         <rect x="308" y="486" width="46.7" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="495" font-size="11" fill="currentColor">779<title>ShareGPT: 779 output tok/s</title></text>
         <rect x="410" y="486" width="50.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="495" font-size="11" fill="currentColor">494<title>64 concurrent: 494 output tok/s</title></text>
+        <text x="468" y="495" font-size="11" fill="currentColor">494<title>Concurrency: 494 output tok/s</title></text>
         <text x="512" y="495" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="486" width="37.9" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="495" font-size="11" fill="currentColor">42<title>Long decode: 42 tok/s per request</title></text>
@@ -403,7 +403,7 @@ Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilizat
         <rect x="308" y="508" width="44.2" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="517" font-size="11" fill="currentColor">738<title>ShareGPT: 738 output tok/s</title></text>
         <rect x="410" y="508" width="50.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="517" font-size="11" fill="currentColor">490<title>64 concurrent: 490 output tok/s</title></text>
+        <text x="468" y="517" font-size="11" fill="currentColor">490<title>Concurrency: 490 output tok/s</title></text>
         <rect x="512" y="508" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="517" font-size="11" fill="currentColor" font-weight="700">59<title>Single request: 59 tok/s per request</title></text>
         <rect x="614" y="508" width="52.1" height="10" rx="2" fill="#9ca3af" />
@@ -422,7 +422,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
         <rect x="308" y="530" width="36.6" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="539" font-size="11" fill="currentColor">611<title>ShareGPT: 611 output tok/s</title></text>
         <rect x="410" y="530" width="45.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="539" font-size="11" fill="currentColor">440<title>64 concurrent: 440 output tok/s</title></text>
+        <text x="468" y="539" font-size="11" fill="currentColor">440<title>Concurrency: 440 output tok/s</title></text>
         <text x="512" y="539" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="530" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="539" font-size="11" fill="currentColor" font-weight="700">60<title>Long decode: 60 tok/s per request</title></text>
@@ -440,7 +440,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
         <rect x="308" y="552" width="28.3" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="561" font-size="11" fill="currentColor">472<title>ShareGPT: 472 output tok/s</title></text>
         <rect x="410" y="552" width="36.8" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="561" font-size="11" fill="currentColor">357<title>64 concurrent: 357 output tok/s</title></text>
+        <text x="468" y="561" font-size="11" fill="currentColor">357<title>Concurrency: 357 output tok/s</title></text>
         <text x="512" y="561" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="552" width="53.8" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="561" font-size="11" fill="currentColor">59<title>Long decode: 59 tok/s per request</title></text>
@@ -459,7 +459,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">23 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
-        <text x="410" y="24">64 concurrent<title>64 concurrent: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
         <text x="614" y="24">Long decode<title>Long decode: 1,024 input and 4,096 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="614" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
         <text x="716" y="24">Long prefill<title>Long prefill: 16,384 input and 128 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="716" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
@@ -476,7 +476,7 @@ Deployment template qwen--qwen3-8-27b--256k-nvidia-2xa100
         <rect x="308" y="68" width="50.8" height="10" rx="2" fill="#f59e0b" />
         <text x="366" y="77" font-size="11" fill="currentColor">1,808<title>ShareGPT: 1,808 output tok/s</title></text>
         <rect x="410" y="68" width="53.2" height="10" rx="2" fill="#f59e0b" />
-        <text x="468" y="77" font-size="11" fill="currentColor">930<title>64 concurrent: 930 output tok/s</title></text>
+        <text x="468" y="77" font-size="11" fill="currentColor">930<title>Concurrency: 930 output tok/s</title></text>
         <text x="512" y="77" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="68" width="25.6" height="10" rx="2" fill="#f59e0b" />
         <text x="672" y="77" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -494,7 +494,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">1,924<title>ShareGPT: 1,924 output tok/s</title></text>
         <rect x="410" y="90" width="51.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="99" font-size="11" fill="currentColor">895<title>64 concurrent: 895 output tok/s</title></text>
+        <text x="468" y="99" font-size="11" fill="currentColor">895<title>Concurrency: 895 output tok/s</title></text>
         <text x="512" y="99" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="90" width="25.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="99" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -512,7 +512,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
         <rect x="308" y="112" width="53.7" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="121" font-size="11" fill="currentColor">1,912<title>ShareGPT: 1,912 output tok/s</title></text>
         <rect x="410" y="112" width="50.8" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="121" font-size="11" fill="currentColor">888<title>64 concurrent: 888 output tok/s</title></text>
+        <text x="468" y="121" font-size="11" fill="currentColor">888<title>Concurrency: 888 output tok/s</title></text>
         <text x="512" y="121" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="112" width="25.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="121" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -530,7 +530,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching</title
         <rect x="308" y="134" width="53.7" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="143" font-size="11" fill="currentColor">1,912<title>ShareGPT: 1,912 output tok/s</title></text>
         <rect x="410" y="134" width="50.8" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="143" font-size="11" fill="currentColor">887<title>64 concurrent: 887 output tok/s</title></text>
+        <text x="468" y="143" font-size="11" fill="currentColor">887<title>Concurrency: 887 output tok/s</title></text>
         <text x="512" y="143" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="134" width="25.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="143" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -548,7 +548,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384
         <rect x="308" y="156" width="51.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="165" font-size="11" fill="currentColor">1,817<title>ShareGPT: 1,817 output tok/s</title></text>
         <rect x="410" y="156" width="53.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="165" font-size="11" fill="currentColor">934<title>64 concurrent: 934 output tok/s</title></text>
+        <text x="468" y="165" font-size="11" fill="currentColor">934<title>Concurrency: 934 output tok/s</title></text>
         <text x="512" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="156" width="25.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="165" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -566,7 +566,7 @@ Differs from the template: --enable-prompt-tokens-details</title>
         <rect x="308" y="178" width="50.9" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="187" font-size="11" fill="currentColor">1,813<title>ShareGPT: 1,813 output tok/s</title></text>
         <rect x="410" y="178" width="51.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="187" font-size="11" fill="currentColor">901<title>64 concurrent: 901 output tok/s</title></text>
+        <text x="468" y="187" font-size="11" fill="currentColor">901<title>Concurrency: 901 output tok/s</title></text>
         <rect x="512" y="178" width="23.3" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="187" font-size="11" fill="currentColor">49<title>Single request: 49 tok/s per request</title></text>
         <rect x="614" y="178" width="26.0" height="10" rx="2" fill="#9ca3af" />
@@ -585,7 +585,7 @@ Differs from the template: --max-model-len 65536; --enable-chunked-prefill</titl
         <rect x="308" y="200" width="50.9" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="209" font-size="11" fill="currentColor">1,813<title>ShareGPT: 1,813 output tok/s</title></text>
         <rect x="410" y="200" width="53.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="209" font-size="11" fill="currentColor">928<title>64 concurrent: 928 output tok/s</title></text>
+        <text x="468" y="209" font-size="11" fill="currentColor">928<title>Concurrency: 928 output tok/s</title></text>
         <text x="512" y="209" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="200" width="25.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="209" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -603,7 +603,7 @@ Differs from the template: --enable-prompt-tokens-details; --max-num-batched-tok
         <rect x="308" y="222" width="50.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="231" font-size="11" fill="currentColor">1,811<title>ShareGPT: 1,811 output tok/s</title></text>
         <rect x="410" y="222" width="52.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="231" font-size="11" fill="currentColor">909<title>64 concurrent: 909 output tok/s</title></text>
+        <text x="468" y="231" font-size="11" fill="currentColor">909<title>Concurrency: 909 output tok/s</title></text>
         <rect x="512" y="222" width="23.3" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="231" font-size="11" fill="currentColor">49<title>Single request: 49 tok/s per request</title></text>
         <rect x="614" y="222" width="26.0" height="10" rx="2" fill="#9ca3af" />
@@ -622,7 +622,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192<
         <rect x="308" y="244" width="50.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="253" font-size="11" fill="currentColor">1,810<title>ShareGPT: 1,810 output tok/s</title></text>
         <rect x="410" y="244" width="53.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="253" font-size="11" fill="currentColor">933<title>64 concurrent: 933 output tok/s</title></text>
+        <text x="468" y="253" font-size="11" fill="currentColor">933<title>Concurrency: 933 output tok/s</title></text>
         <text x="512" y="253" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="244" width="25.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="253" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -640,7 +640,7 @@ Differs from the template: --max-model-len 131072</title>
         <rect x="308" y="266" width="50.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="275" font-size="11" fill="currentColor">1,808<title>ShareGPT: 1,808 output tok/s</title></text>
         <rect x="410" y="266" width="53.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="275" font-size="11" fill="currentColor">929<title>64 concurrent: 929 output tok/s</title></text>
+        <text x="468" y="275" font-size="11" fill="currentColor">929<title>Concurrency: 929 output tok/s</title></text>
         <text x="512" y="275" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="266" width="25.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="275" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -658,7 +658,7 @@ Differs from the template: --max-model-len 65536; --max-num-seqs 256</title>
         <rect x="308" y="288" width="50.7" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="297" font-size="11" fill="currentColor">1,808<title>ShareGPT: 1,808 output tok/s</title></text>
         <rect x="410" y="288" width="53.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="297" font-size="11" fill="currentColor">929<title>64 concurrent: 929 output tok/s</title></text>
+        <text x="468" y="297" font-size="11" fill="currentColor">929<title>Concurrency: 929 output tok/s</title></text>
         <text x="512" y="297" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="288" width="25.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="297" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -676,7 +676,7 @@ Differs from the template: --enable-prefix-caching; --enable-chunked-prefill; --
         <rect x="308" y="310" width="50.7" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="319" font-size="11" fill="currentColor">1,805<title>ShareGPT: 1,805 output tok/s</title></text>
         <rect x="410" y="310" width="51.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="319" font-size="11" fill="currentColor">894<title>64 concurrent: 894 output tok/s</title></text>
+        <text x="468" y="319" font-size="11" fill="currentColor">894<title>Concurrency: 894 output tok/s</title></text>
         <rect x="512" y="310" width="23.2" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="319" font-size="11" fill="currentColor">49<title>Single request: 49 tok/s per request</title></text>
         <rect x="614" y="310" width="25.6" height="10" rx="2" fill="#9ca3af" />
@@ -695,7 +695,7 @@ Differs from the template: --max-model-len 65536</title>
         <rect x="308" y="332" width="50.6" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="341" font-size="11" fill="currentColor">1,803<title>ShareGPT: 1,803 output tok/s</title></text>
         <rect x="410" y="332" width="53.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="341" font-size="11" fill="currentColor">930<title>64 concurrent: 930 output tok/s</title></text>
+        <text x="468" y="341" font-size="11" fill="currentColor">930<title>Concurrency: 930 output tok/s</title></text>
         <text x="512" y="341" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="332" width="25.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="341" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -713,7 +713,7 @@ Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data</tit
         <rect x="308" y="354" width="50.6" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="363" font-size="11" fill="currentColor">1,801<title>ShareGPT: 1,801 output tok/s</title></text>
         <rect x="410" y="354" width="53.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="363" font-size="11" fill="currentColor">926<title>64 concurrent: 926 output tok/s</title></text>
+        <text x="468" y="363" font-size="11" fill="currentColor">926<title>Concurrency: 926 output tok/s</title></text>
         <text x="512" y="363" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="354" width="25.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="363" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -731,7 +731,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
         <rect x="308" y="376" width="49.2" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="385" font-size="11" fill="currentColor">1,753<title>ShareGPT: 1,753 output tok/s</title></text>
         <rect x="410" y="376" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="385" font-size="11" fill="currentColor" font-weight="700">944<title>64 concurrent: 944 output tok/s</title></text>
+        <text x="468" y="385" font-size="11" fill="currentColor" font-weight="700">944<title>Concurrency: 944 output tok/s</title></text>
         <text x="512" y="385" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="376" width="36.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="385" font-size="11" fill="currentColor">66<title>Long decode: 66 tok/s per request</title></text>
@@ -749,7 +749,7 @@ Differs from the template: --enable-prompt-tokens-details; --speculative-config 
         <rect x="308" y="398" width="46.3" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="407" font-size="11" fill="currentColor">1,648<title>ShareGPT: 1,648 output tok/s</title></text>
         <rect x="410" y="398" width="52.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="407" font-size="11" fill="currentColor">924<title>64 concurrent: 924 output tok/s</title></text>
+        <text x="468" y="407" font-size="11" fill="currentColor">924<title>Concurrency: 924 output tok/s</title></text>
         <rect x="512" y="398" width="47.3" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="407" font-size="11" fill="currentColor">100<title>Single request: 100 tok/s per request</title></text>
         <rect x="614" y="398" width="50.4" height="10" rx="2" fill="#9ca3af" />
@@ -768,7 +768,7 @@ Differs from the template: --enable-prompt-tokens-details; --speculative-config 
         <rect x="308" y="420" width="46.1" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="429" font-size="11" fill="currentColor">1,644<title>ShareGPT: 1,644 output tok/s</title></text>
         <rect x="410" y="420" width="53.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="429" font-size="11" fill="currentColor">931<title>64 concurrent: 931 output tok/s</title></text>
+        <text x="468" y="429" font-size="11" fill="currentColor">931<title>Concurrency: 931 output tok/s</title></text>
         <rect x="512" y="420" width="45.2" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="429" font-size="11" fill="currentColor">95<title>Single request: 95 tok/s per request</title></text>
         <rect x="614" y="420" width="51.7" height="10" rx="2" fill="#9ca3af" />
@@ -787,7 +787,7 @@ Differs from the template: --enable-prompt-tokens-details; --speculative-config 
         <rect x="308" y="442" width="45.9" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="451" font-size="11" fill="currentColor">1,635<title>ShareGPT: 1,635 output tok/s</title></text>
         <rect x="410" y="442" width="52.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="451" font-size="11" fill="currentColor">920<title>64 concurrent: 920 output tok/s</title></text>
+        <text x="468" y="451" font-size="11" fill="currentColor">920<title>Concurrency: 920 output tok/s</title></text>
         <rect x="512" y="442" width="45.9" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="451" font-size="11" fill="currentColor">97<title>Single request: 97 tok/s per request</title></text>
         <rect x="614" y="442" width="50.9" height="10" rx="2" fill="#9ca3af" />
@@ -806,7 +806,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --da
         <rect x="308" y="464" width="45.4" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="473" font-size="11" fill="currentColor">1,619<title>ShareGPT: 1,619 output tok/s</title></text>
         <rect x="410" y="464" width="46.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="473" font-size="11" fill="currentColor">810<title>64 concurrent: 810 output tok/s</title></text>
+        <text x="468" y="473" font-size="11" fill="currentColor">810<title>Concurrency: 810 output tok/s</title></text>
         <text x="512" y="473" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="464" width="15.7" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="473" font-size="11" fill="currentColor">29<title>Long decode: 29 tok/s per request</title></text>
@@ -824,7 +824,7 @@ Differs from the template: --enable-prompt-tokens-details; --data-parallel-size 
         <rect x="308" y="486" width="44.4" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="495" font-size="11" fill="currentColor">1,583<title>ShareGPT: 1,583 output tok/s</title></text>
         <rect x="410" y="486" width="46.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="495" font-size="11" fill="currentColor">806<title>64 concurrent: 806 output tok/s</title></text>
+        <text x="468" y="495" font-size="11" fill="currentColor">806<title>Concurrency: 806 output tok/s</title></text>
         <rect x="512" y="486" width="13.7" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="495" font-size="11" fill="currentColor">29<title>Single request: 29 tok/s per request</title></text>
         <rect x="614" y="486" width="15.8" height="10" rx="2" fill="#9ca3af" />
@@ -843,7 +843,7 @@ Differs from the template: --enable-prompt-tokens-details; --speculative-config 
         <rect x="308" y="508" width="42.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="517" font-size="11" fill="currentColor">1,495<title>ShareGPT: 1,495 output tok/s</title></text>
         <rect x="410" y="508" width="51.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="517" font-size="11" fill="currentColor">903<title>64 concurrent: 903 output tok/s</title></text>
+        <text x="468" y="517" font-size="11" fill="currentColor">903<title>Concurrency: 903 output tok/s</title></text>
         <rect x="512" y="508" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="517" font-size="11" fill="currentColor" font-weight="700">114<title>Single request: 114 tok/s per request</title></text>
         <rect x="614" y="508" width="54.0" height="10" rx="2" fill="#9ca3af" />
@@ -862,7 +862,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
         <rect x="308" y="530" width="41.2" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="539" font-size="11" fill="currentColor">1,469<title>ShareGPT: 1,469 output tok/s</title></text>
         <rect x="410" y="530" width="52.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="539" font-size="11" fill="currentColor">910<title>64 concurrent: 910 output tok/s</title></text>
+        <text x="468" y="539" font-size="11" fill="currentColor">910<title>Concurrency: 910 output tok/s</title></text>
         <text x="512" y="539" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="530" width="50.2" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="539" font-size="11" fill="currentColor">91<title>Long decode: 91 tok/s per request</title></text>
@@ -880,7 +880,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
         <rect x="308" y="552" width="33.2" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="561" font-size="11" fill="currentColor">1,181<title>ShareGPT: 1,181 output tok/s</title></text>
         <rect x="410" y="552" width="47.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="561" font-size="11" fill="currentColor">831<title>64 concurrent: 831 output tok/s</title></text>
+        <text x="468" y="561" font-size="11" fill="currentColor">831<title>Concurrency: 831 output tok/s</title></text>
         <text x="512" y="561" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="552" width="51.7" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="561" font-size="11" fill="currentColor">94<title>Long decode: 94 tok/s per request</title></text>
@@ -899,7 +899,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">15 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
-        <text x="410" y="24">64 concurrent<title>64 concurrent: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
         <text x="614" y="24">Long decode<title>Long decode: 1,024 input and 4,096 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="614" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
         <text x="716" y="24">Long prefill<title>Long prefill: 16,384 input and 128 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="716" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
@@ -916,7 +916,7 @@ Deployment template qwen--qwen3-8-27b--256k-nvidia-h100
         <rect x="308" y="68" width="52.2" height="10" rx="2" fill="#f59e0b" />
         <text x="366" y="77" font-size="11" fill="currentColor">1,792<title>ShareGPT: 1,792 output tok/s</title></text>
         <rect x="410" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
-        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">1,233<title>64 concurrent: 1,233 output tok/s</title></text>
+        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">1,233<title>Concurrency: 1,233 output tok/s</title></text>
         <text x="512" y="77" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="68" width="20.0" height="10" rx="2" fill="#f59e0b" />
         <text x="672" y="77" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -934,7 +934,7 @@ Differs from the template: --max-model-len 131072</title>
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">1,855<title>ShareGPT: 1,855 output tok/s</title></text>
         <rect x="410" y="90" width="53.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="99" font-size="11" fill="currentColor">1,223<title>64 concurrent: 1,223 output tok/s</title></text>
+        <text x="468" y="99" font-size="11" fill="currentColor">1,223<title>Concurrency: 1,223 output tok/s</title></text>
         <text x="512" y="99" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="90" width="20.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="99" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -952,7 +952,7 @@ Differs from the template: --max-model-len 65536</title>
         <rect x="308" y="112" width="53.7" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="121" font-size="11" fill="currentColor">1,843<title>ShareGPT: 1,843 output tok/s</title></text>
         <rect x="410" y="112" width="53.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="121" font-size="11" fill="currentColor">1,223<title>64 concurrent: 1,223 output tok/s</title></text>
+        <text x="468" y="121" font-size="11" fill="currentColor">1,223<title>Concurrency: 1,223 output tok/s</title></text>
         <text x="512" y="121" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="112" width="19.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="121" font-size="11" fill="currentColor">46<title>Long decode: 46 tok/s per request</title></text>
@@ -970,7 +970,7 @@ Differs from the template: --max-model-len 65536; --enable-chunked-prefill</titl
         <rect x="308" y="134" width="53.5" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="143" font-size="11" fill="currentColor">1,837<title>ShareGPT: 1,837 output tok/s</title></text>
         <rect x="410" y="134" width="53.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="143" font-size="11" fill="currentColor">1,232<title>64 concurrent: 1,232 output tok/s</title></text>
+        <text x="468" y="143" font-size="11" fill="currentColor">1,232<title>Concurrency: 1,232 output tok/s</title></text>
         <text x="512" y="143" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="134" width="20.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="143" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -988,7 +988,7 @@ Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data</tit
         <rect x="308" y="156" width="53.3" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="165" font-size="11" fill="currentColor">1,831<title>ShareGPT: 1,831 output tok/s</title></text>
         <rect x="410" y="156" width="53.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="165" font-size="11" fill="currentColor">1,224<title>64 concurrent: 1,224 output tok/s</title></text>
+        <text x="468" y="165" font-size="11" fill="currentColor">1,224<title>Concurrency: 1,224 output tok/s</title></text>
         <text x="512" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="156" width="20.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="165" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -1006,7 +1006,7 @@ Differs from the template: --enable-prompt-tokens-details</title>
         <rect x="308" y="178" width="53.2" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="187" font-size="11" fill="currentColor">1,828<title>ShareGPT: 1,828 output tok/s</title></text>
         <rect x="410" y="178" width="52.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="187" font-size="11" fill="currentColor">1,187<title>64 concurrent: 1,187 output tok/s</title></text>
+        <text x="468" y="187" font-size="11" fill="currentColor">1,187<title>Concurrency: 1,187 output tok/s</title></text>
         <rect x="512" y="178" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="187" font-size="11" fill="currentColor" font-weight="700">49<title>Single request: 49 tok/s per request</title></text>
         <rect x="614" y="178" width="20.0" height="10" rx="2" fill="#9ca3af" />
@@ -1025,7 +1025,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
         <rect x="308" y="200" width="52.9" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="209" font-size="11" fill="currentColor">1,819<title>ShareGPT: 1,819 output tok/s</title></text>
         <rect x="410" y="200" width="52.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="209" font-size="11" fill="currentColor">1,204<title>64 concurrent: 1,204 output tok/s</title></text>
+        <text x="468" y="209" font-size="11" fill="currentColor">1,204<title>Concurrency: 1,204 output tok/s</title></text>
         <text x="512" y="209" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="200" width="20.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="209" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -1043,7 +1043,7 @@ Differs from the template: --max-model-len 65536; --kv-cache-dtype fp8</title>
         <rect x="308" y="222" width="52.9" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="231" font-size="11" fill="currentColor">1,817<title>ShareGPT: 1,817 output tok/s</title></text>
         <rect x="410" y="222" width="53.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="231" font-size="11" fill="currentColor">1,217<title>64 concurrent: 1,217 output tok/s</title></text>
+        <text x="468" y="231" font-size="11" fill="currentColor">1,217<title>Concurrency: 1,217 output tok/s</title></text>
         <text x="512" y="231" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="222" width="19.4" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="231" font-size="11" fill="currentColor">46<title>Long decode: 46 tok/s per request</title></text>
@@ -1061,7 +1061,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192<
         <rect x="308" y="244" width="52.3" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="253" font-size="11" fill="currentColor">1,796<title>ShareGPT: 1,796 output tok/s</title></text>
         <rect x="410" y="244" width="53.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="253" font-size="11" fill="currentColor">1,223<title>64 concurrent: 1,223 output tok/s</title></text>
+        <text x="468" y="253" font-size="11" fill="currentColor">1,223<title>Concurrency: 1,223 output tok/s</title></text>
         <text x="512" y="253" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="244" width="20.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="253" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -1079,7 +1079,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching</title
         <rect x="308" y="266" width="52.2" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="275" font-size="11" fill="currentColor">1,793<title>ShareGPT: 1,793 output tok/s</title></text>
         <rect x="410" y="266" width="52.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="275" font-size="11" fill="currentColor">1,201<title>64 concurrent: 1,201 output tok/s</title></text>
+        <text x="468" y="275" font-size="11" fill="currentColor">1,201<title>Concurrency: 1,201 output tok/s</title></text>
         <text x="512" y="275" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="266" width="20.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="275" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -1097,7 +1097,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
         <rect x="308" y="288" width="52.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="297" font-size="11" fill="currentColor">1,786<title>ShareGPT: 1,786 output tok/s</title></text>
         <rect x="410" y="288" width="52.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="297" font-size="11" fill="currentColor">1,200<title>64 concurrent: 1,200 output tok/s</title></text>
+        <text x="468" y="297" font-size="11" fill="currentColor">1,200<title>Concurrency: 1,200 output tok/s</title></text>
         <text x="512" y="297" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="288" width="19.8" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="297" font-size="11" fill="currentColor">46<title>Long decode: 46 tok/s per request</title></text>
@@ -1115,7 +1115,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384
         <rect x="308" y="310" width="51.2" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="319" font-size="11" fill="currentColor">1,760<title>ShareGPT: 1,760 output tok/s</title></text>
         <rect x="410" y="310" width="53.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="319" font-size="11" fill="currentColor">1,222<title>64 concurrent: 1,222 output tok/s</title></text>
+        <text x="468" y="319" font-size="11" fill="currentColor">1,222<title>Concurrency: 1,222 output tok/s</title></text>
         <text x="512" y="319" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="310" width="19.9" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="319" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -1133,7 +1133,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
         <rect x="308" y="332" width="45.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="341" font-size="11" fill="currentColor">1,573<title>ShareGPT: 1,573 output tok/s</title></text>
         <rect x="410" y="332" width="53.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="341" font-size="11" fill="currentColor">1,230<title>64 concurrent: 1,230 output tok/s</title></text>
+        <text x="468" y="341" font-size="11" fill="currentColor">1,230<title>Concurrency: 1,230 output tok/s</title></text>
         <text x="512" y="341" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="332" width="32.5" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="341" font-size="11" fill="currentColor">76<title>Long decode: 76 tok/s per request</title></text>
@@ -1151,7 +1151,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
         <rect x="308" y="354" width="40.6" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="363" font-size="11" fill="currentColor">1,394<title>ShareGPT: 1,394 output tok/s</title></text>
         <rect x="410" y="354" width="49.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="363" font-size="11" fill="currentColor">1,120<title>64 concurrent: 1,120 output tok/s</title></text>
+        <text x="468" y="363" font-size="11" fill="currentColor">1,120<title>Concurrency: 1,120 output tok/s</title></text>
         <text x="512" y="363" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="354" width="48.4" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="363" font-size="11" fill="currentColor">114<title>Long decode: 114 tok/s per request</title></text>
@@ -1169,7 +1169,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
         <rect x="308" y="376" width="32.5" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="385" font-size="11" fill="currentColor">1,115<title>ShareGPT: 1,115 output tok/s</title></text>
         <rect x="410" y="376" width="40.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="385" font-size="11" fill="currentColor">919<title>64 concurrent: 919 output tok/s</title></text>
+        <text x="468" y="385" font-size="11" fill="currentColor">919<title>Concurrency: 919 output tok/s</title></text>
         <text x="512" y="385" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="376" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="385" font-size="11" fill="currentColor" font-weight="700">127<title>Long decode: 127 tok/s per request</title></text>
@@ -1188,7 +1188,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">18 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
-        <text x="410" y="24">64 concurrent<title>64 concurrent: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
         <text x="614" y="24">Long decode<title>Long decode: 1,024 input and 4,096 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="614" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
         <text x="716" y="24">Long prefill<title>Long prefill: 16,384 input and 128 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="716" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
@@ -1205,7 +1205,7 @@ Deployment template qwen--qwen3-8-27b--256k-nvidia-2xh100
         <rect x="308" y="68" width="51.0" height="10" rx="2" fill="#f59e0b" />
         <text x="366" y="77" font-size="11" fill="currentColor">4,081<title>ShareGPT: 4,081 output tok/s</title></text>
         <rect x="410" y="68" width="43.6" height="10" rx="2" fill="#f59e0b" />
-        <text x="468" y="77" font-size="11" fill="currentColor">1,885<title>64 concurrent: 1,885 output tok/s</title></text>
+        <text x="468" y="77" font-size="11" fill="currentColor">1,885<title>Concurrency: 1,885 output tok/s</title></text>
         <rect x="512" y="68" width="33.0" height="10" rx="2" fill="#f59e0b" />
         <text x="570" y="77" font-size="11" fill="currentColor">83<title>Single request: 83 tok/s per request</title></text>
         <rect x="614" y="68" width="21.1" height="10" rx="2" fill="#f59e0b" />
@@ -1224,7 +1224,7 @@ Differs from the template: --max-model-len 65536; --enable-chunked-prefill; no -
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">4,325<title>ShareGPT: 4,325 output tok/s</title></text>
         <rect x="410" y="90" width="40.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="99" font-size="11" fill="currentColor">1,751<title>64 concurrent: 1,751 output tok/s</title></text>
+        <text x="468" y="99" font-size="11" fill="currentColor">1,751<title>Concurrency: 1,751 output tok/s</title></text>
         <text x="512" y="99" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="90" width="21.1" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="99" font-size="11" fill="currentColor">80<title>Long decode: 80 tok/s per request</title></text>
@@ -1242,7 +1242,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192;
         <rect x="308" y="112" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="121" font-size="11" fill="currentColor">4,322<title>ShareGPT: 4,322 output tok/s</title></text>
         <rect x="410" y="112" width="40.8" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="121" font-size="11" fill="currentColor">1,765<title>64 concurrent: 1,765 output tok/s</title></text>
+        <text x="468" y="121" font-size="11" fill="currentColor">1,765<title>Concurrency: 1,765 output tok/s</title></text>
         <text x="512" y="121" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="112" width="20.4" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="121" font-size="11" fill="currentColor">78<title>Long decode: 78 tok/s per request</title></text>
@@ -1260,7 +1260,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384
         <rect x="308" y="134" width="53.6" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="143" font-size="11" fill="currentColor">4,295<title>ShareGPT: 4,295 output tok/s</title></text>
         <rect x="410" y="134" width="41.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="143" font-size="11" fill="currentColor">1,781<title>64 concurrent: 1,781 output tok/s</title></text>
+        <text x="468" y="143" font-size="11" fill="currentColor">1,781<title>Concurrency: 1,781 output tok/s</title></text>
         <text x="512" y="143" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="134" width="21.1" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="143" font-size="11" fill="currentColor">80<title>Long decode: 80 tok/s per request</title></text>
@@ -1278,7 +1278,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
         <rect x="308" y="156" width="53.6" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="165" font-size="11" fill="currentColor">4,294<title>ShareGPT: 4,294 output tok/s</title></text>
         <rect x="410" y="156" width="33.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="165" font-size="11" fill="currentColor">1,451<title>64 concurrent: 1,451 output tok/s</title></text>
+        <text x="468" y="165" font-size="11" fill="currentColor">1,451<title>Concurrency: 1,451 output tok/s</title></text>
         <text x="512" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="156" width="20.3" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="165" font-size="11" fill="currentColor">77<title>Long decode: 77 tok/s per request</title></text>
@@ -1296,7 +1296,7 @@ Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data; no 
         <rect x="308" y="178" width="53.6" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="187" font-size="11" fill="currentColor">4,292<title>ShareGPT: 4,292 output tok/s</title></text>
         <rect x="410" y="178" width="40.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="187" font-size="11" fill="currentColor">1,732<title>64 concurrent: 1,732 output tok/s</title></text>
+        <text x="468" y="187" font-size="11" fill="currentColor">1,732<title>Concurrency: 1,732 output tok/s</title></text>
         <text x="512" y="187" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="178" width="20.4" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="187" font-size="11" fill="currentColor">78<title>Long decode: 78 tok/s per request</title></text>
@@ -1314,7 +1314,7 @@ Differs from the template: --max-model-len 65536; no --enable-prompt-tokens-deta
         <rect x="308" y="200" width="53.6" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="209" font-size="11" fill="currentColor">4,289<title>ShareGPT: 4,289 output tok/s</title></text>
         <rect x="410" y="200" width="40.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="209" font-size="11" fill="currentColor">1,759<title>64 concurrent: 1,759 output tok/s</title></text>
+        <text x="468" y="209" font-size="11" fill="currentColor">1,759<title>Concurrency: 1,759 output tok/s</title></text>
         <text x="512" y="209" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="200" width="20.4" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="209" font-size="11" fill="currentColor">78<title>Long decode: 78 tok/s per request</title></text>
@@ -1332,7 +1332,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; no --
         <rect x="308" y="222" width="53.5" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="231" font-size="11" fill="currentColor">4,285<title>ShareGPT: 4,285 output tok/s</title></text>
         <rect x="410" y="222" width="32.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="231" font-size="11" fill="currentColor">1,424<title>64 concurrent: 1,424 output tok/s</title></text>
+        <text x="468" y="231" font-size="11" fill="currentColor">1,424<title>Concurrency: 1,424 output tok/s</title></text>
         <text x="512" y="231" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="222" width="20.3" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="231" font-size="11" fill="currentColor">77<title>Long decode: 77 tok/s per request</title></text>
@@ -1350,7 +1350,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
         <rect x="308" y="244" width="53.1" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="253" font-size="11" fill="currentColor">4,250<title>ShareGPT: 4,250 output tok/s</title></text>
         <rect x="410" y="244" width="33.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="253" font-size="11" fill="currentColor">1,437<title>64 concurrent: 1,437 output tok/s</title></text>
+        <text x="468" y="253" font-size="11" fill="currentColor">1,437<title>Concurrency: 1,437 output tok/s</title></text>
         <text x="512" y="253" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="244" width="21.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="253" font-size="11" fill="currentColor">80<title>Long decode: 80 tok/s per request</title></text>
@@ -1368,7 +1368,7 @@ Differs from the template: --max-model-len 131072; no --enable-prompt-tokens-det
         <rect x="308" y="266" width="53.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="275" font-size="11" fill="currentColor">4,247<title>ShareGPT: 4,247 output tok/s</title></text>
         <rect x="410" y="266" width="40.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="275" font-size="11" fill="currentColor">1,753<title>64 concurrent: 1,753 output tok/s</title></text>
+        <text x="468" y="275" font-size="11" fill="currentColor">1,753<title>Concurrency: 1,753 output tok/s</title></text>
         <text x="512" y="275" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="266" width="21.2" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="275" font-size="11" fill="currentColor">80<title>Long decode: 80 tok/s per request</title></text>
@@ -1386,7 +1386,7 @@ Differs from the template: --max-model-len 65536; --kv-cache-dtype fp8; no --ena
         <rect x="308" y="288" width="53.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="297" font-size="11" fill="currentColor">4,247<title>ShareGPT: 4,247 output tok/s</title></text>
         <rect x="410" y="288" width="40.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="297" font-size="11" fill="currentColor">1,742<title>64 concurrent: 1,742 output tok/s</title></text>
+        <text x="468" y="297" font-size="11" fill="currentColor">1,742<title>Concurrency: 1,742 output tok/s</title></text>
         <text x="512" y="297" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="288" width="20.9" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="297" font-size="11" fill="currentColor">79<title>Long decode: 79 tok/s per request</title></text>
@@ -1404,7 +1404,7 @@ Differs from the template: no --enable-prompt-tokens-details</title>
         <rect x="308" y="310" width="53.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="319" font-size="11" fill="currentColor">4,245<title>ShareGPT: 4,245 output tok/s</title></text>
         <rect x="410" y="310" width="40.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="319" font-size="11" fill="currentColor">1,755<title>64 concurrent: 1,755 output tok/s</title></text>
+        <text x="468" y="319" font-size="11" fill="currentColor">1,755<title>Concurrency: 1,755 output tok/s</title></text>
         <text x="512" y="319" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="310" width="20.5" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="319" font-size="11" fill="currentColor">78<title>Long decode: 78 tok/s per request</title></text>
@@ -1422,7 +1422,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
         <rect x="308" y="332" width="48.1" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="341" font-size="11" fill="currentColor">3,855<title>ShareGPT: 3,855 output tok/s</title></text>
         <rect x="410" y="332" width="48.8" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="341" font-size="11" fill="currentColor">2,111<title>64 concurrent: 2,111 output tok/s</title></text>
+        <text x="468" y="341" font-size="11" fill="currentColor">2,111<title>Concurrency: 2,111 output tok/s</title></text>
         <rect x="512" y="332" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="341" font-size="11" fill="currentColor" font-weight="700">136<title>Single request: 136 tok/s per request</title></text>
         <rect x="614" y="332" width="34.4" height="10" rx="2" fill="#9ca3af" />
@@ -1441,7 +1441,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
         <rect x="308" y="354" width="46.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="363" font-size="11" fill="currentColor">3,748<title>ShareGPT: 3,748 output tok/s</title></text>
         <rect x="410" y="354" width="47.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="363" font-size="11" fill="currentColor">2,062<title>64 concurrent: 2,062 output tok/s</title></text>
+        <text x="468" y="363" font-size="11" fill="currentColor">2,062<title>Concurrency: 2,062 output tok/s</title></text>
         <text x="512" y="363" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="354" width="31.8" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="363" font-size="11" fill="currentColor">121<title>Long decode: 121 tok/s per request</title></text>
@@ -1459,7 +1459,7 @@ Differs from the template: --max-model-len 65536; --max-num-seqs 256; no --enabl
         <rect x="308" y="376" width="42.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="385" font-size="11" fill="currentColor">3,429<title>ShareGPT: 3,429 output tok/s</title></text>
         <rect x="410" y="376" width="40.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="385" font-size="11" fill="currentColor">1,753<title>64 concurrent: 1,753 output tok/s</title></text>
+        <text x="468" y="385" font-size="11" fill="currentColor">1,753<title>Concurrency: 1,753 output tok/s</title></text>
         <text x="512" y="385" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="376" width="21.1" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="385" font-size="11" fill="currentColor">80<title>Long decode: 80 tok/s per request</title></text>
@@ -1477,7 +1477,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
         <rect x="308" y="398" width="41.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="407" font-size="11" fill="currentColor">3,346<title>ShareGPT: 3,346 output tok/s</title></text>
         <rect x="410" y="398" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="407" font-size="11" fill="currentColor" font-weight="700">2,336<title>64 concurrent: 2,336 output tok/s</title></text>
+        <text x="468" y="407" font-size="11" fill="currentColor" font-weight="700">2,336<title>Concurrency: 2,336 output tok/s</title></text>
         <text x="512" y="407" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="398" width="49.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="407" font-size="11" fill="currentColor">186<title>Long decode: 186 tok/s per request</title></text>
@@ -1495,7 +1495,7 @@ Differs from the template: --gpu-memory-utilization 0.9; --enable-lora; --max-lo
         <rect x="308" y="420" width="35.7" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="429" font-size="11" fill="currentColor">2,858<title>ShareGPT: 2,858 output tok/s</title></text>
         <rect x="410" y="420" width="31.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="429" font-size="11" fill="currentColor">1,344<title>64 concurrent: 1,344 output tok/s</title></text>
+        <text x="468" y="429" font-size="11" fill="currentColor">1,344<title>Concurrency: 1,344 output tok/s</title></text>
         <rect x="512" y="420" width="27.7" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="429" font-size="11" fill="currentColor">70<title>Single request: 70 tok/s per request</title></text>
         <rect x="614" y="420" width="17.6" height="10" rx="2" fill="#9ca3af" />
@@ -1514,7 +1514,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
         <rect x="308" y="442" width="35.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="451" font-size="11" fill="currentColor">2,805<title>ShareGPT: 2,805 output tok/s</title></text>
         <rect x="410" y="442" width="52.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="451" font-size="11" fill="currentColor">2,280<title>64 concurrent: 2,280 output tok/s</title></text>
+        <text x="468" y="451" font-size="11" fill="currentColor">2,280<title>Concurrency: 2,280 output tok/s</title></text>
         <text x="512" y="451" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="442" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="451" font-size="11" fill="currentColor" font-weight="700">205<title>Long decode: 205 tok/s per request</title></text>
@@ -1533,7 +1533,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">6 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
-        <text x="410" y="24">64 concurrent<title>64 concurrent: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
         <text x="614" y="24">Long decode<title>Long decode: 1,024 input and 4,096 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="614" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
         <text x="716" y="24">Long prefill<title>Long prefill: 16,384 input and 128 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="716" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
@@ -1550,7 +1550,7 @@ Deployment template qwen--qwen3-8-27b--256k-nvidia-h200
         <rect x="308" y="68" width="50.4" height="10" rx="2" fill="#f59e0b" />
         <text x="366" y="77" font-size="11" fill="currentColor">2,639<title>ShareGPT: 2,639 output tok/s</title></text>
         <rect x="410" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
-        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">1,584<title>64 concurrent: 1,584 output tok/s</title></text>
+        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">1,584<title>Concurrency: 1,584 output tok/s</title></text>
         <rect x="512" y="68" width="52.7" height="10" rx="2" fill="#f59e0b" />
         <text x="570" y="77" font-size="11" fill="currentColor">137<title>Single request: 137 tok/s per request</title></text>
         <rect x="614" y="68" width="51.6" height="10" rx="2" fill="#f59e0b" />
@@ -1569,7 +1569,7 @@ Differs from the template: --max-num-batched-tokens 16384; no --speculative-conf
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">2,828<title>ShareGPT: 2,828 output tok/s</title></text>
         <rect x="410" y="90" width="47.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="99" font-size="11" fill="currentColor">1,388<title>64 concurrent: 1,388 output tok/s</title></text>
+        <text x="468" y="99" font-size="11" fill="currentColor">1,388<title>Concurrency: 1,388 output tok/s</title></text>
         <rect x="512" y="90" width="25.5" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="99" font-size="11" fill="currentColor">66<title>Single request: 66 tok/s per request</title></text>
         <rect x="614" y="90" width="23.9" height="10" rx="2" fill="#9ca3af" />
@@ -1588,7 +1588,7 @@ Differs from the template: no --speculative-config</title>
         <rect x="308" y="112" width="53.9" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="121" font-size="11" fill="currentColor">2,821<title>ShareGPT: 2,821 output tok/s</title></text>
         <rect x="410" y="112" width="47.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="121" font-size="11" fill="currentColor">1,390<title>64 concurrent: 1,390 output tok/s</title></text>
+        <text x="468" y="121" font-size="11" fill="currentColor">1,390<title>Concurrency: 1,390 output tok/s</title></text>
         <rect x="512" y="112" width="26.2" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="121" font-size="11" fill="currentColor">68<title>Single request: 68 tok/s per request</title></text>
         <rect x="614" y="112" width="23.9" height="10" rx="2" fill="#9ca3af" />
@@ -1607,7 +1607,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
         <rect x="308" y="134" width="53.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="143" font-size="11" fill="currentColor">2,818<title>ShareGPT: 2,818 output tok/s</title></text>
         <rect x="410" y="134" width="53.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="143" font-size="11" fill="currentColor">1,572<title>64 concurrent: 1,572 output tok/s</title></text>
+        <text x="468" y="143" font-size="11" fill="currentColor">1,572<title>Concurrency: 1,572 output tok/s</title></text>
         <rect x="512" y="134" width="40.4" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="143" font-size="11" fill="currentColor">105<title>Single request: 105 tok/s per request</title></text>
         <rect x="614" y="134" width="39.7" height="10" rx="2" fill="#9ca3af" />
@@ -1626,7 +1626,7 @@ Differs from the template: same flags, different vLLM image</title>
         <rect x="308" y="156" width="49.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="165" font-size="11" fill="currentColor">2,610<title>ShareGPT: 2,610 output tok/s</title></text>
         <rect x="410" y="156" width="53.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="165" font-size="11" fill="currentColor">1,557<title>64 concurrent: 1,557 output tok/s</title></text>
+        <text x="468" y="165" font-size="11" fill="currentColor">1,557<title>Concurrency: 1,557 output tok/s</title></text>
         <rect x="512" y="156" width="52.7" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="165" font-size="11" fill="currentColor">137<title>Single request: 137 tok/s per request</title></text>
         <rect x="614" y="156" width="53.2" height="10" rx="2" fill="#9ca3af" />
@@ -1645,7 +1645,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
         <rect x="308" y="178" width="44.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="187" font-size="11" fill="currentColor">2,344<title>ShareGPT: 2,344 output tok/s</title></text>
         <rect x="410" y="178" width="50.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="187" font-size="11" fill="currentColor">1,494<title>64 concurrent: 1,494 output tok/s</title></text>
+        <text x="468" y="187" font-size="11" fill="currentColor">1,494<title>Concurrency: 1,494 output tok/s</title></text>
         <rect x="512" y="178" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="187" font-size="11" fill="currentColor" font-weight="700">140<title>Single request: 140 tok/s per request</title></text>
         <rect x="614" y="178" width="54.0" height="10" rx="2" fill="#9ca3af" />
