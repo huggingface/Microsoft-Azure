@@ -14,10 +14,10 @@ On Microsoft Foundry, it runs with vLLM on AMD ROCm using:
 The chart shows every passing serving run we measured on 8 x AMD MI300X, so you can see how the template recipe compares with the other configurations we tried.
 
   <figure class="not-prose overflow-x-auto">
-    <svg viewBox="0 0 922 182" role="img" aria-labelledby="glm-0-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+    <svg viewBox="0 0 922 160" role="img" aria-labelledby="glm-0-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
       <title id="glm-0-title">8 x AMD MI300X: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
-        <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">5 passing runs</text>
+        <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">4 passing runs</text>
         <text x="308" y="24">ShareGPT</text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="410" y="24">64 concurrent</text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request</text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
@@ -102,21 +102,6 @@ Differs from the template: --max-num-seqs 256; --enable-expert-parallel</title>
         <text x="774" y="143" font-size="11" fill="currentColor">4.12 s<title>Long prefill: 4.12 s median TTFT, s</title></text>
         <rect x="818" y="134" width="40.5" height="10" rx="2" fill="#9ca3af" />
         <text x="876" y="143" font-size="11" fill="currentColor">0.66 s<title>Prefix cache: 0.66 s median TTFT, s</title></text>
-      </g>
-      <g class="group">
-        <title>Foundry endpoint (vLLM nightly)
-Differs from the template: no --enable-prompt-tokens-details
-Measured on a Microsoft Foundry endpoint</title>
-        <rect x="0" y="150" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="165" fill="currentColor" font-size="11.5">Foundry endpoint</text>
-        <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM nightly</text>
-        <rect x="308" y="156" width="12.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="165" font-size="11" fill="currentColor">548<title>ShareGPT: 548 output tok/s</title></text>
-        <text x="410" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <text x="512" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <text x="614" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <text x="716" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <text x="818" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
       </g>
     </svg>
   </figure>
