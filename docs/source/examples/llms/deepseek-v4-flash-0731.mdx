@@ -6,10 +6,10 @@
 | --- | --- |
 | Parameters | 284B total, 13B active |
 | Foundry context | 524,288 tokens |
-| Serving engine | vLLM, with DSpark speculative decoding on the MI300X and H200 templates |
+| Serving engine | vLLM with DSpark speculative decoding |
 | License | MIT |
 
-The Microsoft Foundry templates use a 524,288-token context so the model and its FP8 KV cache fit within one managed-compute node. Tensor and expert parallelism distribute the mixture-of-experts layers across the selected accelerators. The AMD MI300X and NVIDIA H200 templates also enable three-token DSpark speculative decoding, which reduces decode work without changing the OpenAI-compatible interface.
+The Microsoft Foundry templates use a 524,288-token context so the model and its FP8 KV cache fit within one managed-compute node. Tensor and expert parallelism distribute the mixture-of-experts layers across the selected accelerators. Three-token DSpark speculative decoding reduces decode work without changing the OpenAI-compatible interface.
 
 <hfoptions id="kitchen-runs">
 <hfoption id="4 x AMD MI300X">
@@ -291,27 +291,28 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;dspark
       </g>
       <line x1="0" y1="54" x2="922" y2="54" class="stroke-gray-300 dark:stroke-gray-600" />
       <g class="group">
-        <title>NO REMOTE CODE + PC + CP (vLLM 0.25.1)
+        <title>DSPARK 3 GREEDY (vLLM 0.33.0)
 Deployment template deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-8xh100
---kv-cache-dtype fp8 --block-size 256 --tensor-parallel-size 8 --max-model-len 524288 --tokenizer-mode deepseek_v4 --tool-call-parser deepseek_v4 --enable-auto-tool-choice --reasoning-parser deepseek_v4 --enable-prefix-caching --enable-chunked-prefill</title>
+--kv-cache-dtype fp8 --block-size 256 --tensor-parallel-size 8 --max-model-len 524288 --tokenizer-mode deepseek_v4 --tool-call-parser deepseek_v4 --enable-auto-tool-choice --reasoning-parser deepseek_v4 --enable-prompt-tokens-details --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3,&quot;draft_sample_method&quot;:&quot;greedy&quot;}</title>
         <rect x="0" y="62" width="922" height="22" rx="4" fill="#f59e0b" fill-opacity="0.14" />
-        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 NO REMOTE CODE + PC + CP</text>
-        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
-        <rect x="308" y="68" width="52.9" height="10" rx="2" fill="#f59e0b" />
-        <text x="366" y="77" font-size="11" fill="currentColor">4,505<title>ShareGPT: 4,505 output tok/s</title></text>
-        <rect x="410" y="68" width="41.9" height="10" rx="2" fill="#f59e0b" />
-        <text x="468" y="77" font-size="11" fill="currentColor">1,525<title>Concurrency: 1,525 output tok/s</title></text>
-        <text x="512" y="77" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <rect x="614" y="68" width="18.4" height="10" rx="2" fill="#f59e0b" />
-        <text x="672" y="77" font-size="11" fill="currentColor">132<title>Long decode: 132 tok/s per request</title></text>
-        <rect x="716" y="68" width="46.9" height="10" rx="2" fill="#f59e0b" />
-        <text x="774" y="77" font-size="11" fill="currentColor">1.72 s<title>Long prefill: 1.72 s median TTFT, s</title></text>
-        <rect x="818" y="68" width="19.1" height="10" rx="2" fill="#f59e0b" />
-        <text x="876" y="77" font-size="11" fill="currentColor">0.16 s<title>Prefix cache: 0.16 s median TTFT, s</title></text>
+        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 DSPARK 3 GREEDY</text>
+        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="68" width="50.1" height="10" rx="2" fill="#f59e0b" />
+        <text x="366" y="77" font-size="11" fill="currentColor">4,273<title>ShareGPT: 4,273 output tok/s</title></text>
+        <rect x="410" y="68" width="43.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="468" y="77" font-size="11" fill="currentColor">1,566<title>Concurrency: 1,566 output tok/s</title></text>
+        <rect x="512" y="68" width="35.4" height="10" rx="2" fill="#f59e0b" />
+        <text x="570" y="77" font-size="11" fill="currentColor">329<title>Single request: 329 tok/s per request</title></text>
+        <rect x="614" y="68" width="42.6" height="10" rx="2" fill="#f59e0b" />
+        <text x="672" y="77" font-size="11" fill="currentColor">306<title>Long decode: 306 tok/s per request</title></text>
+        <rect x="716" y="68" width="21.2" height="10" rx="2" fill="#f59e0b" />
+        <text x="774" y="77" font-size="11" fill="currentColor" font-weight="700">0.78 s<title>Long prefill: 0.78 s median TTFT, s</title></text>
+        <rect x="818" y="68" width="31.1" height="10" rx="2" fill="#f59e0b" />
+        <text x="876" y="77" font-size="11" fill="currentColor">0.26 s<title>Prefix cache: 0.26 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>NO REMOTE CODE (vLLM 0.25.1)
-Differs from the template: --no-enable-flashinfer-autotune; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --no-enable-flashinfer-autotune; no --enable-prompt-tokens-details; no --speculative-config</title>
         <rect x="0" y="84" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="99" fill="currentColor" font-size="11.5">NO REMOTE CODE</text>
         <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
@@ -329,7 +330,7 @@ Differs from the template: --no-enable-flashinfer-autotune; no --enable-prefix-c
       </g>
       <g class="group">
         <title>CHUNKED PREFILL + PREFIX CACHING (vLLM 0.25.1)
-Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune</title>
+Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --enable-chunked-prefill; --enable-prefix-caching; no --enable-prompt-tokens-details; no --speculative-config</title>
         <rect x="0" y="106" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="121" fill="currentColor" font-size="11.5">CHUNKED PREFILL + PREFIX CACHI…</text>
         <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
@@ -346,63 +347,62 @@ Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune<
         <text x="876" y="121" font-size="11" fill="currentColor">0.15 s<title>Prefix cache: 0.15 s median TTFT, s</title></text>
       </g>
       <g class="group">
-        <title>EXPERT PARALLEL + CHUNKED PREFILL + PREFIX CACHING (vLLM 0.25.1)
-Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --enable-expert-parallel</title>
+        <title>NO REMOTE CODE + PC + CP (vLLM 0.25.1)
+Differs from the template: --enable-prefix-caching; --enable-chunked-prefill; no --enable-prompt-tokens-details; no --speculative-config</title>
         <rect x="0" y="128" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="143" fill="currentColor" font-size="11.5">EXPERT PARALLEL + CHUNKED PREF…</text>
+        <text x="8" y="143" fill="currentColor" font-size="11.5">NO REMOTE CODE + PC + CP</text>
         <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
-        <rect x="308" y="134" width="50.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="143" font-size="11" fill="currentColor">4,337<title>ShareGPT: 4,337 output tok/s</title></text>
-        <rect x="410" y="134" width="41.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="143" font-size="11" fill="currentColor">1,498<title>Concurrency: 1,498 output tok/s</title></text>
+        <rect x="308" y="134" width="52.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="143" font-size="11" fill="currentColor">4,505<title>ShareGPT: 4,505 output tok/s</title></text>
+        <rect x="410" y="134" width="41.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="143" font-size="11" fill="currentColor">1,525<title>Concurrency: 1,525 output tok/s</title></text>
         <text x="512" y="143" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <rect x="614" y="134" width="16.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="672" y="143" font-size="11" fill="currentColor">119<title>Long decode: 119 tok/s per request</title></text>
-        <rect x="716" y="134" width="53.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="143" font-size="11" fill="currentColor">1.97 s<title>Long prefill: 1.97 s median TTFT, s</title></text>
-        <rect x="818" y="134" width="16.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="143" font-size="11" fill="currentColor">0.14 s<title>Prefix cache: 0.14 s median TTFT, s</title></text>
+        <rect x="614" y="134" width="18.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="143" font-size="11" fill="currentColor">132<title>Long decode: 132 tok/s per request</title></text>
+        <rect x="716" y="134" width="46.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="143" font-size="11" fill="currentColor">1.72 s<title>Long prefill: 1.72 s median TTFT, s</title></text>
+        <rect x="818" y="134" width="19.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="143" font-size="11" fill="currentColor">0.16 s<title>Prefix cache: 0.16 s median TTFT, s</title></text>
       </g>
       <g class="group">
-        <title>CHUNKED PREFILL + PREFIX CACHING + AUTOTUNE (vLLM 0.25.1)
-Differs from the template: --trust-remote-code</title>
+        <title>EXPERT PARALLEL + CHUNKED PREFILL + PREFIX CACHING (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --enable-expert-parallel; --enable-chunked-prefill; --enable-prefix-caching; no --enable-prompt-tokens-details; no --speculative-config</title>
         <rect x="0" y="150" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="165" fill="currentColor" font-size="11.5">CHUNKED PREFILL + PREFIX CACHI…</text>
+        <text x="8" y="165" fill="currentColor" font-size="11.5">EXPERT PARALLEL + CHUNKED PREF…</text>
         <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
-        <rect x="308" y="156" width="50.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="165" font-size="11" fill="currentColor">4,308<title>ShareGPT: 4,308 output tok/s</title></text>
-        <rect x="410" y="156" width="41.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="165" font-size="11" fill="currentColor">1,511<title>Concurrency: 1,511 output tok/s</title></text>
+        <rect x="308" y="156" width="50.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="165" font-size="11" fill="currentColor">4,337<title>ShareGPT: 4,337 output tok/s</title></text>
+        <rect x="410" y="156" width="41.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="165" font-size="11" fill="currentColor">1,498<title>Concurrency: 1,498 output tok/s</title></text>
         <text x="512" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <rect x="614" y="156" width="18.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="672" y="165" font-size="11" fill="currentColor">132<title>Long decode: 132 tok/s per request</title></text>
-        <rect x="716" y="156" width="46.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="165" font-size="11" fill="currentColor">1.72 s<title>Long prefill: 1.72 s median TTFT, s</title></text>
-        <rect x="818" y="156" width="17.0" height="10" rx="2" fill="#9ca3af" />
+        <rect x="614" y="156" width="16.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="165" font-size="11" fill="currentColor">119<title>Long decode: 119 tok/s per request</title></text>
+        <rect x="716" y="156" width="53.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="165" font-size="11" fill="currentColor">1.97 s<title>Long prefill: 1.97 s median TTFT, s</title></text>
+        <rect x="818" y="156" width="16.4" height="10" rx="2" fill="#9ca3af" />
         <text x="876" y="165" font-size="11" fill="currentColor">0.14 s<title>Prefix cache: 0.14 s median TTFT, s</title></text>
       </g>
       <g class="group">
-        <title>DSPARK 3 GREEDY (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3,&quot;draft_sample_method&quot;:&quot;greedy&quot;}; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+        <title>CHUNKED PREFILL + PREFIX CACHING + AUTOTUNE (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --enable-chunked-prefill; --enable-prefix-caching; no --enable-prompt-tokens-details; no --speculative-config</title>
         <rect x="0" y="172" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="187" fill="currentColor" font-size="11.5">DSPARK 3 GREEDY</text>
-        <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
-        <rect x="308" y="178" width="50.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="187" font-size="11" fill="currentColor">4,273<title>ShareGPT: 4,273 output tok/s</title></text>
-        <rect x="410" y="178" width="43.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="187" font-size="11" fill="currentColor">1,566<title>Concurrency: 1,566 output tok/s</title></text>
-        <rect x="512" y="178" width="35.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="570" y="187" font-size="11" fill="currentColor">329<title>Single request: 329 tok/s per request</title></text>
-        <rect x="614" y="178" width="42.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="672" y="187" font-size="11" fill="currentColor">306<title>Long decode: 306 tok/s per request</title></text>
-        <rect x="716" y="178" width="21.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="187" font-size="11" fill="currentColor" font-weight="700">0.78 s<title>Long prefill: 0.78 s median TTFT, s</title></text>
-        <rect x="818" y="178" width="31.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="187" font-size="11" fill="currentColor">0.26 s<title>Prefix cache: 0.26 s median TTFT, s</title></text>
+        <text x="8" y="187" fill="currentColor" font-size="11.5">CHUNKED PREFILL + PREFIX CACHI…</text>
+        <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="178" width="50.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="187" font-size="11" fill="currentColor">4,308<title>ShareGPT: 4,308 output tok/s</title></text>
+        <rect x="410" y="178" width="41.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="187" font-size="11" fill="currentColor">1,511<title>Concurrency: 1,511 output tok/s</title></text>
+        <text x="512" y="187" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="178" width="18.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="187" font-size="11" fill="currentColor">132<title>Long decode: 132 tok/s per request</title></text>
+        <rect x="716" y="178" width="46.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="187" font-size="11" fill="currentColor">1.72 s<title>Long prefill: 1.72 s median TTFT, s</title></text>
+        <rect x="818" y="178" width="17.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="187" font-size="11" fill="currentColor">0.14 s<title>Prefix cache: 0.14 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>EXPERT PARALLEL + CHUNKED PREFILL + PREFIX CACHING + AUTOTUNE (vLLM 0.25.1)
-Differs from the template: --trust-remote-code; --enable-expert-parallel</title>
+Differs from the template: --trust-remote-code; --enable-expert-parallel; --enable-chunked-prefill; --enable-prefix-caching; no --enable-prompt-tokens-details; no --speculative-config</title>
         <rect x="0" y="194" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="209" fill="currentColor" font-size="11.5">EXPERT PARALLEL + CHUNKED PREF…</text>
         <text x="294" y="209" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
@@ -420,7 +420,7 @@ Differs from the template: --trust-remote-code; --enable-expert-parallel</title>
       </g>
       <g class="group">
         <title>NO REMOTE CODE + EP + PC + CP (vLLM 0.25.1)
-Differs from the template: --enable-expert-parallel</title>
+Differs from the template: --enable-expert-parallel; --enable-prefix-caching; --enable-chunked-prefill; no --enable-prompt-tokens-details; no --speculative-config</title>
         <rect x="0" y="216" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="231" fill="currentColor" font-size="11.5">NO REMOTE CODE + EP + PC + CP</text>
         <text x="294" y="231" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
@@ -438,7 +438,7 @@ Differs from the template: --enable-expert-parallel</title>
       </g>
       <g class="group">
         <title>EXPERT PARALLEL (vLLM 0.25.1)
-Differs from the template: --trust-remote-code; --enable-expert-parallel; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --trust-remote-code; --enable-expert-parallel; no --enable-prompt-tokens-details; no --speculative-config</title>
         <rect x="0" y="238" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="253" fill="currentColor" font-size="11.5">EXPERT PARALLEL</text>
         <text x="294" y="253" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
@@ -456,7 +456,7 @@ Differs from the template: --trust-remote-code; --enable-expert-parallel; no --e
       </g>
       <g class="group">
         <title>DSPARK 5 GREEDY (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;greedy&quot;}; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;greedy&quot;}</title>
         <rect x="0" y="260" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="275" fill="currentColor" font-size="11.5">DSPARK 5 GREEDY</text>
         <text x="294" y="275" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -475,7 +475,7 @@ Differs from the template: --enable-prompt-tokens-details; --speculative-config 
       </g>
       <g class="group">
         <title>BASELINE 1M (vLLM 0.25.1)
-Differs from the template: --trust-remote-code; --max-model-len 1048576; --no-enable-flashinfer-autotune; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --trust-remote-code; --max-model-len 1048576; --no-enable-flashinfer-autotune; no --enable-prompt-tokens-details; no --speculative-config</title>
         <rect x="0" y="282" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="297" fill="currentColor" font-size="11.5">BASELINE 1M</text>
         <text x="294" y="297" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
@@ -493,7 +493,7 @@ Differs from the template: --trust-remote-code; --max-model-len 1048576; --no-en
       </g>
       <g class="group">
         <title>DSPARK-5 393K (vLLM 0.25.1)
-Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --max-model-len 393216; --gpu-memory-utilization 0.85; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;greedy&quot;}; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --max-model-len 393216; --gpu-memory-utilization 0.85; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;greedy&quot;}; no --enable-prompt-tokens-details</title>
         <rect x="0" y="304" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="319" fill="currentColor" font-size="11.5">DSPARK-5 393K</text>
         <text x="294" y="319" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
@@ -511,7 +511,7 @@ Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune;
       </g>
       <g class="group">
         <title>DSPARK-7 393K BATCH 8192 (vLLM 0.25.1)
-Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --max-model-len 393216; --gpu-memory-utilization 0.85; --max-num-batched-tokens 8192; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;}; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --max-model-len 393216; --gpu-memory-utilization 0.85; --max-num-batched-tokens 8192; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;}; no --enable-prompt-tokens-details</title>
         <rect x="0" y="326" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="341" fill="currentColor" font-size="11.5">DSPARK-7 393K BATCH 8192</text>
         <text x="294" y="341" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
@@ -529,7 +529,7 @@ Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune;
       </g>
       <g class="group">
         <title>DSPARK 7 GREEDY (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;}; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;}</title>
         <rect x="0" y="348" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="363" fill="currentColor" font-size="11.5">DSPARK 7 GREEDY</text>
         <text x="294" y="363" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -548,7 +548,7 @@ Differs from the template: --enable-prompt-tokens-details; --speculative-config 
       </g>
       <g class="group">
         <title>EXPERT PARALLEL + DSPARK-7 393K (vLLM 0.25.1)
-Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --max-model-len 393216; --gpu-memory-utilization 0.85; --enable-expert-parallel; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;}; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --max-model-len 393216; --gpu-memory-utilization 0.85; --enable-expert-parallel; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;}; no --enable-prompt-tokens-details</title>
         <rect x="0" y="370" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="385" fill="currentColor" font-size="11.5">EXPERT PARALLEL + DSPARK-7 393K</text>
         <text x="294" y="385" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
@@ -566,7 +566,7 @@ Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune;
       </g>
       <g class="group">
         <title>DSPARK 3 PROBABILISTIC (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;}; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;}</title>
         <rect x="0" y="392" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="407" fill="currentColor" font-size="11.5">DSPARK 3 PROBABILISTIC</text>
         <text x="294" y="407" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -585,7 +585,7 @@ Differs from the template: --enable-prompt-tokens-details; --speculative-config 
       </g>
       <g class="group">
         <title>BASELINE (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: no --speculative-config</title>
         <rect x="0" y="414" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="429" fill="currentColor" font-size="11.5">BASELINE</text>
         <text x="294" y="429" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -604,7 +604,7 @@ Differs from the template: --enable-prompt-tokens-details; no --enable-prefix-ca
       </g>
       <g class="group">
         <title>DSPARK-7 393K (vLLM 0.25.1)
-Differs from the template: --trust-remote-code; --max-model-len 393216; --no-enable-flashinfer-autotune; --gpu-memory-utilization 0.85; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;}; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --trust-remote-code; --max-model-len 393216; --no-enable-flashinfer-autotune; --gpu-memory-utilization 0.85; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;}; no --enable-prompt-tokens-details</title>
         <rect x="0" y="436" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="451" fill="currentColor" font-size="11.5">DSPARK-7 393K</text>
         <text x="294" y="451" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
@@ -622,7 +622,7 @@ Differs from the template: --trust-remote-code; --max-model-len 393216; --no-ena
       </g>
       <g class="group">
         <title>BASELINE 512K (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: no --speculative-config</title>
         <rect x="0" y="458" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="473" fill="currentColor" font-size="11.5">BASELINE 512K</text>
         <text x="294" y="473" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -641,7 +641,7 @@ Differs from the template: --enable-prompt-tokens-details; no --enable-prefix-ca
       </g>
       <g class="group">
         <title>BASELINE (vLLM 0.25.1)
-Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; no --enable-prompt-tokens-details; no --speculative-config</title>
         <rect x="0" y="480" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="495" fill="currentColor" font-size="11.5">BASELINE</text>
         <text x="294" y="495" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
@@ -659,7 +659,7 @@ Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune;
       </g>
       <g class="group">
         <title>DSPARK 7 PROBABILISTIC (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;}; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;}</title>
         <rect x="0" y="502" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="517" fill="currentColor" font-size="11.5">DSPARK 7 PROBABILISTIC</text>
         <text x="294" y="517" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -678,7 +678,7 @@ Differs from the template: --enable-prompt-tokens-details; --speculative-config 
       </g>
       <g class="group">
         <title>DSPARK 5 PROBABILISTIC (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;}; no --enable-prefix-caching; no --enable-chunked-prefill</title>
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;}</title>
         <rect x="0" y="524" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="539" fill="currentColor" font-size="11.5">DSPARK 5 PROBABILISTIC</text>
         <text x="294" y="539" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -1007,8 +1007,8 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;dspark
 | --- | --- | --- | --- |
 | 4 x AMD MI300X 192 GB | `Standard_ND96isr_MI300X_v5` | Uses half of the node's accelerators. Lower expected compute cost than the 8-GPU option, with lower measured throughput. | `deepseek-ai--deepseek-v4-flash-0731--512k-amd-4xmi300x` |
 | 8 x AMD MI300X 192 GB | `Standard_ND96isr_MI300X_v5` | Uses the full node for more throughput and KV-cache headroom, with higher accelerator cost than the 4-GPU option. | `deepseek-ai--deepseek-v4-flash-0731--512k-amd-8xmi300x` |
-| 8 x NVIDIA H100 80 GB | `Standard_ND96isr_H100_v5` | Highest measured ShareGPT throughput, without speculative decoding. Uses the largest NVIDIA accelerator allocation in this set. | `deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-8xh100` |
-| 2 x NVIDIA H200 141 GB | `Standard_ND96isr_H200_v5` | Fewest NVIDIA accelerators, with the best measured 64-request throughput, long decode, and long prefill. H200 capacity can carry a premium depending on region. | `deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-2xh200` |
+| 8 x NVIDIA H100 80 GB | `Standard_ND96isr_H100_v5` | Highest measured ShareGPT throughput, long decode, and long prefill. Uses the largest NVIDIA accelerator allocation in this set. | `deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-8xh100` |
+| 2 x NVIDIA H200 141 GB | `Standard_ND96isr_H200_v5` | Fewest NVIDIA accelerators, with the best measured concurrency and single-request speed. H200 capacity can carry a premium depending on region. | `deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-2xh200` |
 
 <div class="not-prose my-3 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Pricing and capacity vary by Azure region.</div>
 

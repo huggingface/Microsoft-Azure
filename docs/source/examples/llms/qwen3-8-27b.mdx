@@ -9,7 +9,7 @@
 | Inputs | Text, image, and video |
 | License | Apache 2.0 |
 
-Microsoft Foundry provides deployment templates for A100, H100, and H200 accelerators. The single-GPU templates keep deployment compact, while the two-GPU templates use tensor parallelism to increase aggregate throughput. The H200 template adds memory headroom and enables two speculative MTP tokens.
+Microsoft Foundry provides deployment templates for A100, H100, and H200 accelerators. The single-GPU templates keep deployment compact, while the two-GPU templates use tensor parallelism to increase aggregate throughput. The H200 template adds memory headroom and enables one speculative MTP token.
 
 All templates use the Qwen tool and reasoning parsers and the full 262,144-token context. Each tab below shows every passing serving run we measured on that instance, so you can see how the template recipe compares with the other configurations we tried.
 
@@ -29,82 +29,82 @@ All templates use the Qwen tool and reasoning parsers and the full 262,144-token
       </g>
       <line x1="0" y1="54" x2="922" y2="54" class="stroke-gray-300 dark:stroke-gray-600" />
       <g class="group">
-        <title>CONTEXT 262K (vLLM 0.27.1)
-Deployment template qwen--qwen3-8-27b--256k-nvidia-a100
---enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 --max-model-len 262144 --tensor-parallel-size 1 --max-num-seqs 256</title>
-        <rect x="0" y="62" width="922" height="22" rx="4" fill="#f59e0b" fill-opacity="0.14" />
-        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 CONTEXT 262K</text>
-        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
-        <rect x="308" y="68" width="53.7" height="10" rx="2" fill="#f59e0b" />
-        <text x="366" y="77" font-size="11" fill="currentColor">896<title>ShareGPT: 896 output tok/s</title></text>
-        <rect x="410" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
-        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">524<title>Concurrency: 524 output tok/s</title></text>
-        <text x="512" y="77" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <rect x="614" y="68" width="25.1" height="10" rx="2" fill="#f59e0b" />
-        <text x="672" y="77" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
-        <rect x="716" y="68" width="23.7" height="10" rx="2" fill="#f59e0b" />
-        <text x="774" y="77" font-size="11" fill="currentColor">6.20 s<title>Long prefill: 6.20 s median TTFT, s</title></text>
-        <rect x="818" y="68" width="5.0" height="10" rx="2" fill="#f59e0b" />
-        <text x="876" y="77" font-size="11" fill="currentColor">2.51 s<title>Prefix cache: 2.51 s median TTFT, s</title></text>
-      </g>
-      <g class="group">
         <title>GMU95 (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilization 0.95; no --tensor-parallel-size; no --max-num-seqs</title>
-        <rect x="0" y="84" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="99" fill="currentColor" font-size="11.5">GMU95</text>
-        <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
-        <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">901<title>ShareGPT: 901 output tok/s</title></text>
-        <rect x="410" y="90" width="53.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="99" font-size="11" fill="currentColor">521<title>Concurrency: 521 output tok/s</title></text>
-        <rect x="512" y="90" width="26.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="570" y="99" font-size="11" fill="currentColor">29<title>Single request: 29 tok/s per request</title></text>
-        <rect x="614" y="90" width="25.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="672" y="99" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
-        <rect x="716" y="90" width="22.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="99" font-size="11" fill="currentColor">5.80 s<title>Long prefill: 5.80 s median TTFT, s</title></text>
-        <rect x="818" y="90" width="2.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="99" font-size="11" fill="currentColor">1.02 s<title>Prefix cache: 1.02 s median TTFT, s</title></text>
+Deployment template qwen--qwen3-8-27b--256k-nvidia-a100
+--enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 --max-model-len 262144 --enable-prompt-tokens-details --gpu-memory-utilization 0.95</title>
+        <rect x="0" y="62" width="922" height="22" rx="4" fill="#f59e0b" fill-opacity="0.14" />
+        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 GMU95</text>
+        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="366" y="77" font-size="11" fill="currentColor" font-weight="700">901<title>ShareGPT: 901 output tok/s</title></text>
+        <rect x="410" y="68" width="53.7" height="10" rx="2" fill="#f59e0b" />
+        <text x="468" y="77" font-size="11" fill="currentColor">521<title>Concurrency: 521 output tok/s</title></text>
+        <rect x="512" y="68" width="26.5" height="10" rx="2" fill="#f59e0b" />
+        <text x="570" y="77" font-size="11" fill="currentColor">29<title>Single request: 29 tok/s per request</title></text>
+        <rect x="614" y="68" width="25.4" height="10" rx="2" fill="#f59e0b" />
+        <text x="672" y="77" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
+        <rect x="716" y="68" width="22.1" height="10" rx="2" fill="#f59e0b" />
+        <text x="774" y="77" font-size="11" fill="currentColor">5.80 s<title>Long prefill: 5.80 s median TTFT, s</title></text>
+        <rect x="818" y="68" width="2.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="876" y="77" font-size="11" fill="currentColor">1.02 s<title>Prefix cache: 1.02 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>CHUNKED PREFILL (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --enable-chunked-prefill</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --enable-chunked-prefill; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
+        <rect x="0" y="84" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="99" fill="currentColor" font-size="11.5">CHUNKED PREFILL</text>
+        <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
+        <rect x="308" y="90" width="53.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="99" font-size="11" fill="currentColor">899<title>ShareGPT: 899 output tok/s</title></text>
+        <rect x="410" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="99" font-size="11" fill="currentColor">523<title>Concurrency: 523 output tok/s</title></text>
+        <text x="512" y="99" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="90" width="25.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="99" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
+        <rect x="716" y="90" width="23.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="99" font-size="11" fill="currentColor">6.17 s<title>Long prefill: 6.17 s median TTFT, s</title></text>
+        <rect x="818" y="90" width="5.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="99" font-size="11" fill="currentColor">2.51 s<title>Prefix cache: 2.51 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>CONTEXT 131K (vLLM 0.27.1)
+Differs from the template: --max-model-len 131072; --tensor-parallel-size 1; --max-num-seqs 256; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="106" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="121" fill="currentColor" font-size="11.5">CHUNKED PREFILL</text>
+        <text x="8" y="121" fill="currentColor" font-size="11.5">CONTEXT 131K</text>
         <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="112" width="53.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="121" font-size="11" fill="currentColor">899<title>ShareGPT: 899 output tok/s</title></text>
+        <text x="366" y="121" font-size="11" fill="currentColor">898<title>ShareGPT: 898 output tok/s</title></text>
         <rect x="410" y="112" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="468" y="121" font-size="11" fill="currentColor">523<title>Concurrency: 523 output tok/s</title></text>
         <text x="512" y="121" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <rect x="614" y="112" width="25.1" height="10" rx="2" fill="#9ca3af" />
+        <rect x="614" y="112" width="25.2" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="121" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
         <rect x="716" y="112" width="23.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="121" font-size="11" fill="currentColor">6.17 s<title>Long prefill: 6.17 s median TTFT, s</title></text>
+        <text x="774" y="121" font-size="11" fill="currentColor">6.19 s<title>Long prefill: 6.19 s median TTFT, s</title></text>
         <rect x="818" y="112" width="5.0" height="10" rx="2" fill="#9ca3af" />
         <text x="876" y="121" font-size="11" fill="currentColor">2.51 s<title>Prefix cache: 2.51 s median TTFT, s</title></text>
       </g>
       <g class="group">
-        <title>CONTEXT 131K (vLLM 0.27.1)
-Differs from the template: --max-model-len 131072</title>
+        <title>CONTEXT 262K (vLLM 0.27.1)
+Differs from the template: --tensor-parallel-size 1; --max-num-seqs 256; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="128" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="143" fill="currentColor" font-size="11.5">CONTEXT 131K</text>
+        <text x="8" y="143" fill="currentColor" font-size="11.5">CONTEXT 262K</text>
         <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
-        <rect x="308" y="134" width="53.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="143" font-size="11" fill="currentColor">898<title>ShareGPT: 898 output tok/s</title></text>
+        <rect x="308" y="134" width="53.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="143" font-size="11" fill="currentColor">896<title>ShareGPT: 896 output tok/s</title></text>
         <rect x="410" y="134" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="143" font-size="11" fill="currentColor">523<title>Concurrency: 523 output tok/s</title></text>
+        <text x="468" y="143" font-size="11" fill="currentColor" font-weight="700">524<title>Concurrency: 524 output tok/s</title></text>
         <text x="512" y="143" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <rect x="614" y="134" width="25.2" height="10" rx="2" fill="#9ca3af" />
+        <rect x="614" y="134" width="25.1" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="143" font-size="11" fill="currentColor">28<title>Long decode: 28 tok/s per request</title></text>
-        <rect x="716" y="134" width="23.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="143" font-size="11" fill="currentColor">6.19 s<title>Long prefill: 6.19 s median TTFT, s</title></text>
+        <rect x="716" y="134" width="23.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="143" font-size="11" fill="currentColor">6.20 s<title>Long prefill: 6.20 s median TTFT, s</title></text>
         <rect x="818" y="134" width="5.0" height="10" rx="2" fill="#9ca3af" />
         <text x="876" y="143" font-size="11" fill="currentColor">2.51 s<title>Prefix cache: 2.51 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>BATCH TOKENS 8192 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --max-num-batched-tokens 8192; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="150" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="165" fill="currentColor" font-size="11.5">BATCH TOKENS 8192</text>
         <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -122,7 +122,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192<
       </g>
       <g class="group">
         <title>TEMPLATE (vLLM 0.30.0)
-Differs from the template: --enable-prefix-caching; --enable-chunked-prefill; --enable-prompt-tokens-details; no --tensor-parallel-size</title>
+Differs from the template: --max-num-seqs 256; --enable-prefix-caching; --enable-chunked-prefill; no --gpu-memory-utilization</title>
         <rect x="0" y="172" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="187" fill="currentColor" font-size="11.5">TEMPLATE</text>
         <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.30.0</text>
@@ -141,7 +141,7 @@ Differs from the template: --enable-prefix-caching; --enable-chunked-prefill; --
       </g>
       <g class="group">
         <title>BASELINE 65K (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="194" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="209" fill="currentColor" font-size="11.5">BASELINE 65K</text>
         <text x="294" y="209" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -159,7 +159,7 @@ Differs from the template: --max-model-len 65536</title>
       </g>
       <g class="group">
         <title>MM ENCODER DATA (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --mm-encoder-tp-mode data; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="216" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="231" fill="currentColor" font-size="11.5">MM ENCODER DATA</text>
         <text x="294" y="231" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -177,7 +177,7 @@ Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data</tit
       </g>
       <g class="group">
         <title>PREFIX CACHE (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --enable-prefix-caching</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --enable-prefix-caching; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="238" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="253" fill="currentColor" font-size="11.5">PREFIX CACHE</text>
         <text x="294" y="253" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -195,7 +195,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching</title
       </g>
       <g class="group">
         <title>BASELINE (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="260" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="275" fill="currentColor" font-size="11.5">BASELINE</text>
         <text x="294" y="275" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -210,7 +210,7 @@ Differs from the template: --max-model-len 65536</title>
       </g>
       <g class="group">
         <title>PREFIX + CHUNKED (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --enable-prefix-caching; --enable-chunked-prefill; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="282" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="297" fill="currentColor" font-size="11.5">PREFIX + CHUNKED</text>
         <text x="294" y="297" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -228,7 +228,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
       </g>
       <g class="group">
         <title>MNBT16KG (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilization 0.95; --max-num-batched-tokens 16384; no --tensor-parallel-size; no --max-num-seqs</title>
+Differs from the template: --max-num-batched-tokens 16384</title>
         <rect x="0" y="304" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="319" fill="currentColor" font-size="11.5">MNBT16KG</text>
         <text x="294" y="319" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -247,7 +247,7 @@ Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilizat
       </g>
       <g class="group">
         <title>MNBT8KG (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilization 0.95; --max-num-batched-tokens 8192; no --tensor-parallel-size; no --max-num-seqs</title>
+Differs from the template: --max-num-batched-tokens 8192</title>
         <rect x="0" y="326" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="341" fill="currentColor" font-size="11.5">MNBT8KG</text>
         <text x="294" y="341" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -266,7 +266,7 @@ Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilizat
       </g>
       <g class="group">
         <title>BASELINE (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; no --tensor-parallel-size; no --max-num-seqs</title>
+Differs from the template: no --gpu-memory-utilization</title>
         <rect x="0" y="348" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="363" fill="currentColor" font-size="11.5">BASELINE</text>
         <text x="294" y="363" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -285,7 +285,7 @@ Differs from the template: --enable-prompt-tokens-details; no --tensor-parallel-
       </g>
       <g class="group">
         <title>MNBT8K (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --max-num-batched-tokens 8192; no --tensor-parallel-size; no --max-num-seqs</title>
+Differs from the template: --max-num-batched-tokens 8192; no --gpu-memory-utilization</title>
         <rect x="0" y="370" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="385" fill="currentColor" font-size="11.5">MNBT8K</text>
         <text x="294" y="385" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -304,7 +304,7 @@ Differs from the template: --enable-prompt-tokens-details; --max-num-batched-tok
       </g>
       <g class="group">
         <title>PREFIX + CHUNKED + BATCH 16384 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; --max-num-batched-tokens 16384</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --enable-prefix-caching; --enable-chunked-prefill; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="392" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="407" fill="currentColor" font-size="11.5">PREFIX + CHUNKED + BATCH 16384</text>
         <text x="294" y="407" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -322,7 +322,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
       </g>
       <g class="group">
         <title>BATCH TOKENS 16384 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="414" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="429" fill="currentColor" font-size="11.5">BATCH TOKENS 16384</text>
         <text x="294" y="429" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -340,7 +340,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384
       </g>
       <g class="group">
         <title>MTP1G (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilization 0.95; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}; no --tensor-parallel-size; no --max-num-seqs</title>
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}</title>
         <rect x="0" y="436" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="451" fill="currentColor" font-size="11.5">MTP1G</text>
         <text x="294" y="451" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -359,7 +359,7 @@ Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilizat
       </g>
       <g class="group">
         <title>MTP1GR (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilization 0.95; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}; no --tensor-parallel-size; no --max-num-seqs</title>
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}</title>
         <rect x="0" y="458" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="473" fill="currentColor" font-size="11.5">MTP1GR</text>
         <text x="294" y="473" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -378,7 +378,7 @@ Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilizat
       </g>
       <g class="group">
         <title>MTP 1 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="480" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="495" fill="currentColor" font-size="11.5">MTP 1</text>
         <text x="294" y="495" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -396,7 +396,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       </g>
       <g class="group">
         <title>MTP2G96 (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilization 0.96; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}; no --tensor-parallel-size; no --max-num-seqs</title>
+Differs from the template: --gpu-memory-utilization 0.96; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}</title>
         <rect x="0" y="502" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="517" fill="currentColor" font-size="11.5">MTP2G96</text>
         <text x="294" y="517" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -415,7 +415,7 @@ Differs from the template: --enable-prompt-tokens-details; --gpu-memory-utilizat
       </g>
       <g class="group">
         <title>MTP 3 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="524" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="539" fill="currentColor" font-size="11.5">MTP 3</text>
         <text x="294" y="539" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -433,7 +433,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       </g>
       <g class="group">
         <title>MTP 5 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:5}</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --max-num-seqs 256; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:5}; no --enable-prompt-tokens-details; no --gpu-memory-utilization</title>
         <rect x="0" y="546" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="561" fill="currentColor" font-size="11.5">MTP 5</text>
         <text x="294" y="561" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -467,27 +467,28 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       </g>
       <line x1="0" y1="54" x2="922" y2="54" class="stroke-gray-300 dark:stroke-gray-600" />
       <g class="group">
-        <title>CONTEXT 262K (vLLM 0.27.1)
+        <title>BASELINE (vLLM 0.33.0)
 Deployment template qwen--qwen3-8-27b--256k-nvidia-2xa100
---enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 --max-model-len 262144 --tensor-parallel-size 2</title>
+--enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 --max-model-len 262144 --tensor-parallel-size 2 --enable-prompt-tokens-details</title>
         <rect x="0" y="62" width="922" height="22" rx="4" fill="#f59e0b" fill-opacity="0.14" />
-        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 CONTEXT 262K</text>
-        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
-        <rect x="308" y="68" width="50.8" height="10" rx="2" fill="#f59e0b" />
-        <text x="366" y="77" font-size="11" fill="currentColor">1,808<title>ShareGPT: 1,808 output tok/s</title></text>
-        <rect x="410" y="68" width="53.2" height="10" rx="2" fill="#f59e0b" />
-        <text x="468" y="77" font-size="11" fill="currentColor">930<title>Concurrency: 930 output tok/s</title></text>
-        <text x="512" y="77" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <rect x="614" y="68" width="25.6" height="10" rx="2" fill="#f59e0b" />
+        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 BASELINE</text>
+        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="68" width="50.9" height="10" rx="2" fill="#f59e0b" />
+        <text x="366" y="77" font-size="11" fill="currentColor">1,813<title>ShareGPT: 1,813 output tok/s</title></text>
+        <rect x="410" y="68" width="51.5" height="10" rx="2" fill="#f59e0b" />
+        <text x="468" y="77" font-size="11" fill="currentColor">901<title>Concurrency: 901 output tok/s</title></text>
+        <rect x="512" y="68" width="23.3" height="10" rx="2" fill="#f59e0b" />
+        <text x="570" y="77" font-size="11" fill="currentColor">49<title>Single request: 49 tok/s per request</title></text>
+        <rect x="614" y="68" width="26.0" height="10" rx="2" fill="#f59e0b" />
         <text x="672" y="77" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
-        <rect x="716" y="68" width="27.7" height="10" rx="2" fill="#f59e0b" />
-        <text x="774" y="77" font-size="11" fill="currentColor">3.79 s<title>Long prefill: 3.79 s median TTFT, s</title></text>
-        <rect x="818" y="68" width="10.0" height="10" rx="2" fill="#f59e0b" />
-        <text x="876" y="77" font-size="11" fill="currentColor">1.43 s<title>Prefix cache: 1.43 s median TTFT, s</title></text>
+        <rect x="716" y="68" width="26.8" height="10" rx="2" fill="#f59e0b" />
+        <text x="774" y="77" font-size="11" fill="currentColor">3.67 s<title>Long prefill: 3.67 s median TTFT, s</title></text>
+        <rect x="818" y="68" width="4.3" height="10" rx="2" fill="#f59e0b" />
+        <text x="876" y="77" font-size="11" fill="currentColor">0.61 s<title>Prefix cache: 0.61 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>PREFIX + CHUNKED + BATCH 16384 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; --max-num-batched-tokens 16384</title>
+Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details</title>
         <rect x="0" y="84" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="99" fill="currentColor" font-size="11.5">PREFIX + CHUNKED + BATCH 16384</text>
         <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -505,7 +506,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
       </g>
       <g class="group">
         <title>PREFIX + CHUNKED (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill</title>
+Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; no --enable-prompt-tokens-details</title>
         <rect x="0" y="106" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="121" fill="currentColor" font-size="11.5">PREFIX + CHUNKED</text>
         <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -523,7 +524,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
       </g>
       <g class="group">
         <title>PREFIX CACHE (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --enable-prefix-caching</title>
+Differs from the template: --max-model-len 65536; --enable-prefix-caching; no --enable-prompt-tokens-details</title>
         <rect x="0" y="128" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="143" fill="currentColor" font-size="11.5">PREFIX CACHE</text>
         <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -541,7 +542,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching</title
       </g>
       <g class="group">
         <title>BATCH TOKENS 16384 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384</title>
+Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details</title>
         <rect x="0" y="150" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="165" fill="currentColor" font-size="11.5">BATCH TOKENS 16384</text>
         <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -558,100 +559,99 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384
         <text x="876" y="165" font-size="11" fill="currentColor">7.66 s<title>Prefix cache: 7.66 s median TTFT, s</title></text>
       </g>
       <g class="group">
-        <title>BASELINE (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details</title>
+        <title>CHUNKED PREFILL (vLLM 0.27.1)
+Differs from the template: --max-model-len 65536; --enable-chunked-prefill; no --enable-prompt-tokens-details</title>
         <rect x="0" y="172" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="187" fill="currentColor" font-size="11.5">BASELINE</text>
-        <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <text x="8" y="187" fill="currentColor" font-size="11.5">CHUNKED PREFILL</text>
+        <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="178" width="50.9" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="187" font-size="11" fill="currentColor">1,813<title>ShareGPT: 1,813 output tok/s</title></text>
-        <rect x="410" y="178" width="51.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="187" font-size="11" fill="currentColor">901<title>Concurrency: 901 output tok/s</title></text>
-        <rect x="512" y="178" width="23.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="570" y="187" font-size="11" fill="currentColor">49<title>Single request: 49 tok/s per request</title></text>
-        <rect x="614" y="178" width="26.0" height="10" rx="2" fill="#9ca3af" />
+        <rect x="410" y="178" width="53.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="187" font-size="11" fill="currentColor">928<title>Concurrency: 928 output tok/s</title></text>
+        <text x="512" y="187" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="178" width="25.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="187" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
-        <rect x="716" y="178" width="26.8" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="187" font-size="11" fill="currentColor">3.67 s<title>Long prefill: 3.67 s median TTFT, s</title></text>
-        <rect x="818" y="178" width="4.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="187" font-size="11" fill="currentColor">0.61 s<title>Prefix cache: 0.61 s median TTFT, s</title></text>
-      </g>
-      <g class="group">
-        <title>CHUNKED PREFILL (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --enable-chunked-prefill</title>
-        <rect x="0" y="194" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="209" fill="currentColor" font-size="11.5">CHUNKED PREFILL</text>
-        <text x="294" y="209" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
-        <rect x="308" y="200" width="50.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="209" font-size="11" fill="currentColor">1,813<title>ShareGPT: 1,813 output tok/s</title></text>
-        <rect x="410" y="200" width="53.1" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="209" font-size="11" fill="currentColor">928<title>Concurrency: 928 output tok/s</title></text>
-        <text x="512" y="209" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <rect x="614" y="200" width="25.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="672" y="209" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
-        <rect x="716" y="200" width="27.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="209" font-size="11" fill="currentColor">3.79 s<title>Long prefill: 3.79 s median TTFT, s</title></text>
-        <rect x="818" y="200" width="11.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="209" font-size="11" fill="currentColor">1.69 s<title>Prefix cache: 1.69 s median TTFT, s</title></text>
+        <rect x="716" y="178" width="27.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="187" font-size="11" fill="currentColor">3.79 s<title>Long prefill: 3.79 s median TTFT, s</title></text>
+        <rect x="818" y="178" width="11.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="187" font-size="11" fill="currentColor">1.69 s<title>Prefix cache: 1.69 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>MNBT16K (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --max-num-batched-tokens 16384</title>
-        <rect x="0" y="216" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="231" fill="currentColor" font-size="11.5">MNBT16K</text>
-        <text x="294" y="231" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
-        <rect x="308" y="222" width="50.8" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="231" font-size="11" fill="currentColor">1,811<title>ShareGPT: 1,811 output tok/s</title></text>
-        <rect x="410" y="222" width="52.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="231" font-size="11" fill="currentColor">909<title>Concurrency: 909 output tok/s</title></text>
-        <rect x="512" y="222" width="23.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="570" y="231" font-size="11" fill="currentColor">49<title>Single request: 49 tok/s per request</title></text>
-        <rect x="614" y="222" width="26.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="672" y="231" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
-        <rect x="716" y="222" width="46.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="231" font-size="11" fill="currentColor">6.31 s<title>Long prefill: 6.31 s median TTFT, s</title></text>
-        <rect x="818" y="222" width="9.8" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="231" font-size="11" fill="currentColor">1.40 s<title>Prefix cache: 1.40 s median TTFT, s</title></text>
+Differs from the template: --max-num-batched-tokens 16384</title>
+        <rect x="0" y="194" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="209" fill="currentColor" font-size="11.5">MNBT16K</text>
+        <text x="294" y="209" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="200" width="50.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="209" font-size="11" fill="currentColor">1,811<title>ShareGPT: 1,811 output tok/s</title></text>
+        <rect x="410" y="200" width="52.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="209" font-size="11" fill="currentColor">909<title>Concurrency: 909 output tok/s</title></text>
+        <rect x="512" y="200" width="23.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="209" font-size="11" fill="currentColor">49<title>Single request: 49 tok/s per request</title></text>
+        <rect x="614" y="200" width="26.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="209" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
+        <rect x="716" y="200" width="46.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="209" font-size="11" fill="currentColor">6.31 s<title>Long prefill: 6.31 s median TTFT, s</title></text>
+        <rect x="818" y="200" width="9.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="209" font-size="11" fill="currentColor">1.40 s<title>Prefix cache: 1.40 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>BATCH TOKENS 8192 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192</title>
-        <rect x="0" y="238" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="253" fill="currentColor" font-size="11.5">BATCH TOKENS 8192</text>
-        <text x="294" y="253" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
-        <rect x="308" y="244" width="50.8" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="253" font-size="11" fill="currentColor">1,810<title>ShareGPT: 1,810 output tok/s</title></text>
-        <rect x="410" y="244" width="53.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="253" font-size="11" fill="currentColor">933<title>Concurrency: 933 output tok/s</title></text>
-        <text x="512" y="253" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <rect x="614" y="244" width="25.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="672" y="253" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
-        <rect x="716" y="244" width="42.8" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="253" font-size="11" fill="currentColor">5.87 s<title>Long prefill: 5.87 s median TTFT, s</title></text>
-        <rect x="818" y="244" width="28.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="253" font-size="11" fill="currentColor">4.02 s<title>Prefix cache: 4.02 s median TTFT, s</title></text>
+Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192; no --enable-prompt-tokens-details</title>
+        <rect x="0" y="216" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="231" fill="currentColor" font-size="11.5">BATCH TOKENS 8192</text>
+        <text x="294" y="231" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
+        <rect x="308" y="222" width="50.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="231" font-size="11" fill="currentColor">1,810<title>ShareGPT: 1,810 output tok/s</title></text>
+        <rect x="410" y="222" width="53.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="231" font-size="11" fill="currentColor">933<title>Concurrency: 933 output tok/s</title></text>
+        <text x="512" y="231" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="222" width="25.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="231" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
+        <rect x="716" y="222" width="42.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="231" font-size="11" fill="currentColor">5.87 s<title>Long prefill: 5.87 s median TTFT, s</title></text>
+        <rect x="818" y="222" width="28.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="231" font-size="11" fill="currentColor">4.02 s<title>Prefix cache: 4.02 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>CONTEXT 131K (vLLM 0.27.1)
-Differs from the template: --max-model-len 131072</title>
+Differs from the template: --max-model-len 131072; no --enable-prompt-tokens-details</title>
+        <rect x="0" y="238" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="253" fill="currentColor" font-size="11.5">CONTEXT 131K</text>
+        <text x="294" y="253" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
+        <rect x="308" y="244" width="50.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="253" font-size="11" fill="currentColor">1,808<title>ShareGPT: 1,808 output tok/s</title></text>
+        <rect x="410" y="244" width="53.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="253" font-size="11" fill="currentColor">929<title>Concurrency: 929 output tok/s</title></text>
+        <text x="512" y="253" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="244" width="25.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="253" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
+        <rect x="716" y="244" width="27.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="253" font-size="11" fill="currentColor">3.79 s<title>Long prefill: 3.79 s median TTFT, s</title></text>
+        <rect x="818" y="244" width="10.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="253" font-size="11" fill="currentColor">1.41 s<title>Prefix cache: 1.41 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>CONTEXT 262K (vLLM 0.27.1)
+Differs from the template: no --enable-prompt-tokens-details</title>
         <rect x="0" y="260" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="275" fill="currentColor" font-size="11.5">CONTEXT 131K</text>
+        <text x="8" y="275" fill="currentColor" font-size="11.5">CONTEXT 262K</text>
         <text x="294" y="275" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="266" width="50.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="275" font-size="11" fill="currentColor">1,808<title>ShareGPT: 1,808 output tok/s</title></text>
         <rect x="410" y="266" width="53.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="275" font-size="11" fill="currentColor">929<title>Concurrency: 929 output tok/s</title></text>
+        <text x="468" y="275" font-size="11" fill="currentColor">930<title>Concurrency: 930 output tok/s</title></text>
         <text x="512" y="275" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="266" width="25.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="275" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
         <rect x="716" y="266" width="27.7" height="10" rx="2" fill="#9ca3af" />
         <text x="774" y="275" font-size="11" fill="currentColor">3.79 s<title>Long prefill: 3.79 s median TTFT, s</title></text>
         <rect x="818" y="266" width="10.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="275" font-size="11" fill="currentColor">1.41 s<title>Prefix cache: 1.41 s median TTFT, s</title></text>
+        <text x="876" y="275" font-size="11" fill="currentColor">1.43 s<title>Prefix cache: 1.43 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>MAX SEQS 256 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --max-num-seqs 256</title>
+Differs from the template: --max-model-len 65536; --max-num-seqs 256; no --enable-prompt-tokens-details</title>
         <rect x="0" y="282" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="297" fill="currentColor" font-size="11.5">MAX SEQS 256</text>
         <text x="294" y="297" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -669,7 +669,7 @@ Differs from the template: --max-model-len 65536; --max-num-seqs 256</title>
       </g>
       <g class="group">
         <title>TEMPLATE (vLLM 0.30.0)
-Differs from the template: --enable-prefix-caching; --enable-chunked-prefill; --enable-prompt-tokens-details</title>
+Differs from the template: --enable-prefix-caching; --enable-chunked-prefill</title>
         <rect x="0" y="304" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="319" fill="currentColor" font-size="11.5">TEMPLATE</text>
         <text x="294" y="319" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.30.0</text>
@@ -688,7 +688,7 @@ Differs from the template: --enable-prefix-caching; --enable-chunked-prefill; --
       </g>
       <g class="group">
         <title>BASELINE 65K (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536</title>
+Differs from the template: --max-model-len 65536; no --enable-prompt-tokens-details</title>
         <rect x="0" y="326" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="341" fill="currentColor" font-size="11.5">BASELINE 65K</text>
         <text x="294" y="341" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -706,7 +706,7 @@ Differs from the template: --max-model-len 65536</title>
       </g>
       <g class="group">
         <title>MM ENCODER DATA (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data</title>
+Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data; no --enable-prompt-tokens-details</title>
         <rect x="0" y="348" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="363" fill="currentColor" font-size="11.5">MM ENCODER DATA</text>
         <text x="294" y="363" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -724,7 +724,7 @@ Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data</tit
       </g>
       <g class="group">
         <title>MTP 1 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}</title>
+Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}; no --enable-prompt-tokens-details</title>
         <rect x="0" y="370" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="385" fill="currentColor" font-size="11.5">MTP 1</text>
         <text x="294" y="385" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -742,7 +742,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       </g>
       <g class="group">
         <title>MTP2 (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}</title>
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}</title>
         <rect x="0" y="392" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="407" fill="currentColor" font-size="11.5">MTP2</text>
         <text x="294" y="407" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -761,7 +761,7 @@ Differs from the template: --enable-prompt-tokens-details; --speculative-config 
       </g>
       <g class="group">
         <title>MTP2MNBT16K (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}; --max-num-batched-tokens 16384</title>
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}; --max-num-batched-tokens 16384</title>
         <rect x="0" y="414" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="429" fill="currentColor" font-size="11.5">MTP2MNBT16K</text>
         <text x="294" y="429" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -780,7 +780,7 @@ Differs from the template: --enable-prompt-tokens-details; --speculative-config 
       </g>
       <g class="group">
         <title>MTP2R (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}</title>
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}</title>
         <rect x="0" y="436" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="451" fill="currentColor" font-size="11.5">MTP2R</text>
         <text x="294" y="451" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -799,7 +799,7 @@ Differs from the template: --enable-prompt-tokens-details; --speculative-config 
       </g>
       <g class="group">
         <title>DATA PARALLEL 2 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --data-parallel-size 2</title>
+Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --data-parallel-size 2; no --enable-prompt-tokens-details</title>
         <rect x="0" y="458" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="473" fill="currentColor" font-size="11.5">DATA PARALLEL 2</text>
         <text x="294" y="473" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -817,7 +817,7 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --da
       </g>
       <g class="group">
         <title>DP2 (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --data-parallel-size 2; no --tensor-parallel-size</title>
+Differs from the template: --data-parallel-size 2; no --tensor-parallel-size</title>
         <rect x="0" y="480" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="495" fill="currentColor" font-size="11.5">DP2</text>
         <text x="294" y="495" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -836,7 +836,7 @@ Differs from the template: --enable-prompt-tokens-details; --data-parallel-size 
       </g>
       <g class="group">
         <title>MTP3 (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}</title>
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}</title>
         <rect x="0" y="502" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="517" fill="currentColor" font-size="11.5">MTP3</text>
         <text x="294" y="517" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -855,7 +855,7 @@ Differs from the template: --enable-prompt-tokens-details; --speculative-config 
       </g>
       <g class="group">
         <title>MTP 3 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}</title>
+Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}; no --enable-prompt-tokens-details</title>
         <rect x="0" y="524" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="539" fill="currentColor" font-size="11.5">MTP 3</text>
         <text x="294" y="539" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -873,7 +873,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       </g>
       <g class="group">
         <title>MTP 5 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:5}</title>
+Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:5}; no --enable-prompt-tokens-details</title>
         <rect x="0" y="546" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="561" fill="currentColor" font-size="11.5">MTP 5</text>
         <text x="294" y="561" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -907,27 +907,28 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       </g>
       <line x1="0" y1="54" x2="922" y2="54" class="stroke-gray-300 dark:stroke-gray-600" />
       <g class="group">
-        <title>CONTEXT 262K (vLLM 0.27.1)
+        <title>BASELINE 256K (vLLM 0.33.0)
 Deployment template qwen--qwen3-8-27b--256k-nvidia-h100
---enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 --max-model-len 262144 --tensor-parallel-size 1 --max-num-seqs 256</title>
+--enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 --max-model-len 262144 --tensor-parallel-size 1 --max-num-seqs 256 --enable-prompt-tokens-details</title>
         <rect x="0" y="62" width="922" height="22" rx="4" fill="#f59e0b" fill-opacity="0.14" />
-        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 CONTEXT 262K</text>
-        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
-        <rect x="308" y="68" width="52.2" height="10" rx="2" fill="#f59e0b" />
-        <text x="366" y="77" font-size="11" fill="currentColor">1,792<title>ShareGPT: 1,792 output tok/s</title></text>
-        <rect x="410" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
-        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">1,233<title>Concurrency: 1,233 output tok/s</title></text>
-        <text x="512" y="77" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 BASELINE 256K</text>
+        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="68" width="53.2" height="10" rx="2" fill="#f59e0b" />
+        <text x="366" y="77" font-size="11" fill="currentColor">1,828<title>ShareGPT: 1,828 output tok/s</title></text>
+        <rect x="410" y="68" width="52.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="468" y="77" font-size="11" fill="currentColor">1,187<title>Concurrency: 1,187 output tok/s</title></text>
+        <rect x="512" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="570" y="77" font-size="11" fill="currentColor" font-weight="700">49<title>Single request: 49 tok/s per request</title></text>
         <rect x="614" y="68" width="20.0" height="10" rx="2" fill="#f59e0b" />
         <text x="672" y="77" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
-        <rect x="716" y="68" width="39.5" height="10" rx="2" fill="#f59e0b" />
-        <text x="774" y="77" font-size="11" fill="currentColor">3.97 s<title>Long prefill: 3.97 s median TTFT, s</title></text>
-        <rect x="818" y="68" width="11.4" height="10" rx="2" fill="#f59e0b" />
-        <text x="876" y="77" font-size="11" fill="currentColor">2.05 s<title>Prefix cache: 2.05 s median TTFT, s</title></text>
+        <rect x="716" y="68" width="38.9" height="10" rx="2" fill="#f59e0b" />
+        <text x="774" y="77" font-size="11" fill="currentColor">3.91 s<title>Long prefill: 3.91 s median TTFT, s</title></text>
+        <rect x="818" y="68" width="5.5" height="10" rx="2" fill="#f59e0b" />
+        <text x="876" y="77" font-size="11" fill="currentColor">0.99 s<title>Prefix cache: 0.99 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>CONTEXT 131K (vLLM 0.27.1)
-Differs from the template: --max-model-len 131072</title>
+Differs from the template: --max-model-len 131072; no --enable-prompt-tokens-details</title>
         <rect x="0" y="84" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="99" fill="currentColor" font-size="11.5">CONTEXT 131K</text>
         <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -945,7 +946,7 @@ Differs from the template: --max-model-len 131072</title>
       </g>
       <g class="group">
         <title>BASELINE 65K (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536</title>
+Differs from the template: --max-model-len 65536; no --enable-prompt-tokens-details</title>
         <rect x="0" y="106" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="121" fill="currentColor" font-size="11.5">BASELINE 65K</text>
         <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -963,7 +964,7 @@ Differs from the template: --max-model-len 65536</title>
       </g>
       <g class="group">
         <title>CHUNKED PREFILL (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --enable-chunked-prefill</title>
+Differs from the template: --max-model-len 65536; --enable-chunked-prefill; no --enable-prompt-tokens-details</title>
         <rect x="0" y="128" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="143" fill="currentColor" font-size="11.5">CHUNKED PREFILL</text>
         <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -981,7 +982,7 @@ Differs from the template: --max-model-len 65536; --enable-chunked-prefill</titl
       </g>
       <g class="group">
         <title>MM ENCODER DATA (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data</title>
+Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data; no --enable-prompt-tokens-details</title>
         <rect x="0" y="150" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="165" fill="currentColor" font-size="11.5">MM ENCODER DATA</text>
         <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -998,99 +999,98 @@ Differs from the template: --max-model-len 65536; --mm-encoder-tp-mode data</tit
         <text x="876" y="165" font-size="11" fill="currentColor">2.05 s<title>Prefix cache: 2.05 s median TTFT, s</title></text>
       </g>
       <g class="group">
-        <title>BASELINE 256K (vLLM 0.33.0)
-Differs from the template: --enable-prompt-tokens-details</title>
+        <title>PREFIX + CHUNKED (vLLM 0.27.1)
+Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; no --enable-prompt-tokens-details</title>
         <rect x="0" y="172" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="187" fill="currentColor" font-size="11.5">BASELINE 256K</text>
-        <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
-        <rect x="308" y="178" width="53.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="187" font-size="11" fill="currentColor">1,828<title>ShareGPT: 1,828 output tok/s</title></text>
-        <rect x="410" y="178" width="52.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="187" font-size="11" fill="currentColor">1,187<title>Concurrency: 1,187 output tok/s</title></text>
-        <rect x="512" y="178" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="570" y="187" font-size="11" fill="currentColor" font-weight="700">49<title>Single request: 49 tok/s per request</title></text>
+        <text x="8" y="187" fill="currentColor" font-size="11.5">PREFIX + CHUNKED</text>
+        <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
+        <rect x="308" y="178" width="52.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="187" font-size="11" fill="currentColor">1,819<title>ShareGPT: 1,819 output tok/s</title></text>
+        <rect x="410" y="178" width="52.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="187" font-size="11" fill="currentColor">1,204<title>Concurrency: 1,204 output tok/s</title></text>
+        <text x="512" y="187" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="178" width="20.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="187" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
-        <rect x="716" y="178" width="38.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="187" font-size="11" fill="currentColor">3.91 s<title>Long prefill: 3.91 s median TTFT, s</title></text>
-        <rect x="818" y="178" width="5.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="187" font-size="11" fill="currentColor">0.99 s<title>Prefix cache: 0.99 s median TTFT, s</title></text>
-      </g>
-      <g class="group">
-        <title>PREFIX + CHUNKED (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill</title>
-        <rect x="0" y="194" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="209" fill="currentColor" font-size="11.5">PREFIX + CHUNKED</text>
-        <text x="294" y="209" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
-        <rect x="308" y="200" width="52.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="209" font-size="11" fill="currentColor">1,819<title>ShareGPT: 1,819 output tok/s</title></text>
-        <rect x="410" y="200" width="52.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="209" font-size="11" fill="currentColor">1,204<title>Concurrency: 1,204 output tok/s</title></text>
-        <text x="512" y="209" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <rect x="614" y="200" width="20.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="672" y="209" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
-        <rect x="716" y="200" width="40.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="209" font-size="11" fill="currentColor">4.03 s<title>Long prefill: 4.03 s median TTFT, s</title></text>
-        <rect x="818" y="200" width="4.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="209" font-size="11" fill="currentColor">0.88 s<title>Prefix cache: 0.88 s median TTFT, s</title></text>
+        <rect x="716" y="178" width="40.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="187" font-size="11" fill="currentColor">4.03 s<title>Long prefill: 4.03 s median TTFT, s</title></text>
+        <rect x="818" y="178" width="4.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="187" font-size="11" fill="currentColor">0.88 s<title>Prefix cache: 0.88 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>FP8 KV CACHE (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --kv-cache-dtype fp8</title>
-        <rect x="0" y="216" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="231" fill="currentColor" font-size="11.5">FP8 KV CACHE</text>
-        <text x="294" y="231" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
-        <rect x="308" y="222" width="52.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="231" font-size="11" fill="currentColor">1,817<title>ShareGPT: 1,817 output tok/s</title></text>
-        <rect x="410" y="222" width="53.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="231" font-size="11" fill="currentColor">1,217<title>Concurrency: 1,217 output tok/s</title></text>
-        <text x="512" y="231" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <rect x="614" y="222" width="19.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="672" y="231" font-size="11" fill="currentColor">46<title>Long decode: 46 tok/s per request</title></text>
-        <rect x="716" y="222" width="40.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="231" font-size="11" fill="currentColor">4.09 s<title>Long prefill: 4.09 s median TTFT, s</title></text>
-        <rect x="818" y="222" width="11.5" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="231" font-size="11" fill="currentColor">2.07 s<title>Prefix cache: 2.07 s median TTFT, s</title></text>
+Differs from the template: --max-model-len 65536; --kv-cache-dtype fp8; no --enable-prompt-tokens-details</title>
+        <rect x="0" y="194" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="209" fill="currentColor" font-size="11.5">FP8 KV CACHE</text>
+        <text x="294" y="209" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
+        <rect x="308" y="200" width="52.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="209" font-size="11" fill="currentColor">1,817<title>ShareGPT: 1,817 output tok/s</title></text>
+        <rect x="410" y="200" width="53.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="209" font-size="11" fill="currentColor">1,217<title>Concurrency: 1,217 output tok/s</title></text>
+        <text x="512" y="209" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="200" width="19.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="209" font-size="11" fill="currentColor">46<title>Long decode: 46 tok/s per request</title></text>
+        <rect x="716" y="200" width="40.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="209" font-size="11" fill="currentColor">4.09 s<title>Long prefill: 4.09 s median TTFT, s</title></text>
+        <rect x="818" y="200" width="11.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="209" font-size="11" fill="currentColor">2.07 s<title>Prefix cache: 2.07 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>BATCH TOKENS 8192 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192</title>
-        <rect x="0" y="238" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="253" fill="currentColor" font-size="11.5">BATCH TOKENS 8192</text>
-        <text x="294" y="253" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
-        <rect x="308" y="244" width="52.3" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="253" font-size="11" fill="currentColor">1,796<title>ShareGPT: 1,796 output tok/s</title></text>
-        <rect x="410" y="244" width="53.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="253" font-size="11" fill="currentColor">1,223<title>Concurrency: 1,223 output tok/s</title></text>
-        <text x="512" y="253" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
-        <rect x="614" y="244" width="20.0" height="10" rx="2" fill="#9ca3af" />
-        <text x="672" y="253" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
-        <rect x="716" y="244" width="39.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="253" font-size="11" fill="currentColor">3.97 s<title>Long prefill: 3.97 s median TTFT, s</title></text>
-        <rect x="818" y="244" width="11.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="253" font-size="11" fill="currentColor">2.05 s<title>Prefix cache: 2.05 s median TTFT, s</title></text>
+Differs from the template: --max-model-len 65536; --max-num-batched-tokens 8192; no --enable-prompt-tokens-details</title>
+        <rect x="0" y="216" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="231" fill="currentColor" font-size="11.5">BATCH TOKENS 8192</text>
+        <text x="294" y="231" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
+        <rect x="308" y="222" width="52.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="231" font-size="11" fill="currentColor">1,796<title>ShareGPT: 1,796 output tok/s</title></text>
+        <rect x="410" y="222" width="53.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="231" font-size="11" fill="currentColor">1,223<title>Concurrency: 1,223 output tok/s</title></text>
+        <text x="512" y="231" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="222" width="20.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="231" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
+        <rect x="716" y="222" width="39.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="231" font-size="11" fill="currentColor">3.97 s<title>Long prefill: 3.97 s median TTFT, s</title></text>
+        <rect x="818" y="222" width="11.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="231" font-size="11" fill="currentColor">2.05 s<title>Prefix cache: 2.05 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>PREFIX CACHE (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --enable-prefix-caching</title>
+Differs from the template: --max-model-len 65536; --enable-prefix-caching; no --enable-prompt-tokens-details</title>
+        <rect x="0" y="238" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="253" fill="currentColor" font-size="11.5">PREFIX CACHE</text>
+        <text x="294" y="253" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
+        <rect x="308" y="244" width="52.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="253" font-size="11" fill="currentColor">1,793<title>ShareGPT: 1,793 output tok/s</title></text>
+        <rect x="410" y="244" width="52.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="253" font-size="11" fill="currentColor">1,201<title>Concurrency: 1,201 output tok/s</title></text>
+        <text x="512" y="253" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="244" width="20.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="253" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
+        <rect x="716" y="244" width="39.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="253" font-size="11" fill="currentColor">3.96 s<title>Long prefill: 3.96 s median TTFT, s</title></text>
+        <rect x="818" y="244" width="4.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="253" font-size="11" fill="currentColor" font-weight="700">0.88 s<title>Prefix cache: 0.88 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>CONTEXT 262K (vLLM 0.27.1)
+Differs from the template: no --enable-prompt-tokens-details</title>
         <rect x="0" y="260" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="275" fill="currentColor" font-size="11.5">PREFIX CACHE</text>
+        <text x="8" y="275" fill="currentColor" font-size="11.5">CONTEXT 262K</text>
         <text x="294" y="275" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="266" width="52.2" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="275" font-size="11" fill="currentColor">1,793<title>ShareGPT: 1,793 output tok/s</title></text>
-        <rect x="410" y="266" width="52.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="275" font-size="11" fill="currentColor">1,201<title>Concurrency: 1,201 output tok/s</title></text>
+        <text x="366" y="275" font-size="11" fill="currentColor">1,792<title>ShareGPT: 1,792 output tok/s</title></text>
+        <rect x="410" y="266" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="275" font-size="11" fill="currentColor" font-weight="700">1,233<title>Concurrency: 1,233 output tok/s</title></text>
         <text x="512" y="275" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="266" width="20.0" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="275" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
-        <rect x="716" y="266" width="39.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="275" font-size="11" fill="currentColor">3.96 s<title>Long prefill: 3.96 s median TTFT, s</title></text>
-        <rect x="818" y="266" width="4.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="275" font-size="11" fill="currentColor" font-weight="700">0.88 s<title>Prefix cache: 0.88 s median TTFT, s</title></text>
+        <rect x="716" y="266" width="39.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="275" font-size="11" fill="currentColor">3.97 s<title>Long prefill: 3.97 s median TTFT, s</title></text>
+        <rect x="818" y="266" width="11.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="275" font-size="11" fill="currentColor">2.05 s<title>Prefix cache: 2.05 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>PREFIX + CHUNKED + BATCH 16384 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; --max-num-batched-tokens 16384</title>
+Differs from the template: --max-model-len 65536; --enable-prefix-caching; --enable-chunked-prefill; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details</title>
         <rect x="0" y="282" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="297" fill="currentColor" font-size="11.5">PREFIX + CHUNKED + BATCH 16384</text>
         <text x="294" y="297" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -1108,7 +1108,7 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
       </g>
       <g class="group">
         <title>BATCH TOKENS 16384 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384</title>
+Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384; no --enable-prompt-tokens-details</title>
         <rect x="0" y="304" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="319" fill="currentColor" font-size="11.5">BATCH TOKENS 16384</text>
         <text x="294" y="319" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -1126,7 +1126,7 @@ Differs from the template: --max-model-len 65536; --max-num-batched-tokens 16384
       </g>
       <g class="group">
         <title>MTP 1 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}</title>
+Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}; no --enable-prompt-tokens-details</title>
         <rect x="0" y="326" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="341" fill="currentColor" font-size="11.5">MTP 1</text>
         <text x="294" y="341" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -1144,7 +1144,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       </g>
       <g class="group">
         <title>MTP 3 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}</title>
+Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3}; no --enable-prompt-tokens-details</title>
         <rect x="0" y="348" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="363" fill="currentColor" font-size="11.5">MTP 3</text>
         <text x="294" y="363" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -1162,7 +1162,7 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       </g>
       <g class="group">
         <title>MTP 5 (vLLM 0.27.1)
-Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:5}</title>
+Differs from the template: --max-model-len 65536; --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:5}; no --enable-prompt-tokens-details</title>
         <rect x="0" y="370" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="385" fill="currentColor" font-size="11.5">MTP 5</text>
         <text x="294" y="385" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
@@ -1541,24 +1541,24 @@ Differs from the template: --max-model-len 65536; --speculative-config {&quot;me
       </g>
       <line x1="0" y1="54" x2="922" y2="54" class="stroke-gray-300 dark:stroke-gray-600" />
       <g class="group">
-        <title>MTP2 REPEAT (vLLM 0.33.0)
+        <title>MTP1 (vLLM 0.33.0)
 Deployment template qwen--qwen3-8-27b--256k-nvidia-h200
---max-model-len 262144 --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2} --enable-prompt-tokens-details</title>
+--max-model-len 262144 --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 --enable-prompt-tokens-details --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}</title>
         <rect x="0" y="62" width="922" height="22" rx="4" fill="#f59e0b" fill-opacity="0.14" />
-        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 MTP2 REPEAT</text>
+        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 MTP1</text>
         <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
-        <rect x="308" y="68" width="50.4" height="10" rx="2" fill="#f59e0b" />
-        <text x="366" y="77" font-size="11" fill="currentColor">2,639<title>ShareGPT: 2,639 output tok/s</title></text>
-        <rect x="410" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
-        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">1,584<title>Concurrency: 1,584 output tok/s</title></text>
-        <rect x="512" y="68" width="52.7" height="10" rx="2" fill="#f59e0b" />
-        <text x="570" y="77" font-size="11" fill="currentColor">137<title>Single request: 137 tok/s per request</title></text>
-        <rect x="614" y="68" width="51.6" height="10" rx="2" fill="#f59e0b" />
-        <text x="672" y="77" font-size="11" fill="currentColor">141<title>Long decode: 141 tok/s per request</title></text>
-        <rect x="716" y="68" width="16.8" height="10" rx="2" fill="#f59e0b" />
-        <text x="774" y="77" font-size="11" fill="currentColor" font-weight="700">1.56 s<title>Long prefill: 1.56 s median TTFT, s</title></text>
-        <rect x="818" y="68" width="8.6" height="10" rx="2" fill="#f59e0b" />
-        <text x="876" y="77" font-size="11" fill="currentColor" font-weight="700">0.36 s<title>Prefix cache: 0.36 s median TTFT, s</title></text>
+        <rect x="308" y="68" width="53.8" height="10" rx="2" fill="#f59e0b" />
+        <text x="366" y="77" font-size="11" fill="currentColor">2,818<title>ShareGPT: 2,818 output tok/s</title></text>
+        <rect x="410" y="68" width="53.6" height="10" rx="2" fill="#f59e0b" />
+        <text x="468" y="77" font-size="11" fill="currentColor">1,572<title>Concurrency: 1,572 output tok/s</title></text>
+        <rect x="512" y="68" width="40.4" height="10" rx="2" fill="#f59e0b" />
+        <text x="570" y="77" font-size="11" fill="currentColor">105<title>Single request: 105 tok/s per request</title></text>
+        <rect x="614" y="68" width="39.7" height="10" rx="2" fill="#f59e0b" />
+        <text x="672" y="77" font-size="11" fill="currentColor">109<title>Long decode: 109 tok/s per request</title></text>
+        <rect x="716" y="68" width="26.9" height="10" rx="2" fill="#f59e0b" />
+        <text x="774" y="77" font-size="11" fill="currentColor">2.50 s<title>Long prefill: 2.50 s median TTFT, s</title></text>
+        <rect x="818" y="68" width="10.4" height="10" rx="2" fill="#f59e0b" />
+        <text x="876" y="77" font-size="11" fill="currentColor">0.43 s<title>Prefix cache: 0.43 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>MNBT16K (vLLM 0.33.0)
@@ -1599,27 +1599,27 @@ Differs from the template: no --speculative-config</title>
         <text x="876" y="121" font-size="11" fill="currentColor">1.35 s<title>Prefix cache: 1.35 s median TTFT, s</title></text>
       </g>
       <g class="group">
-        <title>MTP1 (vLLM 0.33.0)
-Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:1}</title>
+        <title>MTP2 REPEAT (vLLM 0.33.0)
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}</title>
         <rect x="0" y="128" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
-        <text x="8" y="143" fill="currentColor" font-size="11.5">MTP1</text>
+        <text x="8" y="143" fill="currentColor" font-size="11.5">MTP2 REPEAT</text>
         <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
-        <rect x="308" y="134" width="53.8" height="10" rx="2" fill="#9ca3af" />
-        <text x="366" y="143" font-size="11" fill="currentColor">2,818<title>ShareGPT: 2,818 output tok/s</title></text>
-        <rect x="410" y="134" width="53.6" height="10" rx="2" fill="#9ca3af" />
-        <text x="468" y="143" font-size="11" fill="currentColor">1,572<title>Concurrency: 1,572 output tok/s</title></text>
-        <rect x="512" y="134" width="40.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="570" y="143" font-size="11" fill="currentColor">105<title>Single request: 105 tok/s per request</title></text>
-        <rect x="614" y="134" width="39.7" height="10" rx="2" fill="#9ca3af" />
-        <text x="672" y="143" font-size="11" fill="currentColor">109<title>Long decode: 109 tok/s per request</title></text>
-        <rect x="716" y="134" width="26.9" height="10" rx="2" fill="#9ca3af" />
-        <text x="774" y="143" font-size="11" fill="currentColor">2.50 s<title>Long prefill: 2.50 s median TTFT, s</title></text>
-        <rect x="818" y="134" width="10.4" height="10" rx="2" fill="#9ca3af" />
-        <text x="876" y="143" font-size="11" fill="currentColor">0.43 s<title>Prefix cache: 0.43 s median TTFT, s</title></text>
+        <rect x="308" y="134" width="50.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="143" font-size="11" fill="currentColor">2,639<title>ShareGPT: 2,639 output tok/s</title></text>
+        <rect x="410" y="134" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="143" font-size="11" fill="currentColor" font-weight="700">1,584<title>Concurrency: 1,584 output tok/s</title></text>
+        <rect x="512" y="134" width="52.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="143" font-size="11" fill="currentColor">137<title>Single request: 137 tok/s per request</title></text>
+        <rect x="614" y="134" width="51.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="143" font-size="11" fill="currentColor">141<title>Long decode: 141 tok/s per request</title></text>
+        <rect x="716" y="134" width="16.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="143" font-size="11" fill="currentColor" font-weight="700">1.56 s<title>Long prefill: 1.56 s median TTFT, s</title></text>
+        <rect x="818" y="134" width="8.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="143" font-size="11" fill="currentColor" font-weight="700">0.36 s<title>Prefix cache: 0.36 s median TTFT, s</title></text>
       </g>
       <g class="group">
         <title>MTP2 (vLLM 0.33.0)
-Differs from the template: same flags, different vLLM image</title>
+Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:2}</title>
         <rect x="0" y="150" width="922" height="22" rx="4" class="fill-transparent group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
         <text x="8" y="165" fill="currentColor" font-size="11.5">MTP2</text>
         <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
@@ -1667,8 +1667,8 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;mtp&qu
 | 1 x NVIDIA A100 80 GB | `Standard_NC24ads_A100_v4` | Lowest accelerator count and lowest measured throughput. Useful when A100 capacity or a lower expected hourly cost matters more than latency. | `qwen--qwen3-8-27b--256k-nvidia-a100` |
 | 2 x NVIDIA A100 80 GB | `Standard_NC48ads_A100_v4` | Roughly doubles measured ShareGPT throughput over one A100, with twice the accelerator allocation. | `qwen--qwen3-8-27b--256k-nvidia-2xa100` |
 | 1 x NVIDIA H100 80 GB | `Standard_NC40ads_H100_v5` | Balanced single-GPU default. Stronger concurrency and prefill performance than one A100 without a second accelerator. | `qwen--qwen3-8-27b--256k-nvidia-h100` |
-| 2 x NVIDIA H100 80 GB | `Standard_NC80adis_H100_v5` | Highest measured ShareGPT and 64-request throughput, with a higher expected hourly cost than the single-GPU templates. | `qwen--qwen3-8-27b--256k-nvidia-2xh100` |
-| 1 x NVIDIA H200 141 GB | `Standard_ND96isr_H200_v5` | More memory headroom and two-token speculative MTP, with the fastest measured long decode and long prefill. H200 capacity can carry a premium depending on region. | `qwen--qwen3-8-27b--256k-nvidia-h200` |
+| 2 x NVIDIA H100 80 GB | `Standard_NC80adis_H100_v5` | Highest measured ShareGPT and concurrency throughput and the fastest long prefill, with a higher expected hourly cost than the single-GPU templates. | `qwen--qwen3-8-27b--256k-nvidia-2xh100` |
+| 1 x NVIDIA H200 141 GB | `Standard_ND96isr_H200_v5` | More memory headroom and one-token speculative MTP, with the fastest measured long decode. H200 capacity can carry a premium depending on region. | `qwen--qwen3-8-27b--256k-nvidia-h200` |
 
 <div class="not-prose my-3 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Pricing and capacity vary by Azure region.</div>
 
