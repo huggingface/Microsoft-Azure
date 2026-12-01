@@ -13,20 +13,13 @@ Microsoft Foundry provides deployment templates for A100, H100, and H200 acceler
 
 All templates use the Qwen tool and reasoning parsers and the full 262,144-token context. Each tab below shows every passing serving run we measured on that instance, so you can see how the template recipe compares with the other configurations we tried.
 
-<div class="not-prose group/runs">
-  <div class="my-1.5 flex flex-wrap items-center gap-2">
-    <label class="flex items-center gap-1.5 border rounded-lg px-1.5 py-1 leading-none select-none text-smd cursor-pointer text-gray-500 opacity-90 hover:text-gray-700 dark:hover:text-gray-200 hover:shadow-sm has-checked:border-gray-800 has-checked:bg-black dark:has-checked:bg-gray-700 has-checked:text-white has-checked:opacity-100 has-focus-visible:ring-2 has-focus-visible:ring-blue-500"><input type="radio" name="qwen3-8-27b-runs" id="qwen3-8-27b-run-0" class="sr-only" checked /><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt="" aria-hidden="true" class="h-4 w-4 shrink-0 rounded object-contain" />1 x NVIDIA A100</label>
-    <label class="flex items-center gap-1.5 border rounded-lg px-1.5 py-1 leading-none select-none text-smd cursor-pointer text-gray-500 opacity-90 hover:text-gray-700 dark:hover:text-gray-200 hover:shadow-sm has-checked:border-gray-800 has-checked:bg-black dark:has-checked:bg-gray-700 has-checked:text-white has-checked:opacity-100 has-focus-visible:ring-2 has-focus-visible:ring-blue-500"><input type="radio" name="qwen3-8-27b-runs" id="qwen3-8-27b-run-1" class="sr-only" /><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt="" aria-hidden="true" class="h-4 w-4 shrink-0 rounded object-contain" />2 x NVIDIA A100</label>
-    <label class="flex items-center gap-1.5 border rounded-lg px-1.5 py-1 leading-none select-none text-smd cursor-pointer text-gray-500 opacity-90 hover:text-gray-700 dark:hover:text-gray-200 hover:shadow-sm has-checked:border-gray-800 has-checked:bg-black dark:has-checked:bg-gray-700 has-checked:text-white has-checked:opacity-100 has-focus-visible:ring-2 has-focus-visible:ring-blue-500"><input type="radio" name="qwen3-8-27b-runs" id="qwen3-8-27b-run-2" class="sr-only" /><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt="" aria-hidden="true" class="h-4 w-4 shrink-0 rounded object-contain" />1 x NVIDIA H100</label>
-    <label class="flex items-center gap-1.5 border rounded-lg px-1.5 py-1 leading-none select-none text-smd cursor-pointer text-gray-500 opacity-90 hover:text-gray-700 dark:hover:text-gray-200 hover:shadow-sm has-checked:border-gray-800 has-checked:bg-black dark:has-checked:bg-gray-700 has-checked:text-white has-checked:opacity-100 has-focus-visible:ring-2 has-focus-visible:ring-blue-500"><input type="radio" name="qwen3-8-27b-runs" id="qwen3-8-27b-run-3" class="sr-only" /><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt="" aria-hidden="true" class="h-4 w-4 shrink-0 rounded object-contain" />2 x NVIDIA H100</label>
-    <label class="flex items-center gap-1.5 border rounded-lg px-1.5 py-1 leading-none select-none text-smd cursor-pointer text-gray-500 opacity-90 hover:text-gray-700 dark:hover:text-gray-200 hover:shadow-sm has-checked:border-gray-800 has-checked:bg-black dark:has-checked:bg-gray-700 has-checked:text-white has-checked:opacity-100 has-focus-visible:ring-2 has-focus-visible:ring-blue-500"><input type="radio" name="qwen3-8-27b-runs" id="qwen3-8-27b-run-4" class="sr-only" /><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt="" aria-hidden="true" class="h-4 w-4 shrink-0 rounded object-contain" />1 x NVIDIA H200</label>
-  </div>
-  <div class="hidden group-has-[#qwen3-8-27b-run-0:checked]/runs:block">
+<hfoptions id="benchmark-runs">
+<hfoption id="1 x NVIDIA A100">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 578" role="img" aria-labelledby="qwen3-8-27b-0-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
       <title id="qwen3-8-27b-0-title">1 x NVIDIA A100: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
-        <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">23 passing runs</text>
+        <image href="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" x="8" y="11" width="24" height="24" preserveAspectRatio="xMidYMid meet"><title>NVIDIA</title></image><text x="40" y="24">1 x NVIDIA A100</text><text x="40" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">23 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
@@ -43,7 +36,6 @@ Deployment template qwen--qwen3-8-27b--256k-nvidia-a100
         <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 GMU95</text>
         <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
-        <rect x="362" y="65" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best ShareGPT on this instance</title></rect>
         <text x="366" y="77" font-size="11" fill="currentColor" font-weight="700">901<title>ShareGPT: 901 output tok/s</title></text>
         <rect x="410" y="68" width="53.7" height="10" rx="2" fill="#f59e0b" />
         <text x="468" y="77" font-size="11" fill="currentColor">521<title>Concurrency: 521 output tok/s</title></text>
@@ -101,7 +93,6 @@ Differs from the template: --tensor-parallel-size 1; --max-num-seqs 256; no --en
         <rect x="308" y="134" width="53.7" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="143" font-size="11" fill="currentColor">896<title>ShareGPT: 896 output tok/s</title></text>
         <rect x="410" y="134" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="464" y="131" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Concurrency on this instance</title></rect>
         <text x="468" y="143" font-size="11" fill="currentColor" font-weight="700">524<title>Concurrency: 524 output tok/s</title></text>
         <text x="512" y="143" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="134" width="25.1" height="10" rx="2" fill="#9ca3af" />
@@ -383,7 +374,6 @@ Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;m
         <rect x="716" y="464" width="19.7" height="10" rx="2" fill="#9ca3af" />
         <text x="774" y="473" font-size="11" fill="currentColor">5.17 s<title>Long prefill: 5.17 s median TTFT, s</title></text>
         <rect x="818" y="464" width="2.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="872" y="461" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Prefix cache on this instance</title></rect>
         <text x="876" y="473" font-size="11" fill="currentColor" font-weight="700">0.52 s<title>Prefix cache: 0.52 s median TTFT, s</title></text>
       </g>
       <g class="group">
@@ -400,7 +390,6 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
         <rect x="614" y="486" width="37.9" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="495" font-size="11" fill="currentColor">42<title>Long decode: 42 tok/s per request</title></text>
         <rect x="716" y="486" width="19.3" height="10" rx="2" fill="#9ca3af" />
-        <rect x="770" y="483" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Long prefill on this instance</title></rect>
         <text x="774" y="495" font-size="11" fill="currentColor" font-weight="700">5.05 s<title>Long prefill: 5.05 s median TTFT, s</title></text>
         <rect x="818" y="486" width="15.6" height="10" rx="2" fill="#9ca3af" />
         <text x="876" y="495" font-size="11" fill="currentColor">7.79 s<title>Prefix cache: 7.79 s median TTFT, s</title></text>
@@ -416,7 +405,6 @@ Differs from the template: --gpu-memory-utilization 0.96; --speculative-config &
         <rect x="410" y="508" width="50.5" height="10" rx="2" fill="#9ca3af" />
         <text x="468" y="517" font-size="11" fill="currentColor">490<title>Concurrency: 490 output tok/s</title></text>
         <rect x="512" y="508" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="566" y="505" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Single request on this instance</title></rect>
         <text x="570" y="517" font-size="11" fill="currentColor" font-weight="700">59<title>Single request: 59 tok/s per request</title></text>
         <rect x="614" y="508" width="52.1" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="517" font-size="11" fill="currentColor">58<title>Long decode: 58 tok/s per request</title></text>
@@ -437,7 +425,6 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
         <text x="468" y="539" font-size="11" fill="currentColor">440<title>Concurrency: 440 output tok/s</title></text>
         <text x="512" y="539" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="530" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="668" y="527" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Long decode on this instance</title></rect>
         <text x="672" y="539" font-size="11" fill="currentColor" font-weight="700">60<title>Long decode: 60 tok/s per request</title></text>
         <rect x="716" y="530" width="20.0" height="10" rx="2" fill="#9ca3af" />
         <text x="774" y="539" font-size="11" fill="currentColor">5.25 s<title>Long prefill: 5.25 s median TTFT, s</title></text>
@@ -464,13 +451,13 @@ Differs from the template: --max-model-len 65536; --tensor-parallel-size 1; --ma
       </g>
     </svg>
   </figure>
-  </div>
-  <div class="hidden group-has-[#qwen3-8-27b-run-1:checked]/runs:block">
+</hfoption>
+<hfoption id="2 x NVIDIA A100">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 578" role="img" aria-labelledby="qwen3-8-27b-1-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
       <title id="qwen3-8-27b-1-title">2 x NVIDIA A100: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
-        <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">23 passing runs</text>
+        <image href="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" x="8" y="11" width="24" height="24" preserveAspectRatio="xMidYMid meet"><title>NVIDIA</title></image><text x="40" y="24">2 x NVIDIA A100</text><text x="40" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">23 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
@@ -506,7 +493,6 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
         <text x="8" y="99" fill="currentColor" font-size="11.5">PREFIX + CHUNKED + BATCH 16384</text>
         <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="362" y="87" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best ShareGPT on this instance</title></rect>
         <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">1,924<title>ShareGPT: 1,924 output tok/s</title></text>
         <rect x="410" y="90" width="51.2" height="10" rx="2" fill="#9ca3af" />
         <text x="468" y="99" font-size="11" fill="currentColor">895<title>Concurrency: 895 output tok/s</title></text>
@@ -745,7 +731,6 @@ Differs from the template: --max-model-len 65536; --speculative-config &#123;&qu
         <rect x="308" y="376" width="49.2" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="385" font-size="11" fill="currentColor">1,753<title>ShareGPT: 1,753 output tok/s</title></text>
         <rect x="410" y="376" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="464" y="373" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Concurrency on this instance</title></rect>
         <text x="468" y="385" font-size="11" fill="currentColor" font-weight="700">944<title>Concurrency: 944 output tok/s</title></text>
         <text x="512" y="385" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="376" width="36.0" height="10" rx="2" fill="#9ca3af" />
@@ -772,7 +757,6 @@ Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;m
         <rect x="716" y="398" width="22.3" height="10" rx="2" fill="#9ca3af" />
         <text x="774" y="407" font-size="11" fill="currentColor">3.05 s<title>Long prefill: 3.05 s median TTFT, s</title></text>
         <rect x="818" y="398" width="2.3" height="10" rx="2" fill="#9ca3af" />
-        <rect x="872" y="395" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Prefix cache on this instance</title></rect>
         <text x="876" y="407" font-size="11" fill="currentColor" font-weight="700">0.33 s<title>Prefix cache: 0.33 s median TTFT, s</title></text>
       </g>
       <g class="group">
@@ -790,7 +774,6 @@ Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;m
         <rect x="614" y="420" width="51.7" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="429" font-size="11" fill="currentColor">94<title>Long decode: 94 tok/s per request</title></text>
         <rect x="716" y="420" width="17.3" height="10" rx="2" fill="#9ca3af" />
-        <rect x="770" y="417" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Long prefill on this instance</title></rect>
         <text x="774" y="429" font-size="11" fill="currentColor" font-weight="700">2.36 s<title>Long prefill: 2.36 s median TTFT, s</title></text>
         <rect x="818" y="420" width="2.3" height="10" rx="2" fill="#9ca3af" />
         <text x="876" y="429" font-size="11" fill="currentColor">0.33 s<title>Prefix cache: 0.33 s median TTFT, s</title></text>
@@ -862,10 +845,8 @@ Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;m
         <rect x="410" y="508" width="51.7" height="10" rx="2" fill="#9ca3af" />
         <text x="468" y="517" font-size="11" fill="currentColor">903<title>Concurrency: 903 output tok/s</title></text>
         <rect x="512" y="508" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="566" y="505" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Single request on this instance</title></rect>
         <text x="570" y="517" font-size="11" fill="currentColor" font-weight="700">114<title>Single request: 114 tok/s per request</title></text>
         <rect x="614" y="508" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="668" y="505" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Long decode on this instance</title></rect>
         <text x="672" y="517" font-size="11" fill="currentColor" font-weight="700">98<title>Long decode: 98 tok/s per request</title></text>
         <rect x="716" y="508" width="21.6" height="10" rx="2" fill="#9ca3af" />
         <text x="774" y="517" font-size="11" fill="currentColor">2.95 s<title>Long prefill: 2.95 s median TTFT, s</title></text>
@@ -910,13 +891,13 @@ Differs from the template: --max-model-len 65536; --speculative-config &#123;&qu
       </g>
     </svg>
   </figure>
-  </div>
-  <div class="hidden group-has-[#qwen3-8-27b-run-2:checked]/runs:block">
+</hfoption>
+<hfoption id="1 x NVIDIA H100">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 402" role="img" aria-labelledby="qwen3-8-27b-2-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
       <title id="qwen3-8-27b-2-title">1 x NVIDIA H100: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
-        <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">15 passing runs</text>
+        <image href="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" x="8" y="11" width="24" height="24" preserveAspectRatio="xMidYMid meet"><title>NVIDIA</title></image><text x="40" y="24">1 x NVIDIA H100</text><text x="40" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">15 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
@@ -937,7 +918,6 @@ Deployment template qwen--qwen3-8-27b--256k-nvidia-h100
         <rect x="410" y="68" width="52.0" height="10" rx="2" fill="#f59e0b" />
         <text x="468" y="77" font-size="11" fill="currentColor">1,187<title>Concurrency: 1,187 output tok/s</title></text>
         <rect x="512" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
-        <rect x="566" y="65" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Single request on this instance</title></rect>
         <text x="570" y="77" font-size="11" fill="currentColor" font-weight="700">49<title>Single request: 49 tok/s per request</title></text>
         <rect x="614" y="68" width="20.0" height="10" rx="2" fill="#f59e0b" />
         <text x="672" y="77" font-size="11" fill="currentColor">47<title>Long decode: 47 tok/s per request</title></text>
@@ -953,7 +933,6 @@ Differs from the template: --max-model-len 131072; no --enable-prompt-tokens-det
         <text x="8" y="99" fill="currentColor" font-size="11.5">CONTEXT 131K</text>
         <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="362" y="87" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best ShareGPT on this instance</title></rect>
         <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">1,855<title>ShareGPT: 1,855 output tok/s</title></text>
         <rect x="410" y="90" width="53.5" height="10" rx="2" fill="#9ca3af" />
         <text x="468" y="99" font-size="11" fill="currentColor">1,223<title>Concurrency: 1,223 output tok/s</title></text>
@@ -1089,7 +1068,6 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; no --
         <rect x="716" y="244" width="39.4" height="10" rx="2" fill="#9ca3af" />
         <text x="774" y="253" font-size="11" fill="currentColor">3.96 s<title>Long prefill: 3.96 s median TTFT, s</title></text>
         <rect x="818" y="244" width="4.9" height="10" rx="2" fill="#9ca3af" />
-        <rect x="872" y="241" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Prefix cache on this instance</title></rect>
         <text x="876" y="253" font-size="11" fill="currentColor" font-weight="700">0.88 s<title>Prefix cache: 0.88 s median TTFT, s</title></text>
       </g>
       <g class="group">
@@ -1101,7 +1079,6 @@ Differs from the template: no --enable-prompt-tokens-details</title>
         <rect x="308" y="266" width="52.2" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="275" font-size="11" fill="currentColor">1,792<title>ShareGPT: 1,792 output tok/s</title></text>
         <rect x="410" y="266" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="464" y="263" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Concurrency on this instance</title></rect>
         <text x="468" y="275" font-size="11" fill="currentColor" font-weight="700">1,233<title>Concurrency: 1,233 output tok/s</title></text>
         <text x="512" y="275" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="266" width="20.0" height="10" rx="2" fill="#9ca3af" />
@@ -1195,23 +1172,21 @@ Differs from the template: --max-model-len 65536; --speculative-config &#123;&qu
         <text x="468" y="385" font-size="11" fill="currentColor">919<title>Concurrency: 919 output tok/s</title></text>
         <text x="512" y="385" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="376" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="668" y="373" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Long decode on this instance</title></rect>
         <text x="672" y="385" font-size="11" fill="currentColor" font-weight="700">127<title>Long decode: 127 tok/s per request</title></text>
         <rect x="716" y="376" width="19.9" height="10" rx="2" fill="#9ca3af" />
-        <rect x="770" y="373" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Long prefill on this instance</title></rect>
         <text x="774" y="385" font-size="11" fill="currentColor" font-weight="700">1.99 s<title>Long prefill: 1.99 s median TTFT, s</title></text>
         <rect x="818" y="376" width="54.0" height="10" rx="2" fill="#9ca3af" />
         <text x="876" y="385" font-size="11" fill="currentColor">9.71 s<title>Prefix cache: 9.71 s median TTFT, s</title></text>
       </g>
     </svg>
   </figure>
-  </div>
-  <div class="hidden group-has-[#qwen3-8-27b-run-3:checked]/runs:block">
+</hfoption>
+<hfoption id="2 x NVIDIA H100">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 468" role="img" aria-labelledby="qwen3-8-27b-3-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
       <title id="qwen3-8-27b-3-title">2 x NVIDIA H100: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
-        <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">18 passing runs</text>
+        <image href="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" x="8" y="11" width="24" height="24" preserveAspectRatio="xMidYMid meet"><title>NVIDIA</title></image><text x="40" y="24">2 x NVIDIA H100</text><text x="40" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">18 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
@@ -1247,7 +1222,6 @@ Differs from the template: --max-model-len 65536; --enable-chunked-prefill; no -
         <text x="8" y="99" fill="currentColor" font-size="11.5">CHUNKED PREFILL</text>
         <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.27.1</text>
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="362" y="87" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best ShareGPT on this instance</title></rect>
         <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">4,325<title>ShareGPT: 4,325 output tok/s</title></text>
         <rect x="410" y="90" width="40.5" height="10" rx="2" fill="#9ca3af" />
         <text x="468" y="99" font-size="11" fill="currentColor">1,751<title>Concurrency: 1,751 output tok/s</title></text>
@@ -1311,7 +1285,6 @@ Differs from the template: --max-model-len 65536; --enable-prefix-caching; --ena
         <rect x="716" y="156" width="46.2" height="10" rx="2" fill="#9ca3af" />
         <text x="774" y="165" font-size="11" fill="currentColor">2.47 s<title>Long prefill: 2.47 s median TTFT, s</title></text>
         <rect x="818" y="156" width="6.8" height="10" rx="2" fill="#9ca3af" />
-        <rect x="872" y="153" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Prefix cache on this instance</title></rect>
         <text x="876" y="165" font-size="11" fill="currentColor" font-weight="700">0.37 s<title>Prefix cache: 0.37 s median TTFT, s</title></text>
       </g>
       <g class="group">
@@ -1451,7 +1424,6 @@ Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;m
         <rect x="410" y="332" width="48.8" height="10" rx="2" fill="#9ca3af" />
         <text x="468" y="341" font-size="11" fill="currentColor">2,111<title>Concurrency: 2,111 output tok/s</title></text>
         <rect x="512" y="332" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="566" y="329" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Single request on this instance</title></rect>
         <text x="570" y="341" font-size="11" fill="currentColor" font-weight="700">136<title>Single request: 136 tok/s per request</title></text>
         <rect x="614" y="332" width="34.4" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="341" font-size="11" fill="currentColor">131<title>Long decode: 131 tok/s per request</title></text>
@@ -1505,7 +1477,6 @@ Differs from the template: --max-model-len 65536; --speculative-config &#123;&qu
         <rect x="308" y="398" width="41.8" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="407" font-size="11" fill="currentColor">3,346<title>ShareGPT: 3,346 output tok/s</title></text>
         <rect x="410" y="398" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="464" y="395" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Concurrency on this instance</title></rect>
         <text x="468" y="407" font-size="11" fill="currentColor" font-weight="700">2,336<title>Concurrency: 2,336 output tok/s</title></text>
         <text x="512" y="407" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="398" width="49.0" height="10" rx="2" fill="#9ca3af" />
@@ -1546,23 +1517,21 @@ Differs from the template: --max-model-len 65536; --speculative-config &#123;&qu
         <text x="468" y="451" font-size="11" fill="currentColor">2,280<title>Concurrency: 2,280 output tok/s</title></text>
         <text x="512" y="451" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
         <rect x="614" y="442" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="668" y="439" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Long decode on this instance</title></rect>
         <text x="672" y="451" font-size="11" fill="currentColor" font-weight="700">205<title>Long decode: 205 tok/s per request</title></text>
         <rect x="716" y="442" width="21.9" height="10" rx="2" fill="#9ca3af" />
-        <rect x="770" y="439" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Long prefill on this instance</title></rect>
         <text x="774" y="451" font-size="11" fill="currentColor" font-weight="700">1.17 s<title>Long prefill: 1.17 s median TTFT, s</title></text>
         <rect x="818" y="442" width="20.6" height="10" rx="2" fill="#9ca3af" />
         <text x="876" y="451" font-size="11" fill="currentColor">1.14 s<title>Prefix cache: 1.14 s median TTFT, s</title></text>
       </g>
     </svg>
   </figure>
-  </div>
-  <div class="hidden group-has-[#qwen3-8-27b-run-4:checked]/runs:block">
+</hfoption>
+<hfoption id="1 x NVIDIA H200">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 204" role="img" aria-labelledby="qwen3-8-27b-4-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
       <title id="qwen3-8-27b-4-title">1 x NVIDIA H200: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
-        <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">6 passing runs</text>
+        <image href="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" x="8" y="11" width="24" height="24" preserveAspectRatio="xMidYMid meet"><title>NVIDIA</title></image><text x="40" y="24">1 x NVIDIA H200</text><text x="40" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">6 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
@@ -1598,7 +1567,6 @@ Differs from the template: --max-num-batched-tokens 16384; no --speculative-conf
         <text x="8" y="99" fill="currentColor" font-size="11.5">MNBT16K</text>
         <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="362" y="87" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best ShareGPT on this instance</title></rect>
         <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">2,828<title>ShareGPT: 2,828 output tok/s</title></text>
         <rect x="410" y="90" width="47.3" height="10" rx="2" fill="#9ca3af" />
         <text x="468" y="99" font-size="11" fill="currentColor">1,388<title>Concurrency: 1,388 output tok/s</title></text>
@@ -1639,17 +1607,14 @@ Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;m
         <rect x="308" y="134" width="50.4" height="10" rx="2" fill="#9ca3af" />
         <text x="366" y="143" font-size="11" fill="currentColor">2,639<title>ShareGPT: 2,639 output tok/s</title></text>
         <rect x="410" y="134" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="464" y="131" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Concurrency on this instance</title></rect>
         <text x="468" y="143" font-size="11" fill="currentColor" font-weight="700">1,584<title>Concurrency: 1,584 output tok/s</title></text>
         <rect x="512" y="134" width="52.7" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="143" font-size="11" fill="currentColor">137<title>Single request: 137 tok/s per request</title></text>
         <rect x="614" y="134" width="51.6" height="10" rx="2" fill="#9ca3af" />
         <text x="672" y="143" font-size="11" fill="currentColor">141<title>Long decode: 141 tok/s per request</title></text>
         <rect x="716" y="134" width="16.8" height="10" rx="2" fill="#9ca3af" />
-        <rect x="770" y="131" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Long prefill on this instance</title></rect>
         <text x="774" y="143" font-size="11" fill="currentColor" font-weight="700">1.56 s<title>Long prefill: 1.56 s median TTFT, s</title></text>
         <rect x="818" y="134" width="8.6" height="10" rx="2" fill="#9ca3af" />
-        <rect x="872" y="131" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Prefix cache on this instance</title></rect>
         <text x="876" y="143" font-size="11" fill="currentColor" font-weight="700">0.36 s<title>Prefix cache: 0.36 s median TTFT, s</title></text>
       </g>
       <g class="group">
@@ -1682,10 +1647,8 @@ Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;m
         <rect x="410" y="178" width="50.9" height="10" rx="2" fill="#9ca3af" />
         <text x="468" y="187" font-size="11" fill="currentColor">1,494<title>Concurrency: 1,494 output tok/s</title></text>
         <rect x="512" y="178" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="566" y="175" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Single request on this instance</title></rect>
         <text x="570" y="187" font-size="11" fill="currentColor" font-weight="700">140<title>Single request: 140 tok/s per request</title></text>
         <rect x="614" y="178" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="668" y="175" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Long decode on this instance</title></rect>
         <text x="672" y="187" font-size="11" fill="currentColor" font-weight="700">148<title>Long decode: 148 tok/s per request</title></text>
         <rect x="716" y="178" width="21.2" height="10" rx="2" fill="#9ca3af" />
         <text x="774" y="187" font-size="11" fill="currentColor">1.97 s<title>Long prefill: 1.97 s median TTFT, s</title></text>
@@ -1694,8 +1657,8 @@ Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;m
       </g>
     </svg>
   </figure>
-  </div>
-</div>
+</hfoption>
+</hfoptions>
 
 <div class="not-prose mb-5 mt-2 text-center text-xs leading-5 text-gray-500 dark:text-gray-400">&#127942; Deployment template on Microsoft Foundry.</div>
 

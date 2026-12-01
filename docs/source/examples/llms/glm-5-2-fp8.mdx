@@ -13,16 +13,11 @@ On Microsoft Foundry, it runs with vLLM on AMD ROCm using:
 
 The chart shows every passing serving run we measured on 8 x AMD MI300X, so you can see how the template recipe compares with the other configurations we tried.
 
-<div class="not-prose group/runs">
-  <div class="my-1.5 flex flex-wrap items-center gap-2">
-    <label class="flex items-center gap-1.5 border rounded-lg px-1.5 py-1 leading-none select-none text-smd cursor-pointer text-gray-500 opacity-90 hover:text-gray-700 dark:hover:text-gray-200 hover:shadow-sm has-checked:border-gray-800 has-checked:bg-black dark:has-checked:bg-gray-700 has-checked:text-white has-checked:opacity-100 has-focus-visible:ring-2 has-focus-visible:ring-blue-500"><input type="radio" name="glm-5-2-fp8-runs" id="glm-5-2-fp8-run-0" class="sr-only" checked /><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65ff7616871b36bf84150cda/mBg2Z4Vcdt5bkjxbYJFej.png" alt="" aria-hidden="true" class="h-4 w-4 shrink-0 rounded object-contain" />8 x AMD MI300X</label>
-  </div>
-  <div class="hidden group-has-[#glm-5-2-fp8-run-0:checked]/runs:block">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 138" role="img" aria-labelledby="glm-5-2-fp8-0-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
       <title id="glm-5-2-fp8-0-title">8 x AMD MI300X: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
-        <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">3 passing runs</text>
+        <image href="https://cdn-avatars.huggingface.co/v1/production/uploads/65ff7616871b36bf84150cda/mBg2Z4Vcdt5bkjxbYJFej.png" x="8" y="11" width="24" height="24" preserveAspectRatio="xMidYMid meet"><title>AMD</title></image><text x="40" y="24">8 x AMD MI300X</text><text x="40" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">3 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
         <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
@@ -39,21 +34,16 @@ Deployment template zai-org--glm-52-fp8--512k-amd-8xmi300x
         <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 SEQS256-MTP3</text>
         <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
         <rect x="308" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
-        <rect x="362" y="65" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best ShareGPT on this instance</title></rect>
         <text x="366" y="77" font-size="11" fill="currentColor" font-weight="700">2,371<title>ShareGPT: 2,371 output tok/s</title></text>
         <rect x="410" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
-        <rect x="464" y="65" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Concurrency on this instance</title></rect>
         <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">1,059<title>Concurrency: 1,059 output tok/s</title></text>
         <rect x="512" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
-        <rect x="566" y="65" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Single request on this instance</title></rect>
         <text x="570" y="77" font-size="11" fill="currentColor" font-weight="700">144<title>Single request: 144 tok/s per request</title></text>
         <rect x="614" y="68" width="40.1" height="10" rx="2" fill="#f59e0b" />
         <text x="672" y="77" font-size="11" fill="currentColor">49<title>Long decode: 49 tok/s per request</title></text>
         <rect x="716" y="68" width="18.1" height="10" rx="2" fill="#f59e0b" />
-        <rect x="770" y="65" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Long prefill on this instance</title></rect>
         <text x="774" y="77" font-size="11" fill="currentColor" font-weight="700">1.38 s<title>Long prefill: 1.38 s median TTFT, s</title></text>
         <rect x="818" y="68" width="35.8" height="10" rx="2" fill="#f59e0b" />
-        <rect x="872" y="65" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Prefix cache on this instance</title></rect>
         <text x="876" y="77" font-size="11" fill="currentColor" font-weight="700">0.50 s<title>Prefix cache: 0.50 s median TTFT, s</title></text>
       </g>
       <g class="group">
@@ -69,7 +59,6 @@ Differs from the template: no --speculative-config</title>
         <rect x="512" y="90" width="23.3" height="10" rx="2" fill="#9ca3af" />
         <text x="570" y="99" font-size="11" fill="currentColor">62<title>Single request: 62 tok/s per request</title></text>
         <rect x="614" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
-        <rect x="668" y="87" width="46" height="16" rx="4" fill="#10b981" fill-opacity="0.18"><title>Best Long decode on this instance</title></rect>
         <text x="672" y="99" font-size="11" fill="currentColor" font-weight="700">66<title>Long decode: 66 tok/s per request</title></text>
         <rect x="716" y="90" width="49.5" height="10" rx="2" fill="#9ca3af" />
         <text x="774" y="99" font-size="11" fill="currentColor">3.78 s<title>Long prefill: 3.78 s median TTFT, s</title></text>
@@ -97,8 +86,6 @@ Differs from the template: --enable-expert-parallel; no --speculative-config</ti
       </g>
     </svg>
   </figure>
-  </div>
-</div>
 
 <div class="not-prose mb-5 mt-2 text-center text-xs leading-5 text-gray-500 dark:text-gray-400">&#127942; Deployment template on Microsoft Foundry.</div>
 
