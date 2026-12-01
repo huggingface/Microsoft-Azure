@@ -11,11 +11,11 @@
 
 The Microsoft Foundry templates use a 524,288-token context so the model and its FP8 KV cache fit within one managed-compute node. Tensor and expert parallelism distribute the mixture-of-experts layers across the selected accelerators. Three-token DSpark speculative decoding reduces decode work without changing the OpenAI-compatible interface.
 
-<hfoptions id="kitchen-runs">
+<hfoptions id="benchmark-runs">
 <hfoption id="4 x AMD MI300X">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 204" role="img" aria-labelledby="deepseek-v4-flash-0731-0-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
-      <title id="deepseek-v4-flash-0731-0-title">4 x AMD MI300X: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
+      <title id="deepseek-v4-flash-0731-0-title">4 x AMD MI300X: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">6 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
@@ -147,7 +147,7 @@ Differs from the template: no --speculative-config</title>
 <hfoption id="8 x AMD MI300X">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 204" role="img" aria-labelledby="deepseek-v4-flash-0731-1-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
-      <title id="deepseek-v4-flash-0731-1-title">8 x AMD MI300X: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
+      <title id="deepseek-v4-flash-0731-1-title">8 x AMD MI300X: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">6 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
@@ -279,7 +279,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;dspark
 <hfoption id="8 x NVIDIA H100">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 556" role="img" aria-labelledby="deepseek-v4-flash-0731-2-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
-      <title id="deepseek-v4-flash-0731-2-title">8 x NVIDIA H100: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
+      <title id="deepseek-v4-flash-0731-2-title">8 x NVIDIA H100: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">22 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
@@ -701,7 +701,7 @@ Differs from the template: --speculative-config {&quot;method&quot;:&quot;dspark
 <hfoption id="2 x NVIDIA H200">
   <figure class="not-prose overflow-x-auto">
     <svg viewBox="0 0 922 402" role="img" aria-labelledby="deepseek-v4-flash-0731-3-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
-      <title id="deepseek-v4-flash-0731-3-title">2 x NVIDIA H200: every passing Kitchen run by workload, the deployment template run marked with a trophy</title>
+      <title id="deepseek-v4-flash-0731-3-title">2 x NVIDIA H200: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
       <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
         <text x="8" y="24">Run</text><text x="8" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">15 passing runs</text>
         <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
