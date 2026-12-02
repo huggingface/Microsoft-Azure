@@ -1,0 +1,93 @@
+# Deploy and manage models
+
+This guide deploys <a href="https://huggingface.co/Qwen/Qwen3.8-27B" target="_blank" rel="noopener">Qwen3.8 27B</a> with the `hf-azure` CLI, calls it with the OpenAI SDK, and deletes it. Follow the [overview](./index) to install the CLI and sign in first.
+
+## Find a model
+
+Search the Hugging Face collection on Microsoft Foundry, then show a model's details. Commands take either the Hub ID, such as `Qwen/Qwen3.8-27B`, or the registry name, such as `qwen--qwen3.8-27b`.
+
+```bash
+hf azure microsoft-foundry models list --search "qwen3.8"
+hf azure microsoft-foundry models Qwen/Qwen3.8-27B
+```
+
+The model details include its task, input modalities, context window, latest version, and default deployment template. Add `--version <VERSION>` to show an older version.
+
+## Pick a deployment template
+
+A deployment template pins the serving engine, its configuration, and the accelerator the model runs on. Compare the templates for the model:
+
+```bash
+hf azure microsoft-foundry models Qwen/Qwen3.8-27B deployment-templates
+```
+
+Each template lists its accelerator type and count per instance, the maximum context length, the engine environment, the list price per instance and hour, and whether it's the default.
+
+Then check that your subscription has room for it. `quota` shows the accelerators used and the limit per type, and `capacity` shows the accelerators available right now:
+
+```bash
+hf azure microsoft-foundry quota
+hf azure microsoft-foundry capacity
+```
+
+A template fits when the accelerators already used plus the template's accelerator count stay within the limit, and there is capacity for that accelerator type.
+
+## Deploy
+
+Deploy the model with its default template, or pick another with `--deployment-template`, using its full name or just its suffix:
+
+```bash
+hf azure microsoft-foundry deploy Qwen/Qwen3.8-27B \
+    --deployment-template 256k-nvidia-h100 \
+    --name my-qwen
+```
+
+The command waits until the deployment state is `Succeeded`. The deployment name is the `model` you set in requests, and defaults to `<author>--<model>--<timestamp>` when you leave out `--name`.
+
+> [!TIP]
+> Deploying usually takes 20 minutes, but might take up to an hour when demand is high. Pass `--no-wait` to return right away, then run `hf azure microsoft-foundry deployments wait my-qwen` or `deployments status my-qwen` later.
+
+## Call the deployment
+
+Export the endpoint and the API key of the Microsoft Foundry resource:
+
+```bash
+export OPENAI_BASE_URL=$(hf azure microsoft-foundry accounts info -o json | jq -r .openai_base_url)
+export OPENAI_API_KEY=$(hf azure microsoft-foundry accounts keys -o json | jq -r .key1)
+```
+
+Then use the deployment name as the `model` with any OpenAI-compatible client:
+
+```python
+from openai import OpenAI
+
+client = OpenAI()
+
+response = client.chat.completions.create(
+    model="my-qwen",
+    messages=[{"role": "user", "content": "Write a one-sentence hello from Microsoft Foundry."}],
+    max_completion_tokens=1024,
+)
+
+print(response.choices[0].message.content)
+```
+
+Reasoning models spend tokens before they answer, so leave room in `max_completion_tokens`. Deployments can't reach the internet, so send images as base64 data URIs rather than URLs.
+
+## Manage deployments
+
+List the deployments in the resource, check one, or change its number of instances:
+
+```bash
+hf azure microsoft-foundry deployments list
+hf azure microsoft-foundry deployments status my-qwen
+hf azure microsoft-foundry deployments scale my-qwen --instances 2
+```
+
+## Clean up
+
+Delete the deployment to release its accelerators and stop billing:
+
+```bash
+hf azure microsoft-foundry deployments delete my-qwen --wait
+```

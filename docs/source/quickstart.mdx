@@ -10,7 +10,7 @@ Deploy a model from the Hugging Face collection on Microsoft Foundry, then call 
 
 ## Deploy a model
 
-Pick Microsoft Foundry for a first, guided deployment experience, or rather the Python SDK for a programmatic and repeatable one.
+Pick Microsoft Foundry for a first, guided deployment experience, the `hf` CLI to deploy from the terminal, or the Python SDK for a programmatic and repeatable one.
 
 <hfoptions id="deployment">
 <hfoption id="Microsoft Foundry">
@@ -47,6 +47,62 @@ The models that support reasoning are better supported via the Responses API at 
 ## Clean up
 
 When you are finished with the deployment, delete it to release its accelerators and stop billing.
+
+</hfoption>
+<hfoption id="hf CLI">
+
+Install the [`hf-azure`](./cli/index) extension for the `hf` CLI and sign in to Azure.
+
+```bash
+hf extensions install huggingface/hf-azure
+az login
+export AZURE_SUBSCRIPTION_ID="<SUBSCRIPTION_ID>"
+export FOUNDRY_ACCOUNT_NAME="<ACCOUNT_NAME>"
+```
+
+Compare the deployment templates of the model, then deploy it on one of them.
+
+```bash
+hf azure microsoft-foundry models Qwen/Qwen3.8-27B deployment-templates
+hf azure microsoft-foundry deploy Qwen/Qwen3.8-27B --deployment-template 256k-nvidia-h100 --name my-qwen
+```
+
+The command returns when the deployment state is `Succeeded`.
+
+> [!TIP]
+> The deployment usually takes 15–20 minutes, but might take up to an hour whilst looking for instances when demand is high.
+
+## Call the deployment
+
+Export the endpoint and key of your Microsoft Foundry resource, and use the **deployment name** as the `model`:
+
+```bash
+export OPENAI_BASE_URL=$(hf azure microsoft-foundry accounts info -o json | jq -r .openai_base_url)
+export OPENAI_API_KEY=$(hf azure microsoft-foundry accounts keys -o json | jq -r .key1)
+```
+
+```python
+from openai import OpenAI
+
+client = OpenAI()
+
+response = client.chat.completions.create(
+    model="my-qwen",
+    messages=[{"role": "user", "content": "Write a one-sentence hello from Microsoft Foundry."}],
+)
+
+print(response.choices[0].message.content)
+```
+
+The models that support reasoning are better supported via the Responses API at `/openai/v1/responses` rather than Chat Completions API.
+
+## Clean up
+
+When you are finished with the deployment, delete it to release its accelerators and stop billing.
+
+```bash
+hf azure microsoft-foundry deployments delete my-qwen --wait
+```
 
 </hfoption>
 <hfoption id="Python SDK">
@@ -138,3 +194,4 @@ az_client.managed_compute_deployments.begin_delete(
 
 - Browse the [featured models](./catalog/featured) or the full [catalog](./catalog/all) to help select a model.
 - Connect the deployment to a harness such as [Codex](./agents/harness/codex) or [Hermes Agent](./agents/harness/hermes-agent).
+- Manage deployments and launch coding agents from the terminal with the [`hf-azure` CLI](./cli/index).

@@ -13,6 +13,17 @@
 - isExpanded: true
   new: true
   sections:
+  - local: cli/index
+    title: Overview
+  - local: cli/deploy
+    title: Deploy and manage models
+  - local: cli/agents
+    title: Coding agents and skills
+  title: CLI
+
+- isExpanded: true
+  new: true
+  sections:
   - local: catalog/index
     title: Overview
   - local: catalog/featured

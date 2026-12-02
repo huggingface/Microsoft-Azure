@@ -1,0 +1,31 @@
+# Coding agents and skills
+
+The `hf-azure` CLI connects Microsoft Foundry deployments to coding agents in two ways: it launches an agent harness on a deployment with everything already configured, and it ships an agent skill so your agent can find, deploy, and manage models itself.
+
+## Launch a coding agent
+
+Start <a href="https://docs.pi.dev/latest/quickstart" target="_blank" rel="noopener">Pi</a>, <a href="https://opencode.ai/download" target="_blank" rel="noopener">OpenCode</a>, <a href="https://hermes-agent.nousresearch.com/docs/getting-started/quickstart" target="_blank" rel="noopener">Hermes Agent</a>, or <a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">Codex</a> on a deployment with a single command:
+
+```bash
+hf azure microsoft-foundry <HARNESS> <DEPLOYMENT_NAME>
+```
+
+`<HARNESS>` is one of `pi`, `opencode`, `hermes`, or `codex`, and the harness must already be installed. The CLI reads the endpoint, the API key, and the context length of the deployment template, then starts the harness with a provider for that deployment. Your own harness configuration stays untouched.
+
+Leave out the deployment name to use `FOUNDRY_DEPLOYMENT`, or the only deployment that is ready in the resource. Put any arguments for the harness itself after `--`:
+
+```bash
+hf azure microsoft-foundry codex my-qwen -- exec "Summarize the README in this repository"
+```
+
+The deployment must serve a chat model and be in the `Succeeded` state. To configure a harness by hand instead, follow its guide in the [Agents](../agents/index) section.
+
+## Give your agent the skill
+
+The <a href="https://github.com/huggingface/hf-azure/blob/main/skills/hf-azure/SKILL.md" target="_blank" rel="noopener">`hf-azure` skill</a> teaches coding agents to use the CLI: list the models and deployment templates on Microsoft Foundry, check quota and capacity, deploy a model, send requests to it, scale it, and delete it. Add it to your agent with:
+
+```bash
+npx skills add huggingface/hf-azure --skill hf-azure
+```
+
+Then ask your agent in plain language, for example "Deploy Qwen3.8 27B on Microsoft Foundry on the cheapest template that fits my quota". The skill has the agent run every command with `-o json`, run long deployments in the background, and wait for your confirmation before deleting a deployment you asked to keep running.

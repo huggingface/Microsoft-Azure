@@ -1,0 +1,60 @@
+# Hugging Face CLI
+
+<a href="https://github.com/huggingface/hf-azure" target="_blank" rel="noopener">`hf-azure`</a> is an extension for the <a href="https://huggingface.co/docs/huggingface_hub/guides/cli" target="_blank" rel="noopener">`hf` CLI</a> that deploys open models from the Hugging Face collection on Microsoft Foundry and connects them to your code and coding agents. It covers the whole lifecycle from the terminal: browse the collection, compare deployment templates, check quota and capacity, deploy, call the endpoint, scale, and delete.
+
+![Deploy open models from the Hugging Face Hub on Microsoft Foundry with hf-azure](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hf-azure/thumbnail.png)
+
+## Install
+
+Install the extension with the `hf` CLI:
+
+```bash
+hf extensions install huggingface/hf-azure
+```
+
+Or install it from <a href="https://pypi.org/project/hf-azure/" target="_blank" rel="noopener">PyPI</a> as a standalone tool, and run `hf-azure` instead of `hf azure`:
+
+```bash
+uv tool install hf-azure
+```
+
+## Authenticate
+
+The CLI uses your Azure CLI login, or the service principal environment variables, to reach your subscription.
+
+```bash
+az login
+export AZURE_SUBSCRIPTION_ID="<SUBSCRIPTION_ID>"
+export FOUNDRY_ACCOUNT_NAME="<FOUNDRY_RESOURCE_NAME>"
+```
+
+You can also pass `--subscription-id` and `--account` to any command. If you don't have a Microsoft Foundry resource yet, create one along with its resource group and project:
+
+```bash
+hf azure microsoft-foundry accounts create my-foundry --resource-group my-foundry-rg --location eastus
+```
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `models` | Browse the Hugging Face collection, show a model, and compare its deployment templates |
+| `quota` and `capacity` | Show the managed compute quota and the available accelerators |
+| `deploy` | Deploy a model with its default or a chosen deployment template |
+| `deployments` | List, check, wait for, scale, and delete deployments |
+| `accounts` | List, create, and inspect Microsoft Foundry resources, and read their endpoint and API keys |
+| `pi`, `opencode`, `hermes`, `codex` | Launch a coding agent on a deployment |
+
+Every command accepts `-o json`, which prints results to stdout and errors as JSON, so you can script it or hand it to an agent.
+
+> [!TIP]
+> The `microsoft-foundry` prefix is optional for now, so `hf azure deploy` is the same as `hf azure microsoft-foundry deploy`.
+
+## Next steps
+
+- [Deploy and manage models](./deploy) from the terminal.
+- [Launch a coding agent or give your agent the `hf-azure` skill](./agents).
+
+## Telemetry
+
+The CLI sends anonymous usage events with public catalog metadata only, such as the models, deployment templates, and regions used. Disable it with `HF_HUB_DISABLE_TELEMETRY=1`.
