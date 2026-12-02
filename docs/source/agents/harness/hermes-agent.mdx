@@ -1,0 +1,94 @@
+# Hermes Agent
+
+<a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener">Hermes Agent</a> is Nous Research's agent harness, available in the terminal and as a desktop application.
+
+![Hermes Agent landing page](https://huggingface.co/datasets/huggingface/documentation-images/resolve/refs%2Fpr%2F653/microsoft-azure/harness/hermes-agent/thumbnail.png)
+
+## Install Hermes Agent
+
+Download the macOS desktop application from the <a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener">Hermes Agent website</a>, or install the terminal client on macOS or Linux:
+
+```bash
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+```
+
+On Windows, run:
+
+```powershell
+irm https://hermes-agent.nousresearch.com/install.ps1 | iex
+```
+
+## Connect a model
+
+> [!TIP]
+> This guide starts from an existing deployment. Follow the [quickstart](../../quickstart) first if you do not have one.
+
+> [!TIP]
+> With the [`hf-azure` CLI](../../cli/agents), `hf azure microsoft-foundry hermes <DEPLOYMENT-NAME>` launches Hermes Agent on the deployment without any of the setup below.
+
+### Terminal client
+
+Add the provider and deployment to `~/.hermes/config.yaml`:
+
+```yaml
+providers:
+  microsoft-foundry:
+    name: Hugging Face on Microsoft Foundry
+    api: https://<FOUNDRY-RESOURCE-NAME>.services.ai.azure.com/openai/v1
+    key_env: HERMES_CUSTOM_MICROSOFT_FOUNDRY_API_KEY
+    transport: chat_completions
+    default_model: <DEPLOYMENT-NAME>
+    discover_models: false
+    models:
+      <DEPLOYMENT-NAME>:
+        context_length: 262144
+        supports_vision: false
+
+model:
+  default: <DEPLOYMENT-NAME>
+  provider: custom:microsoft-foundry
+  context_length: 262144
+  supports_vision: false
+```
+
+Replace `context_length` with the `max_model_len` of your deployment template. Set `supports_vision` to match the inputs accepted by the deployed endpoint.
+
+Set the API key in the shell where you start Hermes Agent:
+
+```bash
+export HERMES_CUSTOM_MICROSOFT_FOUNDRY_API_KEY="<API-KEY>"
+```
+
+Then run:
+
+```bash
+hermes --provider custom:microsoft-foundry --model <DEPLOYMENT-NAME>
+```
+
+### Desktop application
+
+In the desktop application, open **Settings → Providers → Custom Endpoints** and add:
+
+- **Name:** `Hugging Face on Microsoft Foundry`
+- **Provider ID:** `microsoft-foundry`
+- **Endpoint URL:** `https://<FOUNDRY-RESOURCE-NAME>.services.ai.azure.com/openai/v1`
+- **Default model:** the deployment name
+- **Context:** the `max_model_len` of the deployment template
+- **API key:** the primary key of the Foundry resource
+
+The desktop form writes the provider configuration for you, while the terminal setup uses `config.yaml` and an environment variable.
+
+![Hermes Agent custom endpoint settings](https://huggingface.co/datasets/huggingface/documentation-images/resolve/refs%2Fpr%2F653/microsoft-azure/harness/hermes-agent/desktop.png)
+
+## Test it
+
+Before starting a longer task, ask the agent to return a short fixed response and then try a read-only repository task. This checks both inference and tool calling:
+
+```bash
+hermes \
+  --provider custom:microsoft-foundry \
+  --model <DEPLOYMENT-NAME> \
+  --oneshot "Reply with exactly: Connected to Microsoft Foundry"
+```
+
+<video src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/refs%2Fpr%2F653/microsoft-azure/harness/hermes-agent/video.mp4" controls muted loop preload="metadata" />

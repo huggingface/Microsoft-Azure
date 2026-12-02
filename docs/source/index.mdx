@@ -1,11 +1,20 @@
-# Hugging Face on Microsoft Azure
+# Hugging Face on Microsoft Foundry
 
 ![Hugging Face on Microsoft Azure](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/microsoft-azure/thumbnail.png)
 
-Hugging Face collaborates with Microsoft Azure across open science, open source, and cloud, to enable companies to build their own AI with the latest open models from Hugging Face and the latest infrastructure features from Microsoft Azure.
+Hugging Face and Microsoft bring a curated collection of open models to Microsoft Foundry. You deploy a model on managed compute from the Foundry portal, the `hf` CLI, or Python, and call it behind an OpenAI-compatible endpoint, without building or maintaining the serving stack yourself.
 
-Hugging Face enables new experiences for Microsoft Azure customers, allowing them to [deploy models on their Microsoft Azure infrastructure directly from the Hugging Face Hub via one-click deployments](./guides/one-click-deployment-foundry) in a secure and scalable way, as well as from either the Microsoft Foundry or the Azure Machine Learning model catalog, or even programmatically via the Azure CLI or the Python SDK.
+## Catalog
 
-This collaboration aims to offer developers access to an everyday growing catalog of open-source models from the Hugging Face Hub, using Hugging Face open-source libraries across a broad spectrum of Microsoft Azure services and hardware platforms.
+The collection lives in the `azure-huggingface` registry and shows up in the Foundry model catalog, where you can filter by **Collection: Hugging Face** and **Deployment options: Managed compute**.
 
-By combining Hugging Face's open-source models, libraries and solutions with Microsoft Azure's scalable and secure cloud services, developers can more easily and affordably incorporate advanced AI capabilities into their applications.
+![Filtering the Foundry model catalog by the Hugging Face collection and managed compute deployment option](https://huggingface.co/datasets/hf-azure-internal/documentation-image/resolve/main/managed-compute/catalog.png)
+
+Each model is published as a versioned asset in the registry, with one or more deployment templates that pin the serving engine, the configuration, and the accelerator it runs on. Browse it in the [catalog](./catalog/index), where every entry links to the latest version of the model on Microsoft Foundry.
+
+## Next steps
+
+- Deploy your first model in the [quickstart](./quickstart) or explore our end-to-end [guides](./examples/index).
+- Deploy, manage, and connect models from the terminal with the [`hf-azure` CLI](./cli/index).
+- Turn reasoning on or off per request in [Enable and disable reasoning](./advanced/reasoning).
+- Connect a deployment to an agent harness such as [Codex](./agents/harness/codex) or [Hermes Agent](./agents/harness/hermes-agent).

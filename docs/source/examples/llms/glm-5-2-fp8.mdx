@@ -1,0 +1,194 @@
+# Open frontier-scale intelligence with GLM 5.2
+
+<a href="https://huggingface.co/zai-org/GLM-5.2-FP8" target="_blank" rel="noopener"><code>zai-org/GLM-5.2-FP8</code></a> is an open-weight reasoning model for coding, tool use, and long-running agent tasks.
+
+![](https://raw.githubusercontent.com/zai-org/GLM-5/refs/heads/main/resources/bench_52.png)
+
+On Microsoft Foundry, it runs with vLLM on AMD ROCm using:
+
+- 8 x AMD Instinct MI300X 192 GB GPUs
+- A 524,288 token context window
+- Up to 32 concurrent requests per batch
+- OpenAI compatible Responses API
+
+The chart shows every passing serving run we measured on 8 x AMD MI300X, so you can see how the template recipe compares with the other configurations we tried.
+
+  <figure class="not-prose overflow-x-auto">
+    <svg viewBox="0 0 922 138" role="img" aria-labelledby="glm-5-2-fp8-0-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+      <title id="glm-5-2-fp8-0-title">8 x AMD MI300X: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
+      <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
+        <image href="https://cdn-avatars.huggingface.co/v1/production/uploads/65ff7616871b36bf84150cda/mBg2Z4Vcdt5bkjxbYJFej.png" x="8" y="11" width="24" height="24" preserveAspectRatio="xMidYMid meet"><title>AMD</title></image><text x="40" y="24">8 x AMD MI300X</text><text x="40" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">3 passing runs</text>
+        <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
+        <text x="614" y="24">Long decode<title>Long decode: 1,024 input and 4,096 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="614" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
+        <text x="716" y="24">Long prefill<title>Long prefill: 16,384 input and 128 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="716" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
+        <text x="818" y="24">Prefix cache<title>Prefix cache: 256 prompts sharing 8 prefixes of 4,096 tokens, 32 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="818" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
+      </g>
+      <line x1="0" y1="54" x2="922" y2="54" class="stroke-gray-300 dark:stroke-gray-600" />
+      <g class="group">
+        <title>SEQS256-MTP3 (vLLM 0.33.0)
+Deployment template zai-org--glm-52-fp8--512k-amd-8xmi300x
+--tensor-parallel-size 8 --kv-cache-dtype fp8_e4m3 --linear-backend aiter --moe-backend aiter --tool-call-parser glm47 --enable-auto-tool-choice --reasoning-parser glm45 --max-model-len 524288 --gpu-memory-utilization 0.8 --enable-prompt-tokens-details --max-num-seqs 256 --speculative-config &#123;&quot;method&quot;:&quot;mtp&quot;,&quot;num_speculative_tokens&quot;:3&#125;</title>
+        <rect x="0" y="62" width="922" height="22" rx="4" fill="#f59e0b" fill-opacity="0.08" />
+        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 SEQS256-MTP3</text>
+        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="366" y="77" font-size="11" fill="currentColor" font-weight="700">2,371<title>ShareGPT: 2,371 output tok/s</title></text>
+        <rect x="410" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">1,059<title>Concurrency: 1,059 output tok/s</title></text>
+        <rect x="512" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="570" y="77" font-size="11" fill="currentColor" font-weight="700">144<title>Single request: 144 tok/s per request</title></text>
+        <rect x="614" y="68" width="40.1" height="10" rx="2" fill="#f59e0b" />
+        <text x="672" y="77" font-size="11" fill="currentColor">49<title>Long decode: 49 tok/s per request</title></text>
+        <rect x="716" y="68" width="18.1" height="10" rx="2" fill="#f59e0b" />
+        <text x="774" y="77" font-size="11" fill="currentColor" font-weight="700">1.38 s<title>Long prefill: 1.38 s median TTFT, s</title></text>
+        <rect x="818" y="68" width="35.8" height="10" rx="2" fill="#f59e0b" />
+        <text x="876" y="77" font-size="11" fill="currentColor" font-weight="700">0.50 s<title>Prefix cache: 0.50 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>SEQS256 (vLLM 0.33.0)
+Differs from the template: no --speculative-config</title>
+        <rect x="0" y="84" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="99" fill="currentColor" font-size="11.5">SEQS256</text>
+        <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="90" width="29.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="99" font-size="11" fill="currentColor">1,300<title>ShareGPT: 1,300 output tok/s</title></text>
+        <rect x="410" y="90" width="41.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="99" font-size="11" fill="currentColor">809<title>Concurrency: 809 output tok/s</title></text>
+        <rect x="512" y="90" width="23.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="99" font-size="11" fill="currentColor">62<title>Single request: 62 tok/s per request</title></text>
+        <rect x="614" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="99" font-size="11" fill="currentColor" font-weight="700">66<title>Long decode: 66 tok/s per request</title></text>
+        <rect x="716" y="90" width="49.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="99" font-size="11" fill="currentColor">3.78 s<title>Long prefill: 3.78 s median TTFT, s</title></text>
+        <rect x="818" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="99" font-size="11" fill="currentColor">0.75 s<title>Prefix cache: 0.75 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>SEQS256-EP (vLLM 0.33.0)
+Differs from the template: --enable-expert-parallel; no --speculative-config</title>
+        <rect x="0" y="106" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="121" fill="currentColor" font-size="11.5">SEQS256-EP</text>
+        <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="112" width="29.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="121" font-size="11" fill="currentColor">1,297<title>ShareGPT: 1,297 output tok/s</title></text>
+        <rect x="410" y="112" width="40.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="121" font-size="11" fill="currentColor">786<title>Concurrency: 786 output tok/s</title></text>
+        <rect x="512" y="112" width="26.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="121" font-size="11" fill="currentColor">70<title>Single request: 70 tok/s per request</title></text>
+        <rect x="614" y="112" width="48.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="121" font-size="11" fill="currentColor">59<title>Long decode: 59 tok/s per request</title></text>
+        <rect x="716" y="112" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="121" font-size="11" fill="currentColor">4.12 s<title>Long prefill: 4.12 s median TTFT, s</title></text>
+        <rect x="818" y="112" width="47.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="121" font-size="11" fill="currentColor">0.66 s<title>Prefix cache: 0.66 s median TTFT, s</title></text>
+      </g>
+    </svg>
+  </figure>
+
+<div class="not-prose mb-5 mt-2 text-center text-xs leading-5 text-gray-500 dark:text-gray-400">&#127942; Deployment template on Microsoft Foundry.</div>
+
+## Pre-requisites
+
+- A Microsoft Azure subscription with access to Microsoft Foundry
+- A Microsoft Foundry project / account
+- Python 3.10 or higher
+
+Then install the following Python dependencies:
+
+```bash
+pip install azure-identity azure-ai-ml "azure-mgmt-cognitiveservices>=15.0.0" openai
+```
+
+And sign-in with the `az` CLI with `az login`.
+
+## Deployment
+
+Then you are all set to deploy models programmatically with the Python SDK as follows:
+
+```python
+from azure.identity import DefaultAzureCredential
+from azure.mgmt.cognitiveservices import CognitiveServicesManagementClient
+
+SUBSCRIPTION_ID = "<SUBSCRIPTION_ID>"
+RESOURCE_GROUP = "<RESOURCE_GROUP>"
+ACCOUNT_NAME = "<ACCOUNT_NAME>"
+DEPLOYMENT_NAME = "zai-org--glm-5-2-fp8"
+
+az_client = CognitiveServicesManagementClient(
+    credential=DefaultAzureCredential(),
+    subscription_id=SUBSCRIPTION_ID,
+)
+
+deployment = az_client.managed_compute_deployments.begin_create_or_update(
+    resource_group_name=RESOURCE_GROUP,
+    account_name=ACCOUNT_NAME,
+    deployment_name=DEPLOYMENT_NAME,
+    resource={
+        "sku": {"name": "GlobalManagedCompute", "capacity": 1},
+        "properties": {
+            "model": "azureml://registries/azure-huggingface/models/zai-org--glm-5.2-fp8/versions/5",
+            "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/zai-org--glm-52-fp8--512k-amd-8xmi300x/labels/latest",
+            "acceleratorType": "MI300_192GB",
+            "versionUpgradeOption": "OnceNewDefaultVersionAvailable",
+        },
+    },
+).result()
+
+print(deployment.properties.provisioning_state)
+```
+
+> [!TIP]
+> The deployment usually takes 15–20 minutes, but might take up to an hour whilst looking for instances when demand is high.
+
+## Inference
+
+As GLM 5.2 is a reasoning model, then using the OpenAI Responses API at `/v1/responses` is recommended.
+
+```python
+from azure.identity import DefaultAzureCredential
+from azure.mgmt.cognitiveservices import CognitiveServicesManagementClient
+from openai import OpenAI
+
+SUBSCRIPTION_ID = "<SUBSCRIPTION_ID>"
+RESOURCE_GROUP = "<RESOURCE_GROUP>"
+ACCOUNT_NAME = "<ACCOUNT_NAME>"
+DEPLOYMENT_NAME = "zai-org--glm-5-2-fp8"
+
+az_client = CognitiveServicesManagementClient(
+    credential=DefaultAzureCredential(),
+    subscription_id=SUBSCRIPTION_ID,
+)
+
+client = OpenAI(
+    base_url=f"https://{ACCOUNT_NAME}.services.ai.azure.com/openai/v1",
+    api_key=az_client.accounts.list_keys(RESOURCE_GROUP, ACCOUNT_NAME).key1,
+)
+
+response = client.responses.create(
+    model=DEPLOYMENT_NAME,
+    input="Build a small FastAPI health-check endpoint.",
+    reasoning={"effort": "high"},
+)
+
+print(response.output_text)
+```
+
+## Next steps
+
+[Connect the deployment to Codex](../../agents/harness/codex), or your favourite harness, to use your model as an agent.
+
+![](https://alvarobartt.com/assets/vid/posts/goal-glm-5.2-on-foundry/codex-glm-5.2-goal.mp4)
+
+## Stop the deployment
+
+Delete the deployment when you are finished to release its accelerators and stop billing.
+
+```python
+az_client.managed_compute_deployments.begin_delete(
+    resource_group_name=RESOURCE_GROUP,
+    account_name=ACCOUNT_NAME,
+    deployment_name=DEPLOYMENT_NAME,
+).result()
+```

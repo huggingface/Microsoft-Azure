@@ -1,16 +1,55 @@
-guides/one-click-deployment-azure-ml: guides/one-click-deployment-foundry
-guides/one-click-deployment-azure-ai: guides/one-click-deployment-foundry
-azure-ai/configure: guides/configure-azure-ml-microsoft-foundry
-azure-ai/set-up: guides/configure-azure-ml-microsoft-foundry
+# Pages from the previous documentation
+faq: index
+features: index
+resources: index
+security: index
+foundry/introduction: index
+foundry/hardware: examples/index
+foundry/models: catalog/index
+foundry/tasks: catalog/all
+guides/access-gated-models: quickstart
+guides/configure-azure-ml-microsoft-foundry: quickstart
+guides/introduction: quickstart
+guides/managed-compute-foundry: quickstart
+guides/one-click-deployment-foundry: quickstart
+guides/request-model-addition: catalog/index
+get-started/quickstart: quickstart
 
-# NOTE: The redirects below are required only for the entries and examples
-# published before the rename from Azure AI Foundry to Microsoft Foundry
-azure-ai/hardware: foundry/hardware
-azure-ai/introduction: foundry/introduction
-azure-ai/models: foundry/models
-azure-ai/tasks: foundry/tasks
-azure-ai/examples/build-agents-with-smolagents: foundry/examples/build-agents-with-smolagents
-azure-ai/examples/deploy-large-language-models: foundry/examples/deploy-large-language-models
-azure-ai/examples/deploy-nvidia-parakeet-asr: foundry/examples/deploy-nvidia-parakeet-asr
-azure-ai/examples/deploy-smollm3: foundry/examples/deploy-smollm3
-azure-ai/examples/deploy-vision-language-models: foundry/examples/deploy-vision-language-models
+# Previously generated notebook pages
+foundry/examples/build-agents-with-smolagents: examples/index
+foundry/examples/deploy-large-language-models: examples/index
+foundry/examples/deploy-meta-sam3: examples/index
+foundry/examples/deploy-nemotron-3-nano-omni: examples/index
+foundry/examples/deploy-nvidia-parakeet-asr: examples/index
+foundry/examples/deploy-smollm3: examples/index
+foundry/examples/deploy-vibevoice-asr: examples/index
+foundry/examples/deploy-vision-language-models: examples/index
+machine-learning/examples/tool-calling-agent-fine-tuning: examples/index
+
+# Historical aliases point directly to the new destinations
+azure-ai/configure: quickstart
+azure-ai/set-up: quickstart
+azure-ai/hardware: examples/index
+azure-ai/introduction: index
+azure-ai/models: catalog/index
+azure-ai/tasks: catalog/all
+azure-ai/examples/build-agents-with-smolagents: examples/index
+azure-ai/examples/deploy-large-language-models: examples/index
+azure-ai/examples/deploy-nvidia-parakeet-asr: examples/index
+azure-ai/examples/deploy-smollm3: examples/index
+azure-ai/examples/deploy-vision-language-models: examples/index
+guides/one-click-deployment-azure-ai: quickstart
+guides/one-click-deployment-azure-ml: quickstart
+
+# Catalog and agents restructure
+catalog/more: catalog/all
+catalog/featured/qwen: catalog/featured
+catalog/featured/deepseek-ai: catalog/featured
+catalog/featured/nvidia: catalog/featured
+catalog/featured/microsoft: catalog/featured
+harness/index: agents/index
+harness/integrations/codex: agents/harness/codex
+harness/integrations/hermes-agent: agents/harness/hermes-agent
+harness/integrations/opencode: agents/harness/opencode
+harness/integrations/pi: agents/harness/pi
+harness/integrations/claude-code: agents/index

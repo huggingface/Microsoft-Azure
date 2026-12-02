@@ -1,0 +1,1138 @@
+# Long-context reasoning and agentic coding with DeepSeek V4 Flash
+
+<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731" target="_blank" rel="noopener"><code>deepseek-ai/DeepSeek-V4-Flash-0731</code></a> is a 284B mixture-of-experts model with 13B parameters activated per token. It is designed for coding, tool use, reasoning, and long-running agent tasks, with a 1,048,576-token upstream context window and an MIT license.
+
+| Specification | Value |
+| --- | --- |
+| Parameters | 284B total, 13B active |
+| Foundry context | 524,288 tokens |
+| Serving engine | vLLM with DSpark speculative decoding |
+| License | MIT |
+
+The Microsoft Foundry templates use a 524,288-token context so the model and its FP8 KV cache fit within one managed-compute node. Tensor and expert parallelism distribute the mixture-of-experts layers across the selected accelerators. Three-token DSpark speculative decoding reduces decode work without changing the OpenAI-compatible interface.
+
+<hfoptions id="benchmark-runs">
+<hfoption id="4 x AMD MI300X">
+  <figure class="not-prose overflow-x-auto">
+    <svg viewBox="0 0 922 204" role="img" aria-labelledby="deepseek-v4-flash-0731-0-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+      <title id="deepseek-v4-flash-0731-0-title">4 x AMD MI300X: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
+      <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
+        <image href="https://cdn-avatars.huggingface.co/v1/production/uploads/65ff7616871b36bf84150cda/mBg2Z4Vcdt5bkjxbYJFej.png" x="8" y="11" width="24" height="24" preserveAspectRatio="xMidYMid meet"><title>AMD</title></image><text x="40" y="24">4 x AMD MI300X</text><text x="40" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">6 passing runs</text>
+        <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
+        <text x="614" y="24">Long decode<title>Long decode: 1,024 input and 4,096 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="614" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
+        <text x="716" y="24">Long prefill<title>Long prefill: 16,384 input and 128 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="716" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
+        <text x="818" y="24">Prefix cache<title>Prefix cache: 256 prompts sharing 8 prefixes of 4,096 tokens, 32 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="818" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
+      </g>
+      <line x1="0" y1="54" x2="922" y2="54" class="stroke-gray-300 dark:stroke-gray-600" />
+      <g class="group">
+        <title>DSPARK 3 PROBABILISTIC REPEAT (vLLM 0.33.0)
+Deployment template deepseek-ai--deepseek-v4-flash-0731--512k-amd-4xmi300x
+--max-model-len 524288 --kv-cache-dtype fp8 --block-size 256 --enable-expert-parallel --tensor-parallel-size 4 --distributed-executor-backend mp --max-num-seqs 512 --max-num-batched-tokens 8192 --compilation-config &#123;&quot;mode&quot;:3,&quot;cudagraph_mode&quot;:&quot;FULL_DECODE_ONLY&quot;&#125; --gpu-memory-utilization 0.95 --tokenizer-mode deepseek_v4 --tool-call-parser deepseek_v4 --enable-auto-tool-choice --reasoning-parser deepseek_v4 --reasoning-config &#123;&quot;reasoning_parser&quot;:&quot;deepseek_v4&quot;,&quot;reasoning_start_str&quot;:&quot;&quot;,&quot;reasoning_end_str&quot;:&quot;&quot;&#125; --enable-prompt-tokens-details --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;&#125;</title>
+        <rect x="0" y="62" width="922" height="22" rx="4" fill="#f59e0b" fill-opacity="0.08" />
+        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 DSPARK 3 PROBABILISTIC REPEAT</text>
+        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="366" y="77" font-size="11" fill="currentColor" font-weight="700">2,511<title>ShareGPT: 2,511 output tok/s</title></text>
+        <rect x="410" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">1,036<title>Concurrency: 1,036 output tok/s</title></text>
+        <rect x="512" y="68" width="45.9" height="10" rx="2" fill="#f59e0b" />
+        <text x="570" y="77" font-size="11" fill="currentColor">164<title>Single request: 164 tok/s per request</title></text>
+        <rect x="614" y="68" width="50.1" height="10" rx="2" fill="#f59e0b" />
+        <text x="672" y="77" font-size="11" fill="currentColor">127<title>Long decode: 127 tok/s per request</title></text>
+        <rect x="716" y="68" width="21.4" height="10" rx="2" fill="#f59e0b" />
+        <text x="774" y="77" font-size="11" fill="currentColor" font-weight="700">1.64 s<title>Long prefill: 1.64 s median TTFT, s</title></text>
+        <rect x="818" y="68" width="34.5" height="10" rx="2" fill="#f59e0b" />
+        <text x="876" y="77" font-size="11" fill="currentColor">0.48 s<title>Prefix cache: 0.48 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 3 PROBABILISTIC (vLLM 0.33.0)
+Differs from the template: same flags, different vLLM image</title>
+        <rect x="0" y="84" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="99" fill="currentColor" font-size="11.5">DSPARK 3 PROBABILISTIC</text>
+        <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="90" width="53.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="99" font-size="11" fill="currentColor">2,480<title>ShareGPT: 2,480 output tok/s</title></text>
+        <rect x="410" y="90" width="53.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="99" font-size="11" fill="currentColor">1,032<title>Concurrency: 1,032 output tok/s</title></text>
+        <rect x="512" y="90" width="41.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="99" font-size="11" fill="currentColor">146<title>Single request: 146 tok/s per request</title></text>
+        <rect x="614" y="90" width="43.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="99" font-size="11" fill="currentColor">109<title>Long decode: 109 tok/s per request</title></text>
+        <rect x="716" y="90" width="29.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="99" font-size="11" fill="currentColor">2.26 s<title>Long prefill: 2.26 s median TTFT, s</title></text>
+        <rect x="818" y="90" width="35.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="99" font-size="11" fill="currentColor">0.50 s<title>Prefix cache: 0.50 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 3 GREEDY (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;</title>
+        <rect x="0" y="106" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="121" fill="currentColor" font-size="11.5">DSPARK 3 GREEDY</text>
+        <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="112" width="49.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="121" font-size="11" fill="currentColor">2,305<title>ShareGPT: 2,305 output tok/s</title></text>
+        <rect x="410" y="112" width="50.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="121" font-size="11" fill="currentColor">968<title>Concurrency: 968 output tok/s</title></text>
+        <rect x="512" y="112" width="30.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="121" font-size="11" fill="currentColor">110<title>Single request: 110 tok/s per request</title></text>
+        <rect x="614" y="112" width="48.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="121" font-size="11" fill="currentColor">122<title>Long decode: 122 tok/s per request</title></text>
+        <rect x="716" y="112" width="21.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="121" font-size="11" fill="currentColor">1.65 s<title>Long prefill: 1.65 s median TTFT, s</title></text>
+        <rect x="818" y="112" width="36.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="121" font-size="11" fill="currentColor">0.51 s<title>Prefix cache: 0.51 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 5 PROBABILISTIC REPEAT (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;&#125;</title>
+        <rect x="0" y="128" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="143" fill="currentColor" font-size="11.5">DSPARK 5 PROBABILISTIC REPEAT</text>
+        <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="134" width="48.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="143" font-size="11" fill="currentColor">2,250<title>ShareGPT: 2,250 output tok/s</title></text>
+        <rect x="410" y="134" width="51.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="143" font-size="11" fill="currentColor">986<title>Concurrency: 986 output tok/s</title></text>
+        <rect x="512" y="134" width="51.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="143" font-size="11" fill="currentColor">185<title>Single request: 185 tok/s per request</title></text>
+        <rect x="614" y="134" width="46.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="143" font-size="11" fill="currentColor">117<title>Long decode: 117 tok/s per request</title></text>
+        <rect x="716" y="134" width="21.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="143" font-size="11" fill="currentColor">1.66 s<title>Long prefill: 1.66 s median TTFT, s</title></text>
+        <rect x="818" y="134" width="33.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="143" font-size="11" fill="currentColor" font-weight="700">0.47 s<title>Prefix cache: 0.47 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 5 PROBABILISTIC (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;&#125;</title>
+        <rect x="0" y="150" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="165" fill="currentColor" font-size="11.5">DSPARK 5 PROBABILISTIC</text>
+        <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="156" width="47.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="165" font-size="11" fill="currentColor">2,220<title>ShareGPT: 2,220 output tok/s</title></text>
+        <rect x="410" y="156" width="51.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="165" font-size="11" fill="currentColor">988<title>Concurrency: 988 output tok/s</title></text>
+        <rect x="512" y="156" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="165" font-size="11" fill="currentColor" font-weight="700">193<title>Single request: 193 tok/s per request</title></text>
+        <rect x="614" y="156" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="165" font-size="11" fill="currentColor" font-weight="700">137<title>Long decode: 137 tok/s per request</title></text>
+        <rect x="716" y="156" width="21.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="165" font-size="11" fill="currentColor">1.66 s<title>Long prefill: 1.66 s median TTFT, s</title></text>
+        <rect x="818" y="156" width="34.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="165" font-size="11" fill="currentColor">0.48 s<title>Prefix cache: 0.48 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>BASELINE (vLLM 0.33.0)
+Differs from the template: no --speculative-config</title>
+        <rect x="0" y="172" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="187" fill="currentColor" font-size="11.5">BASELINE</text>
+        <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="178" width="44.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="187" font-size="11" fill="currentColor">2,053<title>ShareGPT: 2,053 output tok/s</title></text>
+        <rect x="410" y="178" width="42.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="187" font-size="11" fill="currentColor">820<title>Concurrency: 820 output tok/s</title></text>
+        <rect x="512" y="178" width="11.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="187" font-size="11" fill="currentColor">41<title>Single request: 41 tok/s per request</title></text>
+        <rect x="614" y="178" width="20.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="187" font-size="11" fill="currentColor">52<title>Long decode: 52 tok/s per request</title></text>
+        <rect x="716" y="178" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="187" font-size="11" fill="currentColor">4.15 s<title>Long prefill: 4.15 s median TTFT, s</title></text>
+        <rect x="818" y="178" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="187" font-size="11" fill="currentColor">0.75 s<title>Prefix cache: 0.75 s median TTFT, s</title></text>
+      </g>
+    </svg>
+  </figure>
+</hfoption>
+<hfoption id="8 x AMD MI300X">
+  <figure class="not-prose overflow-x-auto">
+    <svg viewBox="0 0 922 204" role="img" aria-labelledby="deepseek-v4-flash-0731-1-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+      <title id="deepseek-v4-flash-0731-1-title">8 x AMD MI300X: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
+      <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
+        <image href="https://cdn-avatars.huggingface.co/v1/production/uploads/65ff7616871b36bf84150cda/mBg2Z4Vcdt5bkjxbYJFej.png" x="8" y="11" width="24" height="24" preserveAspectRatio="xMidYMid meet"><title>AMD</title></image><text x="40" y="24">8 x AMD MI300X</text><text x="40" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">6 passing runs</text>
+        <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
+        <text x="614" y="24">Long decode<title>Long decode: 1,024 input and 4,096 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="614" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
+        <text x="716" y="24">Long prefill<title>Long prefill: 16,384 input and 128 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="716" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
+        <text x="818" y="24">Prefix cache<title>Prefix cache: 256 prompts sharing 8 prefixes of 4,096 tokens, 32 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="818" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
+      </g>
+      <line x1="0" y1="54" x2="922" y2="54" class="stroke-gray-300 dark:stroke-gray-600" />
+      <g class="group">
+        <title>DSPARK 3 PROBABILISTIC REPEAT (vLLM 0.33.0)
+Deployment template deepseek-ai--deepseek-v4-flash-0731--512k-amd-8xmi300x
+--max-model-len 524288 --kv-cache-dtype fp8 --block-size 256 --enable-expert-parallel --tensor-parallel-size 8 --data-parallel-size 1 --distributed-executor-backend mp --max-num-seqs 512 --max-num-batched-tokens 8192 --compilation-config &#123;&quot;mode&quot;:3,&quot;cudagraph_mode&quot;:&quot;FULL_DECODE_ONLY&quot;&#125; --gpu-memory-utilization 0.95 --tokenizer-mode deepseek_v4 --tool-call-parser deepseek_v4 --enable-auto-tool-choice --reasoning-parser deepseek_v4 --reasoning-config &#123;&quot;reasoning_parser&quot;:&quot;deepseek_v4&quot;,&quot;reasoning_start_str&quot;:&quot;&quot;,&quot;reasoning_end_str&quot;:&quot;&quot;&#125; --enable-prompt-tokens-details --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;&#125;</title>
+        <rect x="0" y="62" width="922" height="22" rx="4" fill="#f59e0b" fill-opacity="0.08" />
+        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 DSPARK 3 PROBABILISTIC REPEAT</text>
+        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="366" y="77" font-size="11" fill="currentColor" font-weight="700">2,789<title>ShareGPT: 2,789 output tok/s</title></text>
+        <rect x="410" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">1,195<title>Concurrency: 1,195 output tok/s</title></text>
+        <rect x="512" y="68" width="49.1" height="10" rx="2" fill="#f59e0b" />
+        <text x="570" y="77" font-size="11" fill="currentColor">156<title>Single request: 156 tok/s per request</title></text>
+        <rect x="614" y="68" width="49.6" height="10" rx="2" fill="#f59e0b" />
+        <text x="672" y="77" font-size="11" fill="currentColor">154<title>Long decode: 154 tok/s per request</title></text>
+        <rect x="716" y="68" width="22.7" height="10" rx="2" fill="#f59e0b" />
+        <text x="774" y="77" font-size="11" fill="currentColor">1.49 s<title>Long prefill: 1.49 s median TTFT, s</title></text>
+        <rect x="818" y="68" width="52.2" height="10" rx="2" fill="#f59e0b" />
+        <text x="876" y="77" font-size="11" fill="currentColor">0.50 s<title>Prefix cache: 0.50 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 3 PROBABILISTIC (vLLM 0.33.0)
+Differs from the template: same flags, different vLLM image</title>
+        <rect x="0" y="84" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="99" fill="currentColor" font-size="11.5">DSPARK 3 PROBABILISTIC</text>
+        <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="90" width="53.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="99" font-size="11" fill="currentColor">2,786<title>ShareGPT: 2,786 output tok/s</title></text>
+        <rect x="410" y="90" width="53.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="99" font-size="11" fill="currentColor">1,185<title>Concurrency: 1,185 output tok/s</title></text>
+        <rect x="512" y="90" width="48.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="99" font-size="11" fill="currentColor">156<title>Single request: 156 tok/s per request</title></text>
+        <rect x="614" y="90" width="45.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="99" font-size="11" fill="currentColor">142<title>Long decode: 142 tok/s per request</title></text>
+        <rect x="716" y="90" width="22.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="99" font-size="11" fill="currentColor">1.49 s<title>Long prefill: 1.49 s median TTFT, s</title></text>
+        <rect x="818" y="90" width="51.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="99" font-size="11" fill="currentColor" font-weight="700">0.49 s<title>Prefix cache: 0.49 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 3 GREEDY (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;</title>
+        <rect x="0" y="106" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="121" fill="currentColor" font-size="11.5">DSPARK 3 GREEDY</text>
+        <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="112" width="50.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="121" font-size="11" fill="currentColor">2,597<title>ShareGPT: 2,597 output tok/s</title></text>
+        <rect x="410" y="112" width="49.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="121" font-size="11" fill="currentColor">1,103<title>Concurrency: 1,103 output tok/s</title></text>
+        <rect x="512" y="112" width="49.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="121" font-size="11" fill="currentColor">159<title>Single request: 159 tok/s per request</title></text>
+        <rect x="614" y="112" width="46.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="121" font-size="11" fill="currentColor">145<title>Long decode: 145 tok/s per request</title></text>
+        <rect x="716" y="112" width="22.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="121" font-size="11" fill="currentColor" font-weight="700">1.49 s<title>Long prefill: 1.49 s median TTFT, s</title></text>
+        <rect x="818" y="112" width="53.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="121" font-size="11" fill="currentColor">0.50 s<title>Prefix cache: 0.50 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 5 PROBABILISTIC (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;&#125;</title>
+        <rect x="0" y="128" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="143" fill="currentColor" font-size="11.5">DSPARK 5 PROBABILISTIC</text>
+        <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="134" width="47.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="143" font-size="11" fill="currentColor">2,474<title>ShareGPT: 2,474 output tok/s</title></text>
+        <rect x="410" y="134" width="50.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="143" font-size="11" fill="currentColor">1,111<title>Concurrency: 1,111 output tok/s</title></text>
+        <rect x="512" y="134" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="143" font-size="11" fill="currentColor" font-weight="700">172<title>Single request: 172 tok/s per request</title></text>
+        <rect x="614" y="134" width="45.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="143" font-size="11" fill="currentColor">142<title>Long decode: 142 tok/s per request</title></text>
+        <rect x="716" y="134" width="22.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="143" font-size="11" fill="currentColor">1.50 s<title>Long prefill: 1.50 s median TTFT, s</title></text>
+        <rect x="818" y="134" width="52.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="143" font-size="11" fill="currentColor">0.50 s<title>Prefix cache: 0.50 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>BASELINE (vLLM 0.33.0)
+Differs from the template: no --speculative-config</title>
+        <rect x="0" y="150" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="165" fill="currentColor" font-size="11.5">BASELINE</text>
+        <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="156" width="45.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="165" font-size="11" fill="currentColor">2,324<title>ShareGPT: 2,324 output tok/s</title></text>
+        <rect x="410" y="156" width="41.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="165" font-size="11" fill="currentColor">913<title>Concurrency: 913 output tok/s</title></text>
+        <rect x="512" y="156" width="13.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="165" font-size="11" fill="currentColor">42<title>Single request: 42 tok/s per request</title></text>
+        <rect x="614" y="156" width="17.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="165" font-size="11" fill="currentColor">54<title>Long decode: 54 tok/s per request</title></text>
+        <rect x="716" y="156" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="165" font-size="11" fill="currentColor">3.53 s<title>Long prefill: 3.53 s median TTFT, s</title></text>
+        <rect x="818" y="156" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="165" font-size="11" fill="currentColor">0.51 s<title>Prefix cache: 0.51 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 5 GREEDY (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;</title>
+        <rect x="0" y="172" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="187" fill="currentColor" font-size="11.5">DSPARK 5 GREEDY</text>
+        <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="178" width="43.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="187" font-size="11" fill="currentColor">2,258<title>ShareGPT: 2,258 output tok/s</title></text>
+        <rect x="410" y="178" width="47.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="187" font-size="11" fill="currentColor">1,059<title>Concurrency: 1,059 output tok/s</title></text>
+        <rect x="512" y="178" width="44.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="187" font-size="11" fill="currentColor">142<title>Single request: 142 tok/s per request</title></text>
+        <rect x="614" y="178" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="187" font-size="11" fill="currentColor" font-weight="700">168<title>Long decode: 168 tok/s per request</title></text>
+        <rect x="716" y="178" width="22.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="187" font-size="11" fill="currentColor">1.50 s<title>Long prefill: 1.50 s median TTFT, s</title></text>
+        <rect x="818" y="178" width="51.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="187" font-size="11" fill="currentColor">0.49 s<title>Prefix cache: 0.49 s median TTFT, s</title></text>
+      </g>
+    </svg>
+  </figure>
+</hfoption>
+<hfoption id="8 x NVIDIA H100">
+  <figure class="not-prose overflow-x-auto">
+    <svg viewBox="0 0 922 556" role="img" aria-labelledby="deepseek-v4-flash-0731-2-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+      <title id="deepseek-v4-flash-0731-2-title">8 x NVIDIA H100: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
+      <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
+        <image href="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" x="8" y="11" width="24" height="24" preserveAspectRatio="xMidYMid meet"><title>NVIDIA</title></image><text x="40" y="24">8 x NVIDIA H100</text><text x="40" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">22 passing runs</text>
+        <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
+        <text x="614" y="24">Long decode<title>Long decode: 1,024 input and 4,096 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="614" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
+        <text x="716" y="24">Long prefill<title>Long prefill: 16,384 input and 128 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="716" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
+        <text x="818" y="24">Prefix cache<title>Prefix cache: 256 prompts sharing 8 prefixes of 4,096 tokens, 32 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="818" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
+      </g>
+      <line x1="0" y1="54" x2="922" y2="54" class="stroke-gray-300 dark:stroke-gray-600" />
+      <g class="group">
+        <title>DSPARK 3 GREEDY (vLLM 0.33.0)
+Deployment template deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-8xh100
+--kv-cache-dtype fp8 --block-size 256 --tensor-parallel-size 8 --max-model-len 524288 --tokenizer-mode deepseek_v4 --tool-call-parser deepseek_v4 --enable-auto-tool-choice --reasoning-parser deepseek_v4 --enable-prompt-tokens-details --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;</title>
+        <rect x="0" y="62" width="922" height="22" rx="4" fill="#f59e0b" fill-opacity="0.08" />
+        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 DSPARK 3 GREEDY</text>
+        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="68" width="50.1" height="10" rx="2" fill="#f59e0b" />
+        <text x="366" y="77" font-size="11" fill="currentColor">4,273<title>ShareGPT: 4,273 output tok/s</title></text>
+        <rect x="410" y="68" width="43.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="468" y="77" font-size="11" fill="currentColor">1,566<title>Concurrency: 1,566 output tok/s</title></text>
+        <rect x="512" y="68" width="35.4" height="10" rx="2" fill="#f59e0b" />
+        <text x="570" y="77" font-size="11" fill="currentColor">329<title>Single request: 329 tok/s per request</title></text>
+        <rect x="614" y="68" width="42.6" height="10" rx="2" fill="#f59e0b" />
+        <text x="672" y="77" font-size="11" fill="currentColor">306<title>Long decode: 306 tok/s per request</title></text>
+        <rect x="716" y="68" width="21.2" height="10" rx="2" fill="#f59e0b" />
+        <text x="774" y="77" font-size="11" fill="currentColor" font-weight="700">0.78 s<title>Long prefill: 0.78 s median TTFT, s</title></text>
+        <rect x="818" y="68" width="31.1" height="10" rx="2" fill="#f59e0b" />
+        <text x="876" y="77" font-size="11" fill="currentColor">0.26 s<title>Prefix cache: 0.26 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>NO REMOTE CODE (vLLM 0.25.1)
+Differs from the template: --no-enable-flashinfer-autotune; no --enable-prompt-tokens-details; no --speculative-config</title>
+        <rect x="0" y="84" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="99" fill="currentColor" font-size="11.5">NO REMOTE CODE</text>
+        <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">4,601<title>ShareGPT: 4,601 output tok/s</title></text>
+        <rect x="410" y="90" width="42.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="99" font-size="11" fill="currentColor">1,563<title>Concurrency: 1,563 output tok/s</title></text>
+        <text x="512" y="99" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="90" width="18.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="99" font-size="11" fill="currentColor">132<title>Long decode: 132 tok/s per request</title></text>
+        <rect x="716" y="90" width="46.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="99" font-size="11" fill="currentColor">1.72 s<title>Long prefill: 1.72 s median TTFT, s</title></text>
+        <rect x="818" y="90" width="19.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="99" font-size="11" fill="currentColor">0.16 s<title>Prefix cache: 0.16 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>CHUNKED PREFILL + PREFIX CACHING (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --enable-chunked-prefill; --enable-prefix-caching; no --enable-prompt-tokens-details; no --speculative-config</title>
+        <rect x="0" y="106" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="121" fill="currentColor" font-size="11.5">CHUNKED PREFILL + PREFIX CACHI…</text>
+        <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="112" width="53.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="121" font-size="11" fill="currentColor">4,566<title>ShareGPT: 4,566 output tok/s</title></text>
+        <rect x="410" y="112" width="42.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="121" font-size="11" fill="currentColor">1,540<title>Concurrency: 1,540 output tok/s</title></text>
+        <text x="512" y="121" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="112" width="18.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="121" font-size="11" fill="currentColor">133<title>Long decode: 133 tok/s per request</title></text>
+        <rect x="716" y="112" width="46.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="121" font-size="11" fill="currentColor">1.72 s<title>Long prefill: 1.72 s median TTFT, s</title></text>
+        <rect x="818" y="112" width="18.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="121" font-size="11" fill="currentColor">0.15 s<title>Prefix cache: 0.15 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>NO REMOTE CODE + PC + CP (vLLM 0.25.1)
+Differs from the template: --enable-prefix-caching; --enable-chunked-prefill; no --enable-prompt-tokens-details; no --speculative-config</title>
+        <rect x="0" y="128" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="143" fill="currentColor" font-size="11.5">NO REMOTE CODE + PC + CP</text>
+        <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="134" width="52.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="143" font-size="11" fill="currentColor">4,505<title>ShareGPT: 4,505 output tok/s</title></text>
+        <rect x="410" y="134" width="41.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="143" font-size="11" fill="currentColor">1,525<title>Concurrency: 1,525 output tok/s</title></text>
+        <text x="512" y="143" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="134" width="18.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="143" font-size="11" fill="currentColor">132<title>Long decode: 132 tok/s per request</title></text>
+        <rect x="716" y="134" width="46.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="143" font-size="11" fill="currentColor">1.72 s<title>Long prefill: 1.72 s median TTFT, s</title></text>
+        <rect x="818" y="134" width="19.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="143" font-size="11" fill="currentColor">0.16 s<title>Prefix cache: 0.16 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>EXPERT PARALLEL + CHUNKED PREFILL + PREFIX CACHING (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --enable-expert-parallel; --enable-chunked-prefill; --enable-prefix-caching; no --enable-prompt-tokens-details; no --speculative-config</title>
+        <rect x="0" y="150" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="165" fill="currentColor" font-size="11.5">EXPERT PARALLEL + CHUNKED PREF…</text>
+        <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="156" width="50.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="165" font-size="11" fill="currentColor">4,337<title>ShareGPT: 4,337 output tok/s</title></text>
+        <rect x="410" y="156" width="41.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="165" font-size="11" fill="currentColor">1,498<title>Concurrency: 1,498 output tok/s</title></text>
+        <text x="512" y="165" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="156" width="16.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="165" font-size="11" fill="currentColor">119<title>Long decode: 119 tok/s per request</title></text>
+        <rect x="716" y="156" width="53.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="165" font-size="11" fill="currentColor">1.97 s<title>Long prefill: 1.97 s median TTFT, s</title></text>
+        <rect x="818" y="156" width="16.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="165" font-size="11" fill="currentColor">0.14 s<title>Prefix cache: 0.14 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>CHUNKED PREFILL + PREFIX CACHING + AUTOTUNE (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --enable-chunked-prefill; --enable-prefix-caching; no --enable-prompt-tokens-details; no --speculative-config</title>
+        <rect x="0" y="172" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="187" fill="currentColor" font-size="11.5">CHUNKED PREFILL + PREFIX CACHI…</text>
+        <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="178" width="50.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="187" font-size="11" fill="currentColor">4,308<title>ShareGPT: 4,308 output tok/s</title></text>
+        <rect x="410" y="178" width="41.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="187" font-size="11" fill="currentColor">1,511<title>Concurrency: 1,511 output tok/s</title></text>
+        <text x="512" y="187" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="178" width="18.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="187" font-size="11" fill="currentColor">132<title>Long decode: 132 tok/s per request</title></text>
+        <rect x="716" y="178" width="46.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="187" font-size="11" fill="currentColor">1.72 s<title>Long prefill: 1.72 s median TTFT, s</title></text>
+        <rect x="818" y="178" width="17.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="187" font-size="11" fill="currentColor">0.14 s<title>Prefix cache: 0.14 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>EXPERT PARALLEL + CHUNKED PREFILL + PREFIX CACHING + AUTOTUNE (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --enable-expert-parallel; --enable-chunked-prefill; --enable-prefix-caching; no --enable-prompt-tokens-details; no --speculative-config</title>
+        <rect x="0" y="194" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="209" fill="currentColor" font-size="11.5">EXPERT PARALLEL + CHUNKED PREF…</text>
+        <text x="294" y="209" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="200" width="49.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="209" font-size="11" fill="currentColor">4,241<title>ShareGPT: 4,241 output tok/s</title></text>
+        <rect x="410" y="200" width="41.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="209" font-size="11" fill="currentColor">1,504<title>Concurrency: 1,504 output tok/s</title></text>
+        <text x="512" y="209" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="200" width="16.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="209" font-size="11" fill="currentColor">119<title>Long decode: 119 tok/s per request</title></text>
+        <rect x="716" y="200" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="209" font-size="11" fill="currentColor">1.98 s<title>Long prefill: 1.98 s median TTFT, s</title></text>
+        <rect x="818" y="200" width="15.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="209" font-size="11" fill="currentColor">0.13 s<title>Prefix cache: 0.13 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>NO REMOTE CODE + EP + PC + CP (vLLM 0.25.1)
+Differs from the template: --enable-expert-parallel; --enable-prefix-caching; --enable-chunked-prefill; no --enable-prompt-tokens-details; no --speculative-config</title>
+        <rect x="0" y="216" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="231" fill="currentColor" font-size="11.5">NO REMOTE CODE + EP + PC + CP</text>
+        <text x="294" y="231" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="222" width="48.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="231" font-size="11" fill="currentColor">4,140<title>ShareGPT: 4,140 output tok/s</title></text>
+        <rect x="410" y="222" width="40.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="231" font-size="11" fill="currentColor">1,486<title>Concurrency: 1,486 output tok/s</title></text>
+        <text x="512" y="231" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="222" width="16.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="231" font-size="11" fill="currentColor">118<title>Long decode: 118 tok/s per request</title></text>
+        <rect x="716" y="222" width="53.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="231" font-size="11" fill="currentColor">1.97 s<title>Long prefill: 1.97 s median TTFT, s</title></text>
+        <rect x="818" y="222" width="15.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="231" font-size="11" fill="currentColor">0.13 s<title>Prefix cache: 0.13 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>EXPERT PARALLEL (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --enable-expert-parallel; no --enable-prompt-tokens-details; no --speculative-config</title>
+        <rect x="0" y="238" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="253" fill="currentColor" font-size="11.5">EXPERT PARALLEL</text>
+        <text x="294" y="253" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="244" width="48.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="253" font-size="11" fill="currentColor">4,140<title>ShareGPT: 4,140 output tok/s</title></text>
+        <rect x="410" y="244" width="41.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="253" font-size="11" fill="currentColor">1,505<title>Concurrency: 1,505 output tok/s</title></text>
+        <text x="512" y="253" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="244" width="16.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="253" font-size="11" fill="currentColor">119<title>Long decode: 119 tok/s per request</title></text>
+        <rect x="716" y="244" width="53.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="253" font-size="11" fill="currentColor">1.97 s<title>Long prefill: 1.97 s median TTFT, s</title></text>
+        <rect x="818" y="244" width="15.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="253" font-size="11" fill="currentColor" font-weight="700">0.12 s<title>Prefix cache: 0.12 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 5 GREEDY (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;</title>
+        <rect x="0" y="260" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="275" fill="currentColor" font-size="11.5">DSPARK 5 GREEDY</text>
+        <text x="294" y="275" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="266" width="45.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="275" font-size="11" fill="currentColor">3,858<title>ShareGPT: 3,858 output tok/s</title></text>
+        <rect x="410" y="266" width="43.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="275" font-size="11" fill="currentColor">1,575<title>Concurrency: 1,575 output tok/s</title></text>
+        <rect x="512" y="266" width="38.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="275" font-size="11" fill="currentColor">363<title>Single request: 363 tok/s per request</title></text>
+        <rect x="614" y="266" width="44.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="275" font-size="11" fill="currentColor">316<title>Long decode: 316 tok/s per request</title></text>
+        <rect x="716" y="266" width="22.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="275" font-size="11" fill="currentColor">0.81 s<title>Long prefill: 0.81 s median TTFT, s</title></text>
+        <rect x="818" y="266" width="52.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="275" font-size="11" fill="currentColor">0.43 s<title>Prefix cache: 0.43 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>BASELINE 1M (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --max-model-len 1048576; --no-enable-flashinfer-autotune; no --enable-prompt-tokens-details; no --speculative-config</title>
+        <rect x="0" y="282" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="297" fill="currentColor" font-size="11.5">BASELINE 1M</text>
+        <text x="294" y="297" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="288" width="42.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="297" font-size="11" fill="currentColor">3,609<title>ShareGPT: 3,609 output tok/s</title></text>
+        <rect x="410" y="288" width="36.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="297" font-size="11" fill="currentColor">1,333<title>Concurrency: 1,333 output tok/s</title></text>
+        <text x="512" y="297" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="288" width="17.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="297" font-size="11" fill="currentColor">127<title>Long decode: 127 tok/s per request</title></text>
+        <rect x="716" y="288" width="47.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="297" font-size="11" fill="currentColor">1.73 s<title>Long prefill: 1.73 s median TTFT, s</title></text>
+        <rect x="818" y="288" width="16.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="297" font-size="11" fill="currentColor">0.13 s<title>Prefix cache: 0.13 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK-5 393K (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --max-model-len 393216; --gpu-memory-utilization 0.85; --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;; no --enable-prompt-tokens-details</title>
+        <rect x="0" y="304" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="319" fill="currentColor" font-size="11.5">DSPARK-5 393K</text>
+        <text x="294" y="319" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="310" width="40.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="319" font-size="11" fill="currentColor">3,406<title>ShareGPT: 3,406 output tok/s</title></text>
+        <rect x="410" y="310" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="319" font-size="11" fill="currentColor" font-weight="700">1,967<title>Concurrency: 1,967 output tok/s</title></text>
+        <text x="512" y="319" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="310" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="319" font-size="11" fill="currentColor" font-weight="700">388<title>Long decode: 388 tok/s per request</title></text>
+        <rect x="716" y="310" width="23.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="319" font-size="11" fill="currentColor">0.85 s<title>Long prefill: 0.85 s median TTFT, s</title></text>
+        <rect x="818" y="310" width="43.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="319" font-size="11" fill="currentColor">0.36 s<title>Prefix cache: 0.36 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK-7 393K BATCH 8192 (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --max-model-len 393216; --gpu-memory-utilization 0.85; --max-num-batched-tokens 8192; --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;; no --enable-prompt-tokens-details</title>
+        <rect x="0" y="326" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="341" fill="currentColor" font-size="11.5">DSPARK-7 393K BATCH 8192</text>
+        <text x="294" y="341" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="332" width="39.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="341" font-size="11" fill="currentColor">3,355<title>ShareGPT: 3,355 output tok/s</title></text>
+        <rect x="410" y="332" width="46.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="341" font-size="11" fill="currentColor">1,676<title>Concurrency: 1,676 output tok/s</title></text>
+        <text x="512" y="341" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="332" width="53.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="341" font-size="11" fill="currentColor">387<title>Long decode: 387 tok/s per request</title></text>
+        <rect x="716" y="332" width="47.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="341" font-size="11" fill="currentColor">1.75 s<title>Long prefill: 1.75 s median TTFT, s</title></text>
+        <rect x="818" y="332" width="38.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="341" font-size="11" fill="currentColor">0.32 s<title>Prefix cache: 0.32 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 7 GREEDY (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;</title>
+        <rect x="0" y="348" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="363" fill="currentColor" font-size="11.5">DSPARK 7 GREEDY</text>
+        <text x="294" y="363" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="354" width="39.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="363" font-size="11" fill="currentColor">3,337<title>ShareGPT: 3,337 output tok/s</title></text>
+        <rect x="410" y="354" width="41.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="363" font-size="11" fill="currentColor">1,493<title>Concurrency: 1,493 output tok/s</title></text>
+        <rect x="512" y="354" width="35.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="363" font-size="11" fill="currentColor">331<title>Single request: 331 tok/s per request</title></text>
+        <rect x="614" y="354" width="43.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="363" font-size="11" fill="currentColor">312<title>Long decode: 312 tok/s per request</title></text>
+        <rect x="716" y="354" width="22.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="363" font-size="11" fill="currentColor">0.81 s<title>Long prefill: 0.81 s median TTFT, s</title></text>
+        <rect x="818" y="354" width="53.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="363" font-size="11" fill="currentColor">0.44 s<title>Prefix cache: 0.44 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>EXPERT PARALLEL + DSPARK-7 393K (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; --max-model-len 393216; --gpu-memory-utilization 0.85; --enable-expert-parallel; --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;; no --enable-prompt-tokens-details</title>
+        <rect x="0" y="370" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="385" fill="currentColor" font-size="11.5">EXPERT PARALLEL + DSPARK-7 393K</text>
+        <text x="294" y="385" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="376" width="38.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="385" font-size="11" fill="currentColor">3,281<title>ShareGPT: 3,281 output tok/s</title></text>
+        <rect x="410" y="376" width="44.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="385" font-size="11" fill="currentColor">1,626<title>Concurrency: 1,626 output tok/s</title></text>
+        <text x="512" y="385" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="376" width="46.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="385" font-size="11" fill="currentColor">336<title>Long decode: 336 tok/s per request</title></text>
+        <rect x="716" y="376" width="39.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="385" font-size="11" fill="currentColor">1.45 s<title>Long prefill: 1.45 s median TTFT, s</title></text>
+        <rect x="818" y="376" width="38.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="385" font-size="11" fill="currentColor">0.32 s<title>Prefix cache: 0.32 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 3 PROBABILISTIC (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;&#125;</title>
+        <rect x="0" y="392" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="407" fill="currentColor" font-size="11.5">DSPARK 3 PROBABILISTIC</text>
+        <text x="294" y="407" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="398" width="36.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="407" font-size="11" fill="currentColor">3,138<title>ShareGPT: 3,138 output tok/s</title></text>
+        <rect x="410" y="398" width="45.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="407" font-size="11" fill="currentColor">1,654<title>Concurrency: 1,654 output tok/s</title></text>
+        <rect x="512" y="398" width="36.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="407" font-size="11" fill="currentColor">342<title>Single request: 342 tok/s per request</title></text>
+        <rect x="614" y="398" width="42.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="407" font-size="11" fill="currentColor">303<title>Long decode: 303 tok/s per request</title></text>
+        <rect x="716" y="398" width="27.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="407" font-size="11" fill="currentColor">1.02 s<title>Long prefill: 1.02 s median TTFT, s</title></text>
+        <rect x="818" y="398" width="34.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="407" font-size="11" fill="currentColor">0.29 s<title>Prefix cache: 0.29 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>BASELINE (vLLM 0.33.0)
+Differs from the template: no --speculative-config</title>
+        <rect x="0" y="414" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="429" fill="currentColor" font-size="11.5">BASELINE</text>
+        <text x="294" y="429" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="420" width="33.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="429" font-size="11" fill="currentColor">2,877<title>ShareGPT: 2,877 output tok/s</title></text>
+        <rect x="410" y="420" width="38.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="429" font-size="11" fill="currentColor">1,395<title>Concurrency: 1,395 output tok/s</title></text>
+        <rect x="512" y="420" width="15.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="429" font-size="11" fill="currentColor">147<title>Single request: 147 tok/s per request</title></text>
+        <rect x="614" y="420" width="18.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="429" font-size="11" fill="currentColor">131<title>Long decode: 131 tok/s per request</title></text>
+        <rect x="716" y="420" width="36.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="429" font-size="11" fill="currentColor">1.34 s<title>Long prefill: 1.34 s median TTFT, s</title></text>
+        <rect x="818" y="420" width="36.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="429" font-size="11" fill="currentColor">0.30 s<title>Prefix cache: 0.30 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK-7 393K (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --max-model-len 393216; --no-enable-flashinfer-autotune; --gpu-memory-utilization 0.85; --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;; no --enable-prompt-tokens-details</title>
+        <rect x="0" y="436" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="451" fill="currentColor" font-size="11.5">DSPARK-7 393K</text>
+        <text x="294" y="451" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="442" width="31.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="451" font-size="11" fill="currentColor">2,676<title>ShareGPT: 2,676 output tok/s</title></text>
+        <rect x="410" y="442" width="45.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="451" font-size="11" fill="currentColor">1,663<title>Concurrency: 1,663 output tok/s</title></text>
+        <text x="512" y="451" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="442" width="52.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="451" font-size="11" fill="currentColor">377<title>Long decode: 377 tok/s per request</title></text>
+        <rect x="716" y="442" width="48.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="451" font-size="11" fill="currentColor">1.77 s<title>Long prefill: 1.77 s median TTFT, s</title></text>
+        <rect x="818" y="442" width="37.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="451" font-size="11" fill="currentColor">0.31 s<title>Prefix cache: 0.31 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>BASELINE 512K (vLLM 0.33.0)
+Differs from the template: no --speculative-config</title>
+        <rect x="0" y="458" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="473" fill="currentColor" font-size="11.5">BASELINE 512K</text>
+        <text x="294" y="473" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="464" width="26.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="473" font-size="11" fill="currentColor">2,277<title>ShareGPT: 2,277 output tok/s</title></text>
+        <rect x="410" y="464" width="37.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="473" font-size="11" fill="currentColor">1,372<title>Concurrency: 1,372 output tok/s</title></text>
+        <rect x="512" y="464" width="15.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="473" font-size="11" fill="currentColor">148<title>Single request: 148 tok/s per request</title></text>
+        <rect x="614" y="464" width="18.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="473" font-size="11" fill="currentColor">131<title>Long decode: 131 tok/s per request</title></text>
+        <rect x="716" y="464" width="39.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="473" font-size="11" fill="currentColor">1.45 s<title>Long prefill: 1.45 s median TTFT, s</title></text>
+        <rect x="818" y="464" width="36.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="473" font-size="11" fill="currentColor">0.30 s<title>Prefix cache: 0.30 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>BASELINE (vLLM 0.25.1)
+Differs from the template: --trust-remote-code; --no-enable-flashinfer-autotune; no --enable-prompt-tokens-details; no --speculative-config</title>
+        <rect x="0" y="480" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="495" fill="currentColor" font-size="11.5">BASELINE</text>
+        <text x="294" y="495" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.25.1</text>
+        <rect x="308" y="486" width="21.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="495" font-size="11" fill="currentColor">1,821<title>ShareGPT: 1,821 output tok/s</title></text>
+        <rect x="410" y="486" width="41.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="495" font-size="11" fill="currentColor">1,510<title>Concurrency: 1,510 output tok/s</title></text>
+        <text x="512" y="495" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="486" width="18.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="495" font-size="11" fill="currentColor">132<title>Long decode: 132 tok/s per request</title></text>
+        <rect x="716" y="486" width="46.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="495" font-size="11" fill="currentColor">1.72 s<title>Long prefill: 1.72 s median TTFT, s</title></text>
+        <rect x="818" y="486" width="19.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="495" font-size="11" fill="currentColor">0.16 s<title>Prefix cache: 0.16 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 7 PROBABILISTIC (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;&#125;</title>
+        <rect x="0" y="502" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="517" fill="currentColor" font-size="11.5">DSPARK 7 PROBABILISTIC</text>
+        <text x="294" y="517" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="508" width="21.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="517" font-size="11" fill="currentColor">1,797<title>ShareGPT: 1,797 output tok/s</title></text>
+        <rect x="410" y="508" width="44.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="517" font-size="11" fill="currentColor">1,617<title>Concurrency: 1,617 output tok/s</title></text>
+        <rect x="512" y="508" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="517" font-size="11" fill="currentColor" font-weight="700">503<title>Single request: 503 tok/s per request</title></text>
+        <rect x="614" y="508" width="42.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="517" font-size="11" fill="currentColor">307<title>Long decode: 307 tok/s per request</title></text>
+        <rect x="716" y="508" width="25.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="517" font-size="11" fill="currentColor">0.92 s<title>Long prefill: 0.92 s median TTFT, s</title></text>
+        <rect x="818" y="508" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="517" font-size="11" fill="currentColor">0.45 s<title>Prefix cache: 0.45 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 5 PROBABILISTIC (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;&#125;</title>
+        <rect x="0" y="524" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="539" fill="currentColor" font-size="11.5">DSPARK 5 PROBABILISTIC</text>
+        <text x="294" y="539" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="530" width="15.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="539" font-size="11" fill="currentColor">1,325<title>ShareGPT: 1,325 output tok/s</title></text>
+        <rect x="410" y="530" width="45.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="539" font-size="11" fill="currentColor">1,672<title>Concurrency: 1,672 output tok/s</title></text>
+        <rect x="512" y="530" width="48.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="539" font-size="11" fill="currentColor">452<title>Single request: 452 tok/s per request</title></text>
+        <rect x="614" y="530" width="45.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="539" font-size="11" fill="currentColor">330<title>Long decode: 330 tok/s per request</title></text>
+        <rect x="716" y="530" width="22.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="539" font-size="11" fill="currentColor">0.82 s<title>Long prefill: 0.82 s median TTFT, s</title></text>
+        <rect x="818" y="530" width="53.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="539" font-size="11" fill="currentColor">0.44 s<title>Prefix cache: 0.44 s median TTFT, s</title></text>
+      </g>
+    </svg>
+  </figure>
+</hfoption>
+<hfoption id="2 x NVIDIA H200">
+  <figure class="not-prose overflow-x-auto">
+    <svg viewBox="0 0 922 402" role="img" aria-labelledby="deepseek-v4-flash-0731-3-title" class="min-w-[760px] text-gray-700 dark:text-gray-300" style="width: 100%; height: auto;">
+      <title id="deepseek-v4-flash-0731-3-title">2 x NVIDIA H200: every passing benchmark run by workload, the deployment template run marked with a trophy</title>
+      <g fill="currentColor" font-size="12" font-weight="600" text-anchor="start">
+        <image href="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" x="8" y="11" width="24" height="24" preserveAspectRatio="xMidYMid meet"><title>NVIDIA</title></image><text x="40" y="24">2 x NVIDIA H200</text><text x="40" y="42" font-size="11" font-weight="400" class="fill-gray-500 dark:fill-gray-400">15 passing runs</text>
+        <text x="308" y="24">ShareGPT<title>ShareGPT: 1,000 ShareGPT prompts sent at once, no concurrency cap, median across repetitions with vllm bench serve</title></text><text x="308" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="410" y="24">Concurrency<title>Concurrency: 512 prompts, 1,024 input and about 256 output tokens, 64 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="410" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">output tok/s ↑<title>output tok/s, higher is better</title></text>
+        <text x="512" y="24">Single request<title>Single request: 1,024 input and 2,048 output tokens, one request at a time, median across repetitions with vllm bench serve</title></text><text x="512" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
+        <text x="614" y="24">Long decode<title>Long decode: 1,024 input and 4,096 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="614" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">tok/s per request ↑<title>tok/s per request, higher is better</title></text>
+        <text x="716" y="24">Long prefill<title>Long prefill: 16,384 input and 128 output tokens, 4 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="716" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
+        <text x="818" y="24">Prefix cache<title>Prefix cache: 256 prompts sharing 8 prefixes of 4,096 tokens, 32 concurrent requests, median across repetitions with vllm bench serve</title></text><text x="818" y="42" font-size="10" font-weight="400" class="fill-gray-500 dark:fill-gray-400">median TTFT, s ↓<title>median TTFT, s, lower is better</title></text>
+      </g>
+      <line x1="0" y1="54" x2="922" y2="54" class="stroke-gray-300 dark:stroke-gray-600" />
+      <g class="group">
+        <title>DSPARK 3 PROBABILISTIC REPEAT (vLLM 0.33.0)
+Deployment template deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-2xh200
+--tensor-parallel-size 2 --max-model-len 524288 --kv-cache-dtype fp8 --block-size 256 --tokenizer-mode deepseek_v4 --tool-call-parser deepseek_v4 --enable-auto-tool-choice --reasoning-parser deepseek_v4 --enable-prompt-tokens-details --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;&#125;</title>
+        <rect x="0" y="62" width="922" height="22" rx="4" fill="#f59e0b" fill-opacity="0.08" />
+        <text x="8" y="77" fill="currentColor" font-size="11.5" font-weight="700">🏆 DSPARK 3 PROBABILISTIC REPEAT</text>
+        <text x="294" y="77" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="68" width="53.9" height="10" rx="2" fill="#f59e0b" />
+        <text x="366" y="77" font-size="11" fill="currentColor">3,260<title>ShareGPT: 3,260 output tok/s</title></text>
+        <rect x="410" y="68" width="54.0" height="10" rx="2" fill="#f59e0b" />
+        <text x="468" y="77" font-size="11" fill="currentColor" font-weight="700">1,748<title>Concurrency: 1,748 output tok/s</title></text>
+        <rect x="512" y="68" width="41.4" height="10" rx="2" fill="#f59e0b" />
+        <text x="570" y="77" font-size="11" fill="currentColor">350<title>Single request: 350 tok/s per request</title></text>
+        <rect x="614" y="68" width="44.7" height="10" rx="2" fill="#f59e0b" />
+        <text x="672" y="77" font-size="11" fill="currentColor">248<title>Long decode: 248 tok/s per request</title></text>
+        <rect x="716" y="68" width="20.5" height="10" rx="2" fill="#f59e0b" />
+        <text x="774" y="77" font-size="11" fill="currentColor">1.07 s<title>Long prefill: 1.07 s median TTFT, s</title></text>
+        <rect x="818" y="68" width="31.1" height="10" rx="2" fill="#f59e0b" />
+        <text x="876" y="77" font-size="11" fill="currentColor">0.25 s<title>Prefix cache: 0.25 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 3 PROBABILISTIC (vLLM 0.33.0)
+Differs from the template: same flags, different vLLM image</title>
+        <rect x="0" y="84" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="99" fill="currentColor" font-size="11.5">DSPARK 3 PROBABILISTIC</text>
+        <text x="294" y="99" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="90" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="99" font-size="11" fill="currentColor" font-weight="700">3,265<title>ShareGPT: 3,265 output tok/s</title></text>
+        <rect x="410" y="90" width="48.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="99" font-size="11" fill="currentColor">1,583<title>Concurrency: 1,583 output tok/s</title></text>
+        <rect x="512" y="90" width="35.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="99" font-size="11" fill="currentColor">299<title>Single request: 299 tok/s per request</title></text>
+        <rect x="614" y="90" width="45.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="99" font-size="11" fill="currentColor">253<title>Long decode: 253 tok/s per request</title></text>
+        <rect x="716" y="90" width="20.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="99" font-size="11" fill="currentColor">1.07 s<title>Long prefill: 1.07 s median TTFT, s</title></text>
+        <rect x="818" y="90" width="33.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="99" font-size="11" fill="currentColor">0.27 s<title>Prefix cache: 0.27 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>BASELINE REPEAT (vLLM 0.33.0)
+Differs from the template: no --speculative-config</title>
+        <rect x="0" y="106" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="121" fill="currentColor" font-size="11.5">BASELINE REPEAT</text>
+        <text x="294" y="121" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="112" width="49.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="121" font-size="11" fill="currentColor">2,977<title>ShareGPT: 2,977 output tok/s</title></text>
+        <rect x="410" y="112" width="41.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="121" font-size="11" fill="currentColor">1,351<title>Concurrency: 1,351 output tok/s</title></text>
+        <rect x="512" y="112" width="16.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="121" font-size="11" fill="currentColor">142<title>Single request: 142 tok/s per request</title></text>
+        <rect x="614" y="112" width="22.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="121" font-size="11" fill="currentColor">122<title>Long decode: 122 tok/s per request</title></text>
+        <rect x="716" y="112" width="31.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="121" font-size="11" fill="currentColor">1.65 s<title>Long prefill: 1.65 s median TTFT, s</title></text>
+        <rect x="818" y="112" width="37.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="121" font-size="11" fill="currentColor">0.30 s<title>Prefix cache: 0.30 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK3 (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3&#125;</title>
+        <rect x="0" y="128" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="143" fill="currentColor" font-size="11.5">DSPARK3</text>
+        <text x="294" y="143" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="134" width="47.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="143" font-size="11" fill="currentColor">2,872<title>ShareGPT: 2,872 output tok/s</title></text>
+        <rect x="410" y="134" width="50.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="143" font-size="11" fill="currentColor">1,619<title>Concurrency: 1,619 output tok/s</title></text>
+        <rect x="512" y="134" width="34.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="143" font-size="11" fill="currentColor">288<title>Single request: 288 tok/s per request</title></text>
+        <rect x="614" y="134" width="44.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="143" font-size="11" fill="currentColor">248<title>Long decode: 248 tok/s per request</title></text>
+        <rect x="716" y="134" width="20.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="143" font-size="11" fill="currentColor">1.08 s<title>Long prefill: 1.08 s median TTFT, s</title></text>
+        <rect x="818" y="134" width="32.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="143" font-size="11" fill="currentColor">0.26 s<title>Prefix cache: 0.26 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 3 GREEDY (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:3,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;</title>
+        <rect x="0" y="150" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="165" fill="currentColor" font-size="11.5">DSPARK 3 GREEDY</text>
+        <text x="294" y="165" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="156" width="47.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="165" font-size="11" fill="currentColor">2,860<title>ShareGPT: 2,860 output tok/s</title></text>
+        <rect x="410" y="156" width="47.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="165" font-size="11" fill="currentColor">1,538<title>Concurrency: 1,538 output tok/s</title></text>
+        <rect x="512" y="156" width="35.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="165" font-size="11" fill="currentColor">304<title>Single request: 304 tok/s per request</title></text>
+        <rect x="614" y="156" width="45.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="165" font-size="11" fill="currentColor">252<title>Long decode: 252 tok/s per request</title></text>
+        <rect x="716" y="156" width="15.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="165" font-size="11" fill="currentColor">0.78 s<title>Long prefill: 0.78 s median TTFT, s</title></text>
+        <rect x="818" y="156" width="34.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="165" font-size="11" fill="currentColor">0.28 s<title>Prefix cache: 0.28 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>BASELINE (vLLM 0.33.0)
+Differs from the template: no --speculative-config</title>
+        <rect x="0" y="172" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="187" fill="currentColor" font-size="11.5">BASELINE</text>
+        <text x="294" y="187" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="178" width="46.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="187" font-size="11" fill="currentColor">2,813<title>ShareGPT: 2,813 output tok/s</title></text>
+        <rect x="410" y="178" width="40.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="187" font-size="11" fill="currentColor">1,314<title>Concurrency: 1,314 output tok/s</title></text>
+        <rect x="512" y="178" width="16.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="187" font-size="11" fill="currentColor">142<title>Single request: 142 tok/s per request</title></text>
+        <rect x="614" y="178" width="22.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="187" font-size="11" fill="currentColor">122<title>Long decode: 122 tok/s per request</title></text>
+        <rect x="716" y="178" width="32.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="187" font-size="11" fill="currentColor">1.68 s<title>Long prefill: 1.68 s median TTFT, s</title></text>
+        <rect x="818" y="178" width="32.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="187" font-size="11" fill="currentColor">0.26 s<title>Prefix cache: 0.26 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>EP (vLLM 0.33.0)
+Differs from the template: --enable-expert-parallel; no --speculative-config</title>
+        <rect x="0" y="194" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="209" fill="currentColor" font-size="11.5">EP</text>
+        <text x="294" y="209" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="200" width="45.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="209" font-size="11" fill="currentColor">2,758<title>ShareGPT: 2,758 output tok/s</title></text>
+        <rect x="410" y="200" width="37.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="209" font-size="11" fill="currentColor">1,213<title>Concurrency: 1,213 output tok/s</title></text>
+        <rect x="512" y="200" width="14.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="209" font-size="11" fill="currentColor">118<title>Single request: 118 tok/s per request</title></text>
+        <rect x="614" y="200" width="20.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="209" font-size="11" fill="currentColor">114<title>Long decode: 114 tok/s per request</title></text>
+        <rect x="716" y="200" width="32.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="209" font-size="11" fill="currentColor">1.70 s<title>Long prefill: 1.70 s median TTFT, s</title></text>
+        <rect x="818" y="200" width="52.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="209" font-size="11" fill="currentColor">0.42 s<title>Prefix cache: 0.42 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>NO REMOTE CODE + PC + CP (vLLM 0.26.0)
+Differs from the template: --enable-prefix-caching; --enable-chunked-prefill; no --block-size; no --enable-prompt-tokens-details; no --speculative-config</title>
+        <rect x="0" y="216" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="231" fill="currentColor" font-size="11.5">NO REMOTE CODE + PC + CP</text>
+        <text x="294" y="231" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.26.0</text>
+        <rect x="308" y="222" width="44.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="231" font-size="11" fill="currentColor">2,708<title>ShareGPT: 2,708 output tok/s</title></text>
+        <rect x="410" y="222" width="40.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="231" font-size="11" fill="currentColor">1,310<title>Concurrency: 1,310 output tok/s</title></text>
+        <text x="512" y="231" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="222" width="19.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="231" font-size="11" fill="currentColor">110<title>Long decode: 110 tok/s per request</title></text>
+        <rect x="716" y="222" width="53.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="231" font-size="11" fill="currentColor">2.80 s<title>Long prefill: 2.80 s median TTFT, s</title></text>
+        <rect x="818" y="222" width="16.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="231" font-size="11" fill="currentColor">0.14 s<title>Prefix cache: 0.14 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>BASELINE (vLLM 0.26.0)
+Differs from the template: --trust-remote-code; no --max-model-len; no --block-size; no --enable-prompt-tokens-details; no --speculative-config</title>
+        <rect x="0" y="238" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="253" fill="currentColor" font-size="11.5">BASELINE</text>
+        <text x="294" y="253" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.26.0</text>
+        <rect x="308" y="244" width="42.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="253" font-size="11" fill="currentColor">2,575<title>ShareGPT: 2,575 output tok/s</title></text>
+        <rect x="410" y="244" width="40.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="253" font-size="11" fill="currentColor">1,312<title>Concurrency: 1,312 output tok/s</title></text>
+        <text x="512" y="253" font-size="11" class="fill-gray-400 dark:fill-gray-500">–<title>Not measured in this run</title></text>
+        <rect x="614" y="244" width="19.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="253" font-size="11" fill="currentColor">110<title>Long decode: 110 tok/s per request</title></text>
+        <rect x="716" y="244" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="253" font-size="11" fill="currentColor">2.82 s<title>Long prefill: 2.82 s median TTFT, s</title></text>
+        <rect x="818" y="244" width="13.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="253" font-size="11" fill="currentColor" font-weight="700">0.11 s<title>Prefix cache: 0.11 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 5 PROBABILISTIC (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;&#125;</title>
+        <rect x="0" y="260" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="275" fill="currentColor" font-size="11.5">DSPARK 5 PROBABILISTIC</text>
+        <text x="294" y="275" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="266" width="24.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="275" font-size="11" fill="currentColor">1,492<title>ShareGPT: 1,492 output tok/s</title></text>
+        <rect x="410" y="266" width="51.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="275" font-size="11" fill="currentColor">1,658<title>Concurrency: 1,658 output tok/s</title></text>
+        <rect x="512" y="266" width="53.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="275" font-size="11" fill="currentColor">453<title>Single request: 453 tok/s per request</title></text>
+        <rect x="614" y="266" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="275" font-size="11" fill="currentColor" font-weight="700">299<title>Long decode: 299 tok/s per request</title></text>
+        <rect x="716" y="266" width="20.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="275" font-size="11" fill="currentColor">1.06 s<title>Long prefill: 1.06 s median TTFT, s</title></text>
+        <rect x="818" y="266" width="48.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="275" font-size="11" fill="currentColor">0.39 s<title>Prefix cache: 0.39 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK5 (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5&#125;</title>
+        <rect x="0" y="282" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="297" fill="currentColor" font-size="11.5">DSPARK5</text>
+        <text x="294" y="297" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="288" width="24.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="297" font-size="11" fill="currentColor">1,478<title>ShareGPT: 1,478 output tok/s</title></text>
+        <rect x="410" y="288" width="49.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="297" font-size="11" fill="currentColor">1,605<title>Concurrency: 1,605 output tok/s</title></text>
+        <rect x="512" y="288" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="297" font-size="11" fill="currentColor" font-weight="700">457<title>Single request: 457 tok/s per request</title></text>
+        <rect x="614" y="288" width="48.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="297" font-size="11" fill="currentColor">268<title>Long decode: 268 tok/s per request</title></text>
+        <rect x="716" y="288" width="20.3" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="297" font-size="11" fill="currentColor">1.06 s<title>Long prefill: 1.06 s median TTFT, s</title></text>
+        <rect x="818" y="288" width="45.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="297" font-size="11" fill="currentColor">0.37 s<title>Prefix cache: 0.37 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 5 GREEDY (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:5,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;</title>
+        <rect x="0" y="304" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="319" fill="currentColor" font-size="11.5">DSPARK 5 GREEDY</text>
+        <text x="294" y="319" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="310" width="22.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="319" font-size="11" fill="currentColor">1,369<title>ShareGPT: 1,369 output tok/s</title></text>
+        <rect x="410" y="310" width="48.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="319" font-size="11" fill="currentColor">1,554<title>Concurrency: 1,554 output tok/s</title></text>
+        <rect x="512" y="310" width="40.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="319" font-size="11" fill="currentColor">345<title>Single request: 345 tok/s per request</title></text>
+        <rect x="614" y="310" width="44.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="319" font-size="11" fill="currentColor">247<title>Long decode: 247 tok/s per request</title></text>
+        <rect x="716" y="310" width="20.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="319" font-size="11" fill="currentColor">1.07 s<title>Long prefill: 1.07 s median TTFT, s</title></text>
+        <rect x="818" y="310" width="54.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="319" font-size="11" fill="currentColor">0.44 s<title>Prefix cache: 0.44 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK7 (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7&#125;</title>
+        <rect x="0" y="326" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="341" fill="currentColor" font-size="11.5">DSPARK7</text>
+        <text x="294" y="341" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="332" width="21.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="341" font-size="11" fill="currentColor">1,285<title>ShareGPT: 1,285 output tok/s</title></text>
+        <rect x="410" y="332" width="47.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="341" font-size="11" fill="currentColor">1,543<title>Concurrency: 1,543 output tok/s</title></text>
+        <rect x="512" y="332" width="39.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="341" font-size="11" fill="currentColor">337<title>Single request: 337 tok/s per request</title></text>
+        <rect x="614" y="332" width="48.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="341" font-size="11" fill="currentColor">268<title>Long decode: 268 tok/s per request</title></text>
+        <rect x="716" y="332" width="14.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="341" font-size="11" fill="currentColor" font-weight="700">0.77 s<title>Long prefill: 0.77 s median TTFT, s</title></text>
+        <rect x="818" y="332" width="43.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="341" font-size="11" fill="currentColor">0.35 s<title>Prefix cache: 0.35 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 7 GREEDY (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;greedy&quot;&#125;</title>
+        <rect x="0" y="348" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="363" fill="currentColor" font-size="11.5">DSPARK 7 GREEDY</text>
+        <text x="294" y="363" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="354" width="20.4" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="363" font-size="11" fill="currentColor">1,235<title>ShareGPT: 1,235 output tok/s</title></text>
+        <rect x="410" y="354" width="43.7" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="363" font-size="11" fill="currentColor">1,416<title>Concurrency: 1,416 output tok/s</title></text>
+        <rect x="512" y="354" width="31.8" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="363" font-size="11" fill="currentColor">269<title>Single request: 269 tok/s per request</title></text>
+        <rect x="614" y="354" width="44.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="363" font-size="11" fill="currentColor">245<title>Long decode: 245 tok/s per request</title></text>
+        <rect x="716" y="354" width="20.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="363" font-size="11" fill="currentColor">1.07 s<title>Long prefill: 1.07 s median TTFT, s</title></text>
+        <rect x="818" y="354" width="50.2" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="363" font-size="11" fill="currentColor">0.41 s<title>Prefix cache: 0.41 s median TTFT, s</title></text>
+      </g>
+      <g class="group">
+        <title>DSPARK 7 PROBABILISTIC (vLLM 0.33.0)
+Differs from the template: --speculative-config &#123;&quot;method&quot;:&quot;dspark&quot;,&quot;num_speculative_tokens&quot;:7,&quot;draft_sample_method&quot;:&quot;probabilistic&quot;&#125;</title>
+        <rect x="0" y="370" width="922" height="22" rx="4" fill="transparent" class="group-hover:fill-gray-100 dark:group-hover:fill-gray-800" />
+        <text x="8" y="385" fill="currentColor" font-size="11.5">DSPARK 7 PROBABILISTIC</text>
+        <text x="294" y="385" text-anchor="end" font-size="10" class="fill-gray-500 dark:fill-gray-400">vLLM 0.33.0</text>
+        <rect x="308" y="376" width="20.1" height="10" rx="2" fill="#9ca3af" />
+        <text x="366" y="385" font-size="11" fill="currentColor">1,215<title>ShareGPT: 1,215 output tok/s</title></text>
+        <rect x="410" y="376" width="48.5" height="10" rx="2" fill="#9ca3af" />
+        <text x="468" y="385" font-size="11" fill="currentColor">1,570<title>Concurrency: 1,570 output tok/s</title></text>
+        <rect x="512" y="376" width="48.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="570" y="385" font-size="11" fill="currentColor">411<title>Single request: 411 tok/s per request</title></text>
+        <rect x="614" y="376" width="53.9" height="10" rx="2" fill="#9ca3af" />
+        <text x="672" y="385" font-size="11" fill="currentColor">299<title>Long decode: 299 tok/s per request</title></text>
+        <rect x="716" y="376" width="20.6" height="10" rx="2" fill="#9ca3af" />
+        <text x="774" y="385" font-size="11" fill="currentColor">1.08 s<title>Long prefill: 1.08 s median TTFT, s</title></text>
+        <rect x="818" y="376" width="52.0" height="10" rx="2" fill="#9ca3af" />
+        <text x="876" y="385" font-size="11" fill="currentColor">0.42 s<title>Prefix cache: 0.42 s median TTFT, s</title></text>
+      </g>
+    </svg>
+  </figure>
+</hfoption>
+</hfoptions>
+
+<div class="not-prose mb-5 mt-2 text-center text-xs leading-5 text-gray-500 dark:text-gray-400">&#127942; Deployment template on Microsoft Foundry.</div>
+
+| Instance | SKU | Notes | Deployment template asset |
+| --- | --- | --- | --- |
+| 4 x AMD MI300X 192 GB | `Standard_ND96isr_MI300X_v5` | Uses half of the node's accelerators. Lower expected compute cost than the 8-GPU option, with lower measured throughput. | `deepseek-ai--deepseek-v4-flash-0731--512k-amd-4xmi300x` |
+| 8 x AMD MI300X 192 GB | `Standard_ND96isr_MI300X_v5` | Uses the full node for more throughput and KV-cache headroom, with higher accelerator cost than the 4-GPU option. | `deepseek-ai--deepseek-v4-flash-0731--512k-amd-8xmi300x` |
+| 8 x NVIDIA H100 80 GB | `Standard_ND96isr_H100_v5` | Highest measured ShareGPT throughput, long decode, and long prefill. Uses the largest NVIDIA accelerator allocation in this set. | `deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-8xh100` |
+| 2 x NVIDIA H200 141 GB | `Standard_ND96isr_H200_v5` | Fewest NVIDIA accelerators, with the best measured concurrency and single-request speed. H200 capacity can carry a premium depending on region. | `deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-2xh200` |
+
+<div class="not-prose my-3 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Pricing and capacity vary by Azure region.</div>
+
+<div align="center">
+
+| Agentic benchmark | V4 Flash 0731 | V4 Flash preview | GLM 5.2 | Opus 4.8 |
+| :--- | ---: | ---: | ---: | ---: |
+| Terminal Bench 2.1 | 82.7 | 61.8 | 81.0 | 85.0 |
+| NL2Repo | 54.2 | 39.4 | 48.9 | 69.7 |
+| DeepSWE | 54.4 | 7.3 | 46.2 | 58.0 |
+| Toolathlon-Verified | 70.3 | 49.7 | 59.9 | 76.2 |
+| Agents' Last Exam | 25.2 | 15.8 | 23.8 | 25.7 |
+
+</div>
+
+<div class="not-prose my-3 text-center text-xs leading-4 text-gray-500 dark:text-gray-400">Source: <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731" target="_blank" rel="noopener">DeepSeek V4 Flash 0731 model card</a>.</div>
+
+## Deploy the model
+
+You need an Azure subscription, a Microsoft Foundry project, and Python 3.10 or later. Install the clients and sign in:
+
+```bash
+pip install azure-identity "azure-mgmt-cognitiveservices>=15.0.0" openai
+az login
+```
+
+Deploy the current model asset with the eight-H100 template:
+
+```python
+from azure.identity import DefaultAzureCredential
+from azure.mgmt.cognitiveservices import CognitiveServicesManagementClient
+
+SUBSCRIPTION_ID = "<SUBSCRIPTION_ID>"
+RESOURCE_GROUP = "<RESOURCE_GROUP>"
+ACCOUNT_NAME = "<ACCOUNT_NAME>"
+DEPLOYMENT_NAME = "deepseek-ai--deepseek-v4-flash-0731"
+
+az_client = CognitiveServicesManagementClient(
+    credential=DefaultAzureCredential(),
+    subscription_id=SUBSCRIPTION_ID,
+)
+
+deployment = az_client.managed_compute_deployments.begin_create_or_update(
+    resource_group_name=RESOURCE_GROUP,
+    account_name=ACCOUNT_NAME,
+    deployment_name=DEPLOYMENT_NAME,
+    resource={
+        "sku": {"name": "GlobalManagedCompute", "capacity": 1},
+        "properties": {
+            "model": "azureml://registries/azure-huggingface/models/deepseek-ai--deepseek-v4-flash-0731/versions/7",
+            "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/deepseek-ai--deepseek-v4-flash-0731--512k-nvidia-8xh100/labels/latest",
+            "acceleratorType": "H100_80GB",
+            "versionUpgradeOption": "OnceNewDefaultVersionAvailable",
+        },
+    },
+).result()
+
+print(deployment.properties.provisioning_state)
+```
+
+> [!TIP]
+> Provisioning usually takes 15 to 20 minutes, but capacity pressure can make it take up to an hour.
+
+## Send requests
+
+Pass the reasoning mode through the model's chat-template arguments:
+
+```python
+from azure.identity import DefaultAzureCredential
+from azure.mgmt.cognitiveservices import CognitiveServicesManagementClient
+from openai import OpenAI
+
+SUBSCRIPTION_ID = "<SUBSCRIPTION_ID>"
+RESOURCE_GROUP = "<RESOURCE_GROUP>"
+ACCOUNT_NAME = "<ACCOUNT_NAME>"
+DEPLOYMENT_NAME = "deepseek-ai--deepseek-v4-flash-0731"
+
+az_client = CognitiveServicesManagementClient(
+    credential=DefaultAzureCredential(),
+    subscription_id=SUBSCRIPTION_ID,
+)
+
+client = OpenAI(
+    base_url=f"https://{ACCOUNT_NAME}.services.ai.azure.com/openai/v1",
+    api_key=az_client.accounts.list_keys(RESOURCE_GROUP, ACCOUNT_NAME).key1,
+)
+
+response = client.chat.completions.create(
+    model=DEPLOYMENT_NAME,
+    messages=[
+        {
+            "role": "user",
+            "content": "Review this repository and propose the three highest-impact improvements.",
+        }
+    ],
+    temperature=1.0,
+    top_p=0.95,
+    extra_body={
+        "chat_template_kwargs": {
+            "thinking": True,
+            "reasoning_effort": "high",
+        }
+    },
+)
+
+message = response.choices[0].message
+print(getattr(message, "reasoning", None))
+print(message.content)
+```
+
+Use <code>low</code> for quick tasks, <code>high</code> for most agentic work, and <code>max</code> for the hardest planning and coding tasks. See [reasoning controls](../../advanced/reasoning) for more details.
+
+## Connect to harness
+
+The deployment works with clients that support custom OpenAI-compatible endpoints. Follow the [Agents overview](../../agents/index), then choose a guide for [Hermes Agent](../../agents/harness/hermes-agent), [Codex](../../agents/harness/codex), [OpenCode](../../agents/harness/opencode), or [Pi](../../agents/harness/pi).
+
+## Stop the deployment
+
+Delete the deployment when you are finished to release its accelerators and stop billing:
+
+```python
+az_client.managed_compute_deployments.begin_delete(
+    resource_group_name=RESOURCE_GROUP,
+    account_name=ACCOUNT_NAME,
+    deployment_name=DEPLOYMENT_NAME,
+).result()
+```
